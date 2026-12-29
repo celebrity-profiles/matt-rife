@@ -1,0 +1,25 @@
+name: Expand website source archive
+
+on:
+  push:
+    paths:
+      - site-source.tar.gz
+
+permissions:
+  contents: write
+
+jobs:
+  expand-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Expand source into repository
+        run: |
+          tar -xzf site-source.tar.gz -C .
+          rm site-source.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: expand complete website source"
+          git push
