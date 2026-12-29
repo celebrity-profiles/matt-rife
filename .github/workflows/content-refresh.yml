@@ -37,6 +37,8 @@ jobs:
       - name: Refresh reviewed shows and sourced journal entries
         if: github.event_name != 'push'
         run: node scripts/sync-content.mjs
+      - name: Validate browser JavaScript
+        run: node --check app.js
       - name: Build complete static site
         run: |
           SITE_URL=https://matt-rife-site.matt-rife.workers.dev PUBLISH_ADMIN=true python3 scripts/build-static.py
