@@ -149,7 +149,7 @@ function renderEvents(events,query=""){
     if(link)link.href=safeExternal(first.url);
     if(countdown){
       const target=new Date(first.date+"T00:00:00Z");
-      const today=new Date();today.setUTCHours(0,0,0,0);
+      const today=new Date(localDay()+"T00:00:00Z");
       const days=Math.max(0,Math.ceil((target-today)/86400000));
       countdown.textContent=days===0?"TODAY":days===1?"1 DAY TO GO":days+" DAYS TO GO";
     }
