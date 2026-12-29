@@ -108,16 +108,16 @@ function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":
 function slugify(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,72)||"story";}
 
 function calendarUrl(event){
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(event.date||""))return "#";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(event.date||""))return "#";
   const toCalendarDate=value=>String(value||"").replace(/-/g,"");
   const start=toCalendarDate(event.date);
   let end=event.endDate;
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(end||"")){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(end||"")){
     const next=new Date(event.date+"T00:00:00Z");
     next.setUTCDate(next.getUTCDate()+1);
     end=next.toISOString().slice(0,10);
   }
-  const details=[event.tour||"Matt Rife live",event.url?"Tickets and event information: "+event.url:""].filter(Boolean).join("\\n");
+  const details=[event.tour||"Matt Rife live",event.url?"Tickets and event information: "+event.url:""].filter(Boolean).join("\n");
   const query=new URLSearchParams({
     action:"TEMPLATE",
     text:"Matt Rife — "+(event.venue||"Live show"),
