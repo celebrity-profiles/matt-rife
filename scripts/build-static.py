@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Build the static Cloudflare Pages output and generated journal articles.
+
+The public site is built by default. Set PUBLISH_ADMIN=true only after a
+Cloudflare Access application and allow policy are active for /admin*.
+"""
+from pathlib import Path
+import html
+import json
+import os
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+SITE_URL = os.getenv("SITE_URL", "https://matt-rife-preview.pages.dev").rstrip("/")
+PUBLISH_ADMIN = os.getenv("PUBLISH_ADMIN", "false").lower() == "true"
+
+if DIST.exists():
+    shutil.rmtree(DIST)
+DIST.mkdir(parents=True)
+
+read_json = lambda name: json.loads((ROOT / "content" / name).read_text(encoding="utf-8"))
+events = read_json("events.json")
+products = read_json("products.json")
+articles = read_json("articles.json")
+
+html_source = (ROOT / "index.html").read_text(encoding="utf-8")
+css_source = (ROOT / "styles.css").read_text(encoding="utf-8")
+js_source = (ROOT / "app.js").read_text(encoding="utf-8")
+
+for name, data in [("EVENTS", events), ("PRODUCTS", products), ("ARTICLES", articles)]:
+    pattern = rf"const FALLBACK_{name} = \[.*?\];"
+    replacement = f"const FALLBACK_{name} = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};"
+    js_source, count = re.subn(pattern, lambda _: replacement, js_source, count=1, flags=re.S)
+    if count != 1:
+        raise SystemExit(f"Could not inline content/{name.lower()}.json into app.js")
+
+html_source = html_source.replace('<link rel="stylesheet" href="/styles.css">', "<style>\n" + css_source + "\n</style>")
+html_source = html_source.replace('<script src="/app.js" defer></script>', "<script>\n" + js_source + "\n</script>")
+html_source = re.sub(r'\s*<link rel="manifest" href="/manifest.webmanifest">', "", html_source)
+html_source = html_source.replace(
+    '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23161714%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23d8f36a%22%3EMR%3C/text%3E%3C/svg%3E"'
+)
+(DIST / "index.html").write_text(html_source, encoding="utf-8")
+
+# Retain the external stylesheet for generated journal routes and the optional admin route.
+(DIST / "styles.css").write_text(css_source, encoding="utf-8")
+for name in ["favicon.svg", "manifest.webmanifest", "_headers"]:
+    source = ROOT / name
+    if source.exists():
+        shutil.copy2(source, DIST / name)
+robots_source = (ROOT / "robots.txt").read_text(encoding="utf-8")
+(DIST / "robots.txt").write_text(robots_source.replace("__SITE_URL__", SITE_URL), encoding="utf-8")
+
+# Static not-found route used by Cloudflare Pages.
+not_found_source = ROOT / "404.html"
+if not_found_source.exists():
+    shutil.copy2(not_found_source, DIST / "404.html")
+
+# Expose the structured content for the client renderer and future integrations.
+content_dir = DIST / "content"
+content_dir.mkdir()
+for filename in ["events.json", "products.json", "articles.json"]:
+    shutil.copy2(ROOT / "content" / filename, content_dir / filename)
+
+# Generated, crawlable article pages; every page keeps the original publisher link visible.
+article_dir = DIST / "journal"
+article_dir.mkdir()
+
+def esc(value):
+    return html.escape(str(value or ""), quote=True)
+
+def slugify(value):
+    value = re.sub(r"[^a-z0-9]+", "-", str(value or "").lower()).strip("-")
+    return value[:72] or "story"
+
+def archive_card(article):
+    slug = article.get("slug") or slugify(article.get("title"))
+    return f'''<article class="journal-archive-card">
+      <div class="journal-meta"><span>{esc(article.get('category', 'LATEST'))}</span><span>{esc(article.get('date', ''))}</span></div>
+      <h2>{esc(article.get('title', 'Update'))}</h2>
+      <p>{esc(article.get('excerpt', ''))}</p>
+      <a href="/journal/{esc(slug)}/">Read the update ↗</a>
+    </article>'''
+
+archive_cards = "\n".join(archive_card(a) for a in sorted(articles, key=lambda x: x.get("date", ""), reverse=True))
+archive_html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Tour notes, comedy updates and selected coverage from the road."><title>The Rife Report — Journal</title><link rel="stylesheet" href="/styles.css"></head><body class="journal-page">
+<header class="site-header"><a class="wordmark" href="/" aria-label="Matt Rife home">MATT<span>RIFE</span><i>®</i></a><nav class="main-nav"><a href="/#shows">Shows</a><a href="/#watch">Watch</a><a href="/#shop">Shop</a><a href="/#membership">Memberships</a></nav><a class="header-cta" href="/#shows">Get tickets ↗</a></header>
+<section class="journal-page-hero"><p class="eyebrow">FROM THE ROAD · THE LATEST</p><h1>THE <em>RIFE</em><br>REPORT.</h1></section>
+<main class="journal-archive"><div class="journal-archive-grid">{archive_cards}</div><a class="journal-back" href="/">← Back to the homepage</a></main>
+<footer class="site-footer"><div class="footer-bottom"><span>© {__import__('datetime').datetime.now().year} MATT RIFE</span><span>STORIES LINK TO THEIR ORIGINAL SOURCES.</span><a href="/">Home ↗</a></div></footer></body></html>'''
+(article_dir / "index.html").write_text(archive_html, encoding="utf-8")
+
+for article in articles:
+    slug = article.get("slug") or slugify(article.get("title"))
+    dest = article_dir / slug
+    dest.mkdir(exist_ok=True)
+    title = article.get("title", "The Rife Report")
+    excerpt = article.get("excerpt", "")
+    source = article.get("source", "Original source")
+    source_url = article.get("url", "https://www.officialmattrife.com/")
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="{esc(excerpt[:155])}"><meta property="og:title" content="{esc(title)} — The Rife Report"><meta property="og:description" content="{esc(excerpt[:180])}"><title>{esc(title)} — The Rife Report</title><link rel="stylesheet" href="/styles.css"></head><body class="journal-page">
+<header class="site-header"><a class="wordmark" href="/" aria-label="Matt Rife home">MATT<span>RIFE</span><i>®</i></a><nav class="main-nav"><a href="/#shows">Shows</a><a href="/#watch">Watch</a><a href="/journal/">Journal</a><a href="/#shop">Shop</a></nav><a class="header-cta" href="/#shows">Get tickets ↗</a></header>
+<section class="journal-page-hero"><p class="eyebrow">{esc(article.get('category', 'LATEST'))} · {esc(article.get('date', ''))}</p><h1>{esc(title)}</h1></section>
+<main class="journal-article"><div class="journal-article-meta"><span>{esc(article.get('date', ''))}</span><span>{esc(source)}</span></div><p class="journal-lede">{esc(excerpt)}</p><p>This update is based on the source linked below. Event details, availability, pricing and other information can change; use the original event or publisher page for the latest confirmed information.</p><div class="journal-source-box"><div><small>ORIGINAL SOURCE</small><div>{esc(source)}</div></div><a href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a></div><a class="journal-back" href="/journal/">← Back to The Rife Report</a></main>
+<footer class="site-footer"><div class="footer-bottom"><span>© {__import__('datetime').datetime.now().year} MATT RIFE</span><span>STORIES LINK TO THEIR ORIGINAL SOURCES.</span><a href="/">Home ↗</a></div></footer></body></html>'''
+    (dest / "index.html").write_text(page, encoding="utf-8")
+
+# Keep the sitemap aligned with the generated journal and the production hostname supplied at build time.
+sitemap_entries = [f"<url><loc>{SITE_URL}/</loc></url>", f"<url><loc>{SITE_URL}/journal/</loc></url>"]
+for article in articles:
+    slug = article.get("slug") or slugify(article.get("title"))
+    sitemap_entries.append(f"<url><loc>{SITE_URL}/journal/{esc(slug)}/</loc></url>")
+(DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(sitemap_entries) + "</urlset>\n", encoding="utf-8")
+
+# Admin source is included in the repository but not deployed until Access has been enabled.
+if PUBLISH_ADMIN:
+    shutil.copytree(ROOT / "admin", DIST / "admin")
+
+print(f"Built public site: {DIST / 'index.html'} ({(DIST / 'index.html').stat().st_size:,} bytes)")
+print(f"Generated {len(articles)} journal pages; admin included: {PUBLISH_ADMIN}")
