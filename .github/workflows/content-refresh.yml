@@ -42,10 +42,11 @@ jobs:
           SITE_URL=https://matt-rife-site.matt-rife.workers.dev PUBLISH_ADMIN=true python3 scripts/build-static.py
       - name: Commit refreshed content and built site
         run: |
-          if ! git diff --quiet -- content/events.json content/articles.json dist/; then
+          git add content/events.json content/articles.json
+          git add -f dist/
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content/events.json content/articles.json dist/
             git commit -m "chore: refresh content and build website"
             git push
           else
