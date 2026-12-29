@@ -109,6 +109,70 @@
 .faq-list details p{max-width:680px;color:#65675f;font-size:12px;line-height:1.8;margin:0 40px 22px 0}
 @media(max-width:650px){.header-actions{gap:10px}.header-bag{display:none}.shop-heading-actions{align-items:flex-start;flex-direction:column;gap:12px}.shop-heading-actions .text-link{margin:0}.faq-section{padding-top:76px;padding-bottom:80px}.faq-list summary{font-size:15px}}
 
+
+/* Media room, real embedded video playback, event tools and responsive refinements. */
+.next-show-main small{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#54574a;margin-top:5px}
+.event-search{display:flex;align-items:center;position:relative;width:min(360px,100%);margin:18px 0 8px auto}
+.event-search input{width:100%;padding:11px 34px 11px 0;background:transparent;border:0;border-bottom:1px solid var(--line);outline:none;color:var(--ink);font:500 11px var(--body)}
+.event-search input:focus{border-color:var(--ink)}
+.event-search>span:last-child{position:absolute;right:2px;top:5px;font-size:20px;color:#777;pointer-events:none}
+.event-place{display:flex;flex-direction:column;gap:7px}
+.calendar-link{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#77786f;width:max-content;border-bottom:1px solid #b8b8ae;padding-bottom:3px}
+.calendar-link:hover{color:var(--ink);border-color:var(--ink)}
+.media-room{padding-top:116px;padding-bottom:118px;border-top:1px solid var(--line)}
+.media-subheading{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);padding:15px 0;margin-bottom:20px}
+.media-subheading h3{font:700 11px var(--display);letter-spacing:.13em;margin:0}
+.media-subheading>a{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #a9aa9f;padding-bottom:5px}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:65px}
+.gallery-card{min-width:0}
+.gallery-card.gallery-wide{grid-column:span 6}
+.gallery-card.gallery-portrait{grid-column:span 3}
+.gallery-image-button{display:block;width:100%;height:100%;min-height:210px;padding:0;border:0;background:#dedbd2;position:relative;overflow:hidden;cursor:zoom-in}
+.gallery-wide .gallery-image-button{aspect-ratio:16/8.8}
+.gallery-portrait .gallery-image-button{aspect-ratio:4/5}
+.gallery-image-button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease,filter .3s;filter:saturate(.88)}
+.gallery-card:nth-child(1) img,.gallery-card:nth-child(2) img{object-fit:cover}
+.gallery-image-button:hover img{transform:scale(1.035);filter:saturate(1)}
+.gallery-expand{position:absolute;right:12px;bottom:12px;width:32px;height:32px;border-radius:50%;background:var(--acid);display:grid;place-items:center;font-size:15px;opacity:0;transition:opacity .2s}
+.gallery-image-button:hover .gallery-expand,.gallery-image-button:focus-visible .gallery-expand{opacity:1}
+.gallery-caption{display:flex;flex-direction:column;gap:7px;padding:11px 1px 4px}
+.gallery-caption strong{font:600 12px var(--display);letter-spacing:-.02em}
+.gallery-caption a{font-size:7px;letter-spacing:.12em;font-weight:700;color:#77786f;width:max-content}
+.gallery-caption a:hover{color:var(--ink)}
+.media-image-unavailable .gallery-image-button{background:linear-gradient(135deg,#252720,#5c5e50);cursor:default}
+.media-image-unavailable .gallery-image-button img{display:none}
+.media-video-heading{margin-top:5px}
+.media-video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.media-video-card{min-width:0}
+.media-video-embed{position:relative;overflow:hidden;background:#252720;aspect-ratio:16/9}
+.media-video-embed>img{display:block;width:100%;height:100%;object-fit:cover}
+.media-video-button{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#252720;cursor:pointer;text-align:left}
+.media-video-button img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s,opacity .25s}
+.media-video-button:hover img{transform:scale(1.04);opacity:.78}
+.media-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:51px;height:51px;border-radius:50%;border:1px solid #fff;background:#161714ba;color:#fff;display:grid;place-items:center;padding-left:3px;font-size:13px}
+.media-video-duration{position:absolute;right:9px;bottom:9px;background:#161714d9;color:#fff;padding:5px 7px;font-size:7px;font-weight:700;letter-spacing:.12em}
+.media-video-meta{display:flex;justify-content:space-between;gap:8px;font-size:7px;font-weight:700;letter-spacing:.11em;color:#85867d;margin:14px 0 9px}
+.media-video-card h4{font:600 17px/1.1 var(--display);letter-spacing:-.05em;margin:0 0 8px}
+.media-video-card p{font-size:10px;line-height:1.7;color:#6c6e65;min-height:50px;margin:0 0 12px}
+.media-video-card>a{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #aaa99e;padding-bottom:5px}
+.inline-video-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.watch-image .watch-play{cursor:pointer;z-index:3;background:#16171455;color:#fff}
+.watch-image .watch-video-label{position:absolute;left:20px;bottom:18px;z-index:3;color:#fff;font-size:8px;font-weight:700;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+.watch-image:has(.inline-video-frame) .watch-video-label{display:none}
+.photo-dialog{width:min(1000px,92vw);max-width:none;max-height:90vh;padding:48px 28px 24px;border:0;background:#171814;color:#fff;overflow:auto}
+.photo-dialog::backdrop{background:#090a08e8}
+.photo-dialog figure{margin:0}
+.photo-dialog figure img{display:block;max-width:100%;max-height:68vh;object-fit:contain;margin:auto}
+.photo-dialog figcaption{font-size:10px;color:#d6d7ce;letter-spacing:.08em;text-transform:uppercase;margin-top:15px;text-align:center}
+.photo-dialog>a{display:block;width:max-content;margin:20px auto 0;color:var(--acid);font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.photo-dialog-close{position:absolute;right:15px;top:10px;border:0;background:transparent;color:#fff;font-size:30px;cursor:pointer}
+.back-to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:42px;height:42px;border:0;border-radius:50%;background:var(--acid);color:var(--ink);font-size:20px;box-shadow:0 5px 18px #0002;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;cursor:pointer}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.share-site-button{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:0 0 7px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;cursor:pointer;color:var(--ink)}
+.share-site-button:hover{color:#6b6e5f}
+@media(max-width:900px){.gallery-card.gallery-portrait{grid-column:span 4}.media-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-room{padding-top:90px;padding-bottom:90px}}
+@media(max-width:650px){.event-search{width:100%;margin:15px 0 8px}.next-show-main small{font-size:7px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px;margin-bottom:46px}.gallery-card.gallery-wide{grid-column:span 2}.gallery-card.gallery-portrait{grid-column:span 1}.gallery-wide .gallery-image-button{aspect-ratio:16/9}.gallery-portrait .gallery-image-button{aspect-ratio:4/5;min-height:0}.gallery-caption strong{font-size:10px}.gallery-caption a{font-size:6px}.media-video-grid{grid-template-columns:1fr;gap:24px}.media-video-card p{min-height:0}.media-room{padding-top:75px;padding-bottom:80px}.media-subheading{margin-bottom:16px}.photo-dialog{padding:46px 14px 20px}.photo-dialog figure img{max-height:70vh}.back-to-top{right:14px;bottom:14px;width:38px;height:38px}.share-site-button{font-size:8px}}
+
 </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Matt Rife","jobTitle":"Comedian","sameAs":["https://www.instagram.com/mattrife/","https://www.youtube.com/@MattRifeComedy","https://www.tiktok.com/@matt_rife"]}
@@ -132,7 +196,7 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> THE STAY GOLDEN WORLD TOUR · 2026—27</p>
         <h1>GOOD TIMES.<br><em>BAD</em> INFLUENCE.</h1>
         <p class="hero-intro">Stand-up, crowd work and a live show that never runs exactly the same way twice. Find a date, catch the latest clips and get into the official collection.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#shows">Find a show <span>↗</span></a><a class="text-link" href="#watch">Get a taste <span>↗</span></a></div>
+        <div class="hero-actions"><a class="button button-dark" href="#shows">Find a show <span>↗</span></a><a class="text-link" href="#watch">Get a taste <span>↗</span></a><button class="share-site-button" id="shareSite" type="button">Share ↗</button></div>
         <div class="hero-foot"><span>STAND-UP · CROWD WORK · NO FILTER</span><span class="hero-index">01 / 04</span></div>
       </div>
       <div class="hero-visual">
@@ -273,89 +337,11 @@
   <dialog class="photo-dialog" id="photoDialog" aria-label="Photo viewer"><button class="photo-dialog-close" id="photoDialogClose" type="button" aria-label="Close photo viewer">×</button><figure><img id="photoDialogImage" alt=""><figcaption id="photoDialogCaption"></figcaption></figure><a id="photoDialogSource" href="#" target="_blank" rel="noopener noreferrer">View original source ↗</a></dialog>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   <script>
-const FALLBACK_EVENTS = [{"date":"2026-12-30","dateLabel":"DEC 30","day":"WEDNESDAY","time":"8:00 PM","venue":"Smoothie King Center","city":"New Orleans, LA","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-new-orleans-louisiana-12-30-2026/event/1B006541C86E8852","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-07","dateLabel":"JAN 07","day":"THURSDAY","time":"8:00 PM","venue":"United Center","city":"Chicago, IL","tour":"Stay Golden World Tour · Rescheduled date","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-chicago-illinois-01-07-2027/event/0400635DF7789B18","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-08","dateLabel":"JAN 08","day":"FRIDAY","time":"8:00 PM","venue":"Food City Center","city":"Knoxville, TN","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-knoxville-tennessee-01-08-2027/event/1B00654188C19973","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-09","dateLabel":"JAN 09","day":"SATURDAY","time":"8:00 PM","venue":"FedExForum","city":"Memphis, TN","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-memphis-tennessee-01-09-2027/event/1B006541A3D7EE16","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-10","dateLabel":"JAN 10","day":"SUNDAY","time":"7:00 PM","venue":"Propst Arena at Von Braun Center","city":"Huntsville, AL","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-huntsville-alabama-01-10-2027/event/2000653ED0E350FD","status":"Tickets","cta":"Find tickets"},{"date":"2027-02-10","dateLabel":"FEB 10–14","day":"WEDNESDAY–SUNDAY","time":"5 days","venue":"Suite Rife on Deck Cruise","city":"Departing Miami, FL","tour":"Comedy cruise experience","url":"https://www.suiterifeondeck.com/","status":"Experience","cta":"Explore cruise"},{"date":"2027-07-17","dateLabel":"JUL 17","day":"SATURDAY","time":"7:00 PM","venue":"Ohio Stadium","city":"Columbus, OH","tour":"MATT RIFE: HOMECOMING with very special guests","url":"https://www.ticketmaster.com/matt-rife-homecoming-with-very-special-guests-columbus-07-17-2027/event/05006572F58BE1A3","status":"Tickets + VIP","cta":"Tickets & VIP"}];
-const FALLBACK_PRODUCTS = [{"name":"Matt Rife '26 World Tour Exclusive T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt","image":"https://shop.mattrifeofficial.com/cdn/shop/files/a80cc9454104ffd69573868d326146a0.png?v=1773167734&width=1066","tag":"TOUR EXCLUSIVE","availability":"Choose a size in the official store","art":"STAY GOLDEN"},{"name":"Stay Golden 2026 World Tour Camo Crew","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew","image":"https://shop.mattrifeofficial.com/cdn/shop/files/ebb816855e5fee1c6b9acc862a1fe8b1.png?v=1773273942&width=1066","tag":"STAY GOLDEN","availability":"Choose a size in the official store","art":"SG / 26"},{"name":"Rife's Diner Crewneck","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE'S DINER"},{"name":"Stay Golden Cowboy Tote","price":"$25.00","category":"accessories","url":"https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote","tag":"TOUR ACCESSORY","availability":"Check current stock","art":"STAY GOLDEN"},{"name":"Stay Golden Tour Black T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt","tag":"TOUR COLLECTION","availability":"Choose a size in the official store","art":"STAY GOLDEN / BLACK"},{"name":"Rife Greek Grey Crewneck","price":"$75.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE / GREEK"},{"name":"Club Rife Tee Black","price":"$36.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-tee-black","image":"https://shop.mattrifeofficial.com/cdn/shop/files/HOODIE-GRN-FRONT-2_0002_TEE-BLKFRONTcopy_a5e3ce90-34ea-487c-91cf-cc8b991af0e9.webp?v=1748903918&width=1066","tag":"CLUB RIFE","availability":"Check current stock","art":"CLUB RIFE"},{"name":"Club Rife Oval Hat","price":"$28.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-oval-hat","image":"https://shop.mattrifeofficial.com/cdn/shop/files/Hat-Oval-Black_a8e1fcf6-252d-48d6-b98c-788818c93a18.webp?v=1748903970&width=1066","tag":"CLUB RIFE","availability":"Check current stock","art":"RIFE"}];
+const FALLBACK_EVENTS = [{"date":"2026-12-30","dateLabel":"DEC 30","day":"WEDNESDAY","time":"8:00 PM","venue":"Smoothie King Center","city":"New Orleans, LA","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-new-orleans-louisiana-12-30-2026/event/1B006541C86E8852","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-07","dateLabel":"JAN 07","day":"THURSDAY","time":"8:00 PM","venue":"United Center","city":"Chicago, IL","tour":"Stay Golden World Tour · Rescheduled date","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-chicago-illinois-01-07-2027/event/0400635DF7789B18","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-08","dateLabel":"JAN 08","day":"FRIDAY","time":"8:00 PM","venue":"Food City Center","city":"Knoxville, TN","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-knoxville-tennessee-01-08-2027/event/1B00654188C19973","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-09","dateLabel":"JAN 09","day":"SATURDAY","time":"8:00 PM","venue":"FedExForum","city":"Memphis, TN","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-memphis-tennessee-01-09-2027/event/1B006541A3D7EE16","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-10","dateLabel":"JAN 10","day":"SUNDAY","time":"7:00 PM","venue":"Propst Arena at Von Braun Center","city":"Huntsville, AL","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-huntsville-alabama-01-10-2027/event/2000653ED0E350FD","status":"Tickets","cta":"Find tickets"},{"date":"2027-02-10","dateLabel":"FEB 10–14","day":"WEDNESDAY–SUNDAY","time":"5 days","venue":"Suite Rife on Deck Cruise","city":"Departing Miami, FL","tour":"Comedy cruise experience","url":"https://www.suiterifeondeck.com/","status":"Experience","cta":"Explore cruise","endDate":"2027-02-15"},{"date":"2027-07-17","dateLabel":"JUL 17","day":"SATURDAY","time":"7:00 PM","venue":"Ohio Stadium","city":"Columbus, OH","tour":"MATT RIFE: HOMECOMING with very special guests","url":"https://www.ticketmaster.com/matt-rife-homecoming-with-very-special-guests-columbus-07-17-2027/event/05006572F58BE1A3","status":"Tickets + VIP","cta":"Tickets & VIP"}];
+const FALLBACK_PRODUCTS = [{"name":"Matt Rife '26 World Tour Exclusive T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt","image":"https://shop.mattrifeofficial.com/cdn/shop/files/a80cc9454104ffd69573868d326146a0.png?v=1773167734&width=1066","tag":"TOUR EXCLUSIVE","availability":"Choose a size in the official store","art":"STAY GOLDEN"},{"name":"Stay Golden 2026 World Tour Camo Crew","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew","image":"https://shop.mattrifeofficial.com/cdn/shop/files/ebb816855e5fee1c6b9acc862a1fe8b1.png?v=1773273942&width=1066","tag":"STAY GOLDEN","availability":"Choose a size in the official store","art":"SG / 26"},{"name":"Rife's Diner Crewneck","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE'S DINER","image":"https://shop.mattrifeofficial.com/cdn/shop/files/752db73fc57209ee3db0c84d2cb17990.png?v=1773167723&width=1000"},{"name":"Stay Golden Cowboy Tote","price":"$25.00","category":"accessories","url":"https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote","tag":"TOUR ACCESSORY","availability":"Check current stock","art":"STAY GOLDEN","image":"https://shop.mattrifeofficial.com/cdn/shop/files/9d51cc3f3b5b14b1e7e699bfef803ca4.png?v=1773167747&width=1000"},{"name":"Stay Golden Tour Black T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt","tag":"TOUR COLLECTION","availability":"Choose a size in the official store","art":"STAY GOLDEN / BLACK","image":"https://shop.mattrifeofficial.com/cdn/shop/files/Stay_Golden_Tee_FB.png?v=1744223336&width=1000"},{"name":"Rife Greek Grey Crewneck","price":"$75.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE / GREEK","image":"https://shop.mattrifeofficial.com/cdn/shop/files/IMG_0880.png?v=1744223055&width=1000"},{"name":"Club Rife Tee Black","price":"$36.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-tee-black","image":"https://shop.mattrifeofficial.com/cdn/shop/files/HOODIE-GRN-FRONT-2_0002_TEE-BLKFRONTcopy_a5e3ce90-34ea-487c-91cf-cc8b991af0e9.webp?v=1748903918&width=1066","tag":"CLUB RIFE","availability":"Check current stock","art":"CLUB RIFE"},{"name":"Club Rife Oval Hat","price":"$28.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-oval-hat","image":"https://shop.mattrifeofficial.com/cdn/shop/files/Hat-Oval-Black_a8e1fcf6-252d-48d6-b98c-788818c93a18.webp?v=1748903970&width=1066","tag":"CLUB RIFE","availability":"Check current stock","art":"RIFE"}];
 const FALLBACK_ARTICLES = [{"date":"2026-12-29","category":"TOUR NOTES","title":"New Orleans is next on the Stay Golden run","excerpt":"The next listed tour stop is Smoothie King Center on December 30. Check the event page for current ticket availability, local venue information and age guidance.","source":"Official tour calendar · Ticketmaster","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-new-orleans-louisiana-12-30-2026/event/1B006541C86E8852","slug":"new-orleans-stay-golden-december-2026"},{"date":"2026-12-29","category":"HOMETOWN SHOW","title":"A stadium homecoming in Columbus","excerpt":"Matt Rife: Homecoming with very special guests is scheduled for Ohio Stadium on July 17, 2027. Ticketmaster currently lists general admission, VIP packages and VIP travel options; availability and terms may change.","source":"Ticketmaster · Ohio State","url":"https://www.ticketmaster.com/matt-rife-homecoming-with-very-special-guests-columbus-07-17-2027/event/05006572F58BE1A3","slug":"matt-rife-homecoming-ohio-stadium-2027"},{"date":"2026-12-29","category":"THE COLLECTION","title":"The Stay Golden collection is in the shop","excerpt":"The official store lists the '26 World Tour Exclusive T-Shirt, the Stay Golden 2026 Camo Crew and more merchandise. Check the product page for live sizing, stock and shipping details.","source":"Official Matt Rife store","url":"https://shop.mattrifeofficial.com/","slug":"stay-golden-official-collection"}];
 
-const FALLBACK_MEDIA = {
-  "photos": [
-    {
-      "title": "Stay Golden — tour campaign",
-      "image": "https://mattrifeofficial.com/wp-content/uploads/2026/09/Website-Header-Horizontal-e1793690606461.jpg",
-      "alt": "Stay Golden World Tour campaign artwork from Matt Rife's official website",
-      "source": "OFFICIAL TOUR WEBSITE",
-      "sourceUrl": "https://mattrifeofficial.com/",
-      "shape": "wide"
-    },
-    {
-      "title": "Homecoming at Ohio Stadium",
-      "image": "https://mattrifeofficial.com/wp-content/uploads/2026/11/Static_Outdoor-Columbus_1400x400_MattRife_2027_Regional_Venue_Date.jpg",
-      "alt": "Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus",
-      "source": "OFFICIAL TOUR WEBSITE",
-      "sourceUrl": "https://mattrifeofficial.com/",
-      "shape": "wide"
-    },
-    {
-      "title": "Stay Golden World Tour portrait",
-      "image": "https://s1.ticketm.net/dam/a/238/b3bb5076-6b92-45d8-b5a5-e5e700a50238_TABLET_LANDSCAPE_LARGE_16_9.jpg",
-      "alt": "Matt Rife seated in a light blue jacket for Stay Golden World Tour promotion",
-      "source": "LIVE NATION",
-      "sourceUrl": "https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour",
-      "shape": "portrait"
-    },
-    {
-      "title": "Live on stage",
-      "image": "https://media.glamour.com/photos/655ce1f8d03d2a98d7850ff3/master/w_2560%2Cc_limit/MRSS_Unit_00640R.jpg",
-      "alt": "Matt Rife performing stand-up with a microphone",
-      "source": "GLAMOUR",
-      "sourceUrl": "https://www.glamour.com/story/matt-rife-tried-to-impress-the-guys-with-his-misogyny-it-backfired",
-      "shape": "portrait"
-    },
-    {
-      "title": "Under the stage lights",
-      "image": "https://cdn.i-scmp.com/sites/default/files/styles/768x768/public/d8/images/canvas/2023/11/28/1c02eed8-985c-4ccf-ac78-fb315e9c5f32_0fecb37c.jpg?itok=wofM_14a&v=1701156044",
-      "alt": "Matt Rife in a blue suit performing on stage",
-      "source": "SOUTH CHINA MORNING POST",
-      "sourceUrl": "https://www.scmp.com/lifestyle/entertainment/article/3243076/his-comedy-went-viral-tiktok-he-did-netflix-special-and-then-broke-ticketmaster-matt-rife-his-sold",
-      "shape": "portrait"
-    }
-  ],
-  "videos": [
-    {
-      "id": "n-QllIHjJns",
-      "title": "Christmas Compilation",
-      "eyebrow": "LATEST UPLOAD",
-      "date": "DEC 16, 2026",
-      "description": "Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.",
-      "url": "https://www.youtube.com/watch?v=n-QllIHjJns"
-    },
-    {
-      "id": "bdye9hNEe8c",
-      "title": "To Catch a Pred",
-      "eyebrow": "CROWD WORK",
-      "date": "DEC 08, 2026",
-      "description": "A Buffalo crowd-work moment from the official channel.",
-      "url": "https://www.youtube.com/watch?v=bdye9hNEe8c"
-    },
-    {
-      "id": "ksmZA_XZ1G8",
-      "title": "Breaking Records",
-      "eyebrow": "ON THE ROAD",
-      "date": "DEC 01, 2026",
-      "description": "A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.",
-      "url": "https://www.youtube.com/watch?v=ksmZA_XZ1G8"
-    },
-    {
-      "id": "cbSccTKPPjM",
-      "title": "Great Out Doors",
-      "eyebrow": "FESTIVAL MOMENTS",
-      "date": "SEP 29, 2026",
-      "description": "A collection of crowd-work highlights from the Great Outdoors Comedy Festival.",
-      "url": "https://www.youtube.com/watch?v=cbSccTKPPjM"
-    }
-  ],
-  "channel": "https://www.youtube.com/@MattRifeComedy"
-};
+const FALLBACK_MEDIA = {"photos":[{"title":"Stay Golden — tour campaign","image":"https://mattrifeofficial.com/wp-content/uploads/2026/09/Website-Header-Horizontal-e1793690606461.jpg","alt":"Stay Golden World Tour campaign artwork from Matt Rife's official website","source":"OFFICIAL TOUR WEBSITE","sourceUrl":"https://mattrifeofficial.com/","shape":"wide"},{"title":"Homecoming at Ohio Stadium","image":"https://mattrifeofficial.com/wp-content/uploads/2026/11/Static_Outdoor-Columbus_1400x400_MattRife_2027_Regional_Venue_Date.jpg","alt":"Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus","source":"OFFICIAL TOUR WEBSITE","sourceUrl":"https://mattrifeofficial.com/","shape":"wide"},{"title":"Stay Golden World Tour portrait","image":"https://s1.ticketm.net/dam/a/238/b3bb5076-6b92-45d8-b5a5-e5e700a50238_TABLET_LANDSCAPE_LARGE_16_9.jpg","alt":"Matt Rife seated in a light blue jacket for Stay Golden World Tour promotion","source":"LIVE NATION","sourceUrl":"https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour","shape":"portrait"},{"title":"Live on stage","image":"https://media.glamour.com/photos/655ce1f8d03d2a98d7850ff3/master/w_2560%2Cc_limit/MRSS_Unit_00640R.jpg","alt":"Matt Rife performing stand-up with a microphone","source":"GLAMOUR","sourceUrl":"https://www.glamour.com/story/matt-rife-tried-to-impress-the-guys-with-his-misogyny-it-backfired","shape":"portrait"},{"title":"Under the stage lights","image":"https://cdn.i-scmp.com/sites/default/files/styles/768x768/public/d8/images/canvas/2023/11/28/1c02eed8-985c-4ccf-ac78-fb315e9c5f32_0fecb37c.jpg?itok=wofM_14a&v=1701156044","alt":"Matt Rife in a blue suit performing on stage","source":"SOUTH CHINA MORNING POST","sourceUrl":"https://www.scmp.com/lifestyle/entertainment/article/3243076/his-comedy-went-viral-tiktok-he-did-netflix-special-and-then-broke-ticketmaster-matt-rife-his-sold","shape":"portrait"}],"videos":[{"id":"n-QllIHjJns","title":"Christmas Compilation","eyebrow":"LATEST UPLOAD","date":"DEC 16, 2026","description":"Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.","url":"https://www.youtube.com/watch?v=n-QllIHjJns"},{"id":"bdye9hNEe8c","title":"To Catch a Pred","eyebrow":"CROWD WORK","date":"DEC 08, 2026","description":"A Buffalo crowd-work moment from the official channel.","url":"https://www.youtube.com/watch?v=bdye9hNEe8c"},{"id":"ksmZA_XZ1G8","title":"Breaking Records","eyebrow":"ON THE ROAD","date":"DEC 01, 2026","description":"A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.","url":"https://www.youtube.com/watch?v=ksmZA_XZ1G8"},{"id":"cbSccTKPPjM","title":"Great Out Doors","eyebrow":"FESTIVAL MOMENTS","date":"SEP 29, 2026","description":"A collection of crowd-work highlights from the Great Outdoors Comedy Festival.","url":"https://www.youtube.com/watch?v=cbSccTKPPjM"}],"channel":"https://www.youtube.com/@MattRifeComedy"};
 
 const fmtDate = value => new Date(value + "T12:00:00").toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}).toUpperCase();
 function localDay(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;}
@@ -364,16 +350,16 @@ function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":
 function slugify(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,72)||"story";}
 
 function calendarUrl(event){
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(event.date||""))return "#";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(event.date||""))return "#";
   const toCalendarDate=value=>String(value||"").replace(/-/g,"");
   const start=toCalendarDate(event.date);
   let end=event.endDate;
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(end||"")){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(end||"")){
     const next=new Date(event.date+"T00:00:00Z");
     next.setUTCDate(next.getUTCDate()+1);
     end=next.toISOString().slice(0,10);
   }
-  const details=[event.tour||"Matt Rife live",event.url?"Tickets and event information: "+event.url:""].filter(Boolean).join("\\n");
+  const details=[event.tour||"Matt Rife live",event.url?"Tickets and event information: "+event.url:""].filter(Boolean).join("\n");
   const query=new URLSearchParams({
     action:"TEMPLATE",
     text:"Matt Rife — "+(event.venue||"Live show"),
