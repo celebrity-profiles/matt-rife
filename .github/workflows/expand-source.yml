@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'site-source.part*.b64'
+      - '.github/workflows/expand-source.yml'
 
 permissions:
   contents: write
