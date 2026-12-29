@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://matt-rife-site.matt-rife.workers.dev/sitemap.xml
