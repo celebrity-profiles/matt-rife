@@ -21,27 +21,210 @@ const FALLBACK_ARTICLES = [
   {date:"2026-12-29",category:"THE COLLECTION",title:"The Stay Golden collection is in the shop",excerpt:"The official store lists the '26 World Tour Exclusive T-Shirt, the Stay Golden 2026 Camo Crew and more merchandise. Check the product page for live sizing, stock and shipping details.",source:"Official Matt Rife store",url:"https://shop.mattrifeofficial.com/",slug:"stay-golden-official-collection"}
 ];
 
+const FALLBACK_MEDIA = {
+  "photos": [
+    {
+      "title": "Stay Golden — tour campaign",
+      "image": "https://mattrifeofficial.com/wp-content/uploads/2026/09/Website-Header-Horizontal-e1793690606461.jpg",
+      "alt": "Stay Golden World Tour campaign artwork from Matt Rife's official website",
+      "source": "OFFICIAL TOUR WEBSITE",
+      "sourceUrl": "https://mattrifeofficial.com/",
+      "shape": "wide"
+    },
+    {
+      "title": "Homecoming at Ohio Stadium",
+      "image": "https://mattrifeofficial.com/wp-content/uploads/2026/11/Static_Outdoor-Columbus_1400x400_MattRife_2027_Regional_Venue_Date.jpg",
+      "alt": "Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus",
+      "source": "OFFICIAL TOUR WEBSITE",
+      "sourceUrl": "https://mattrifeofficial.com/",
+      "shape": "wide"
+    },
+    {
+      "title": "Stay Golden World Tour portrait",
+      "image": "https://s1.ticketm.net/dam/a/238/b3bb5076-6b92-45d8-b5a5-e5e700a50238_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+      "alt": "Matt Rife seated in a light blue jacket for Stay Golden World Tour promotion",
+      "source": "LIVE NATION",
+      "sourceUrl": "https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour",
+      "shape": "portrait"
+    },
+    {
+      "title": "Live on stage",
+      "image": "https://media.glamour.com/photos/655ce1f8d03d2a98d7850ff3/master/w_2560%2Cc_limit/MRSS_Unit_00640R.jpg",
+      "alt": "Matt Rife performing stand-up with a microphone",
+      "source": "GLAMOUR",
+      "sourceUrl": "https://www.glamour.com/story/matt-rife-tried-to-impress-the-guys-with-his-misogyny-it-backfired",
+      "shape": "portrait"
+    },
+    {
+      "title": "Under the stage lights",
+      "image": "https://cdn.i-scmp.com/sites/default/files/styles/768x768/public/d8/images/canvas/2023/11/28/1c02eed8-985c-4ccf-ac78-fb315e9c5f32_0fecb37c.jpg?itok=wofM_14a&v=1701156044",
+      "alt": "Matt Rife in a blue suit performing on stage",
+      "source": "SOUTH CHINA MORNING POST",
+      "sourceUrl": "https://www.scmp.com/lifestyle/entertainment/article/3243076/his-comedy-went-viral-tiktok-he-did-netflix-special-and-then-broke-ticketmaster-matt-rife-his-sold",
+      "shape": "portrait"
+    }
+  ],
+  "videos": [
+    {
+      "id": "n-QllIHjJns",
+      "title": "Christmas Compilation",
+      "eyebrow": "LATEST UPLOAD",
+      "date": "DEC 16, 2026",
+      "description": "Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.",
+      "url": "https://www.youtube.com/watch?v=n-QllIHjJns"
+    },
+    {
+      "id": "bdye9hNEe8c",
+      "title": "To Catch a Pred",
+      "eyebrow": "CROWD WORK",
+      "date": "DEC 08, 2026",
+      "description": "A Buffalo crowd-work moment from the official channel.",
+      "url": "https://www.youtube.com/watch?v=bdye9hNEe8c"
+    },
+    {
+      "id": "ksmZA_XZ1G8",
+      "title": "Breaking Records",
+      "eyebrow": "ON THE ROAD",
+      "date": "DEC 01, 2026",
+      "description": "A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.",
+      "url": "https://www.youtube.com/watch?v=ksmZA_XZ1G8"
+    },
+    {
+      "id": "cbSccTKPPjM",
+      "title": "Great Out Doors",
+      "eyebrow": "FESTIVAL MOMENTS",
+      "date": "SEP 29, 2026",
+      "description": "A collection of crowd-work highlights from the Great Outdoors Comedy Festival.",
+      "url": "https://www.youtube.com/watch?v=cbSccTKPPjM"
+    }
+  ],
+  "channel": "https://www.youtube.com/@MattRifeComedy"
+};
+
 const fmtDate = value => new Date(value + "T12:00:00").toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}).toUpperCase();
 function localDay(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;}
 function safeExternal(url){try{const u=new URL(url,location.origin);return u.protocol==="https:"?u.href:"#";}catch{return "#";}}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
 function slugify(value){return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,72)||"story";}
 
-function renderEvents(events){
+function calendarUrl(event){
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(event.date||""))return "#";
+  const toCalendarDate=value=>String(value||"").replace(/-/g,"");
+  const start=toCalendarDate(event.date);
+  let end=event.endDate;
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(end||"")){
+    const next=new Date(event.date+"T00:00:00Z");
+    next.setUTCDate(next.getUTCDate()+1);
+    end=next.toISOString().slice(0,10);
+  }
+  const details=[event.tour||"Matt Rife live",event.url?"Tickets and event information: "+event.url:""].filter(Boolean).join("\\n");
+  const query=new URLSearchParams({
+    action:"TEMPLATE",
+    text:"Matt Rife — "+(event.venue||"Live show"),
+    dates:start+"/"+toCalendarDate(end),
+    details,
+    location:[event.venue,event.city].filter(Boolean).join(", ")
+  });
+  return "https://calendar.google.com/calendar/render?"+query.toString();
+}
+
+function renderEvents(events,query=""){
   const root=document.getElementById("eventsList");
   if(!root)return;
   const upcoming=(events||[]).filter(e=>e.date>=localDay()).sort((a,b)=>a.date.localeCompare(b.date));
+  const needle=query.trim().toLowerCase();
+  const visible=upcoming.filter(e=>!needle||[e.venue,e.city,e.tour,e.date,e.dateLabel].join(" ").toLowerCase().includes(needle));
   const count=document.getElementById("showCount");
-  if(count)count.textContent=upcoming.length+" UPCOMING DATES";
-  if(!upcoming.length){root.innerHTML='<p class="loading-line">New dates are announced soon. Check the official tour calendar for the latest.</p>';return;}
-  root.innerHTML=upcoming.map(e=>'<article class="event-row"><div class="event-date"><strong>'+escapeHTML(e.dateLabel||fmtDate(e.date).replace(", 20"," / "))+'</strong><span>'+escapeHTML(e.day||"")+'</span></div><div class="event-name"><strong>'+escapeHTML(e.venue)+'</strong><span>'+escapeHTML(e.city)+'</span><span class="event-tag">'+escapeHTML(e.tour||"Stay Golden World Tour")+'</span></div><div class="event-place">'+escapeHTML(e.time||e.status||"Tickets")+'</div><a class="event-ticket" href="'+safeExternal(e.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(e.cta||"Tickets")+' <span aria-hidden="true">↗</span></a></article>').join("");
+  if(count)count.textContent=needle?(visible.length+" MATCHING SHOWS"):(upcoming.length+" UPCOMING DATES");
+  if(!visible.length){
+    root.innerHTML='<p class="loading-line">'+(needle?'No shows match that search. Try another city or venue.':'New dates are announced soon. Check the official tour calendar for the latest.')+'</p>';
+  }else{
+    root.innerHTML=visible.map(e=>'<article class="event-row"><div class="event-date"><strong>'+escapeHTML(e.dateLabel||fmtDate(e.date).replace(", 20"," / "))+'</strong><span>'+escapeHTML(e.day||"")+'</span></div><div class="event-name"><strong>'+escapeHTML(e.venue)+'</strong><span>'+escapeHTML(e.city)+'</span><span class="event-tag">'+escapeHTML(e.tour||"Stay Golden World Tour")+'</span></div><div class="event-place">'+escapeHTML(e.time||e.status||"Tickets")+'<a class="calendar-link" href="'+calendarUrl(e)+'" target="_blank" rel="noopener noreferrer">＋ Save date</a></div><a class="event-ticket" href="'+safeExternal(e.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(e.cta||"Tickets")+' <span aria-hidden="true">↗</span></a></article>').join("");
+  }
   const first=upcoming[0];
-  const date=document.getElementById("nextShowDate"),venue=document.getElementById("nextShowVenue"),link=document.getElementById("nextShowLink");
-  if(date)date.textContent=first.dateLabel||fmtDate(first.date);
-  if(venue)venue.textContent=first.venue+" · "+first.city;
-  if(link)link.href=safeExternal(first.url);
+  const date=document.getElementById("nextShowDate"),venue=document.getElementById("nextShowVenue"),link=document.getElementById("nextShowLink"),countdown=document.getElementById("nextShowCountdown");
+  if(first){
+    if(date)date.textContent=first.dateLabel||fmtDate(first.date);
+    if(venue)venue.textContent=first.venue+" · "+first.city;
+    if(link)link.href=safeExternal(first.url);
+    if(countdown){
+      const target=new Date(first.date+"T00:00:00Z");
+      const today=new Date();today.setUTCHours(0,0,0,0);
+      const days=Math.max(0,Math.ceil((target-today)/86400000));
+      countdown.textContent=days===0?"TODAY":days===1?"1 DAY TO GO":days+" DAYS TO GO";
+    }
+  }else{
+    if(date)date.textContent="COMING SOON";
+    if(venue)venue.textContent="New dates are announced through the official tour calendar.";
+    if(countdown)countdown.textContent="STAY TUNED";
+  }
 }
 
+function mountVideo(button){
+  const videoId=button?.dataset.videoId||"";
+  if(!/^[A-Za-z0-9_-]{11}$/.test(videoId))return;
+  const title=button.dataset.videoTitle||"Matt Rife video";
+  const host=button.closest(".media-video-embed")||button.closest(".watch-image");
+  if(!host)return;
+  const iframe=document.createElement("iframe");
+  iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&rel=0";
+  iframe.title=title;
+  iframe.loading="lazy";
+  iframe.referrerPolicy="strict-origin-when-cross-origin";
+  iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen=true;
+  iframe.className="inline-video-frame";
+  host.replaceChildren(iframe);
+}
+
+function renderMedia(media){
+  const photos=Array.isArray(media?.photos)?media.photos:[];
+  const videos=Array.isArray(media?.videos)?media.videos:[];
+  const gallery=document.getElementById("galleryGrid");
+  const videoGrid=document.getElementById("mediaVideoGrid");
+  if(gallery){
+    gallery.innerHTML=photos.map((photo,index)=>'<article class="gallery-card gallery-'+escapeHTML(photo.shape||"portrait")+'"><button class="gallery-image-button" type="button" data-photo-index="'+index+'" aria-label="Enlarge '+escapeHTML(photo.title)+'"><img src="'+safeExternal(photo.image)+'" alt="'+escapeHTML(photo.alt||photo.title)+'" loading="lazy" decoding="async"><span class="gallery-expand" aria-hidden="true">↗</span></button><div class="gallery-caption"><strong>'+escapeHTML(photo.title)+'</strong><a href="'+safeExternal(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(photo.source||"SOURCE")+' ↗</a></div></article>').join("");
+    gallery.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{img.closest(".gallery-card")?.classList.add("media-image-unavailable");},{once:true}));
+    gallery.addEventListener("click",event=>{
+      const trigger=event.target.closest("[data-photo-index]");
+      if(!trigger)return;
+      const selected=photos[Number(trigger.dataset.photoIndex)];
+      if(!selected)return;
+      const dialog=document.getElementById("photoDialog");
+      const dialogImage=document.getElementById("photoDialogImage");
+      const caption=document.getElementById("photoDialogCaption");
+      const source=document.getElementById("photoDialogSource");
+      if(!dialog||!dialogImage||!caption||!source)return;
+      dialogImage.src=safeExternal(selected.image);
+      dialogImage.alt=selected.alt||selected.title||"";
+      caption.textContent=(selected.title||"")+" · "+(selected.source||"");
+      source.href=safeExternal(selected.sourceUrl);
+      if(typeof dialog.showModal==="function")dialog.showModal();else window.open(selected.image,"_blank","noopener");
+    });
+  }
+  if(videoGrid){
+    videoGrid.innerHTML=videos.map((video,index)=>{
+      const id=/^[A-Za-z0-9_-]{11}$/.test(video.id||"")?video.id:"";
+      const thumbnail="https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg";
+      return '<article class="media-video-card"><div class="media-video-embed"><button class="media-video-button" type="button" data-video-id="'+escapeHTML(id)+'" data-video-title="'+escapeHTML(video.title||"Matt Rife video")+'" aria-label="Play '+escapeHTML(video.title||"video")+'"><img src="'+thumbnail+'" alt="" loading="lazy" decoding="async"><span class="media-video-play" aria-hidden="true">▶</span><span class="media-video-duration">YOUTUBE</span></button></div><div class="media-video-meta"><span>'+escapeHTML(video.eyebrow||"VIDEO")+'</span><span>'+escapeHTML(video.date||"")+'</span></div><h4>'+escapeHTML(video.title||"Official video")+'</h4><p>'+escapeHTML(video.description||"")+'</p><a href="'+safeExternal(video.url||"https://www.youtube.com/@MattRifeComedy")+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></article>';
+    }).join("");
+    videoGrid.addEventListener("click",event=>{
+      const trigger=event.target.closest("[data-video-id]");
+      if(trigger)mountVideo(trigger);
+    });
+  }
+}
+
+function initMediaControls(){
+  const feature=document.getElementById("featureVideo");
+  feature?.addEventListener("click",event=>{
+    const trigger=event.target.closest("[data-video-id]");
+    if(trigger)mountVideo(trigger);
+  });
+  const dialog=document.getElementById("photoDialog");
+  document.getElementById("photoDialogClose")?.addEventListener("click",()=>dialog?.close());
+  dialog?.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+}
 function renderProducts(products,filter="all",query=""){
   const root=document.getElementById("productGrid");
   if(!root)return;
@@ -70,28 +253,50 @@ async function loadJson(path,fallback){
 }
 
 async function init(){
-  const [events,products,articles]=await Promise.all([
+  const [events,products,articles,media]=await Promise.all([
     loadJson("/content/events.json",FALLBACK_EVENTS),
     loadJson("/content/products.json",FALLBACK_PRODUCTS),
-    loadJson("/content/articles.json",FALLBACK_ARTICLES)
+    loadJson("/content/articles.json",FALLBACK_ARTICLES),
+    loadJson("/content/media.json",FALLBACK_MEDIA)
   ]);
   renderEvents(events);
   renderProducts(products);
   renderArticles(articles);
+  renderMedia(media);
+  initMediaControls();
+
   const search=document.getElementById("shopSearch");
   let activeFilter="all";
   document.querySelectorAll(".filter-chip").forEach(button=>button.addEventListener("click",()=>{
     document.querySelectorAll(".filter-chip").forEach(x=>x.classList.remove("active"));
     button.classList.add("active");
-    activeFilter=button.dataset.filter;
-    renderProducts(products,activeFilter,search?.value||"");
+    renderProducts(products,activeFilter=button.dataset.filter,search?.value||"");
   }));
   search?.addEventListener("input",()=>renderProducts(products,activeFilter,search.value));
-}
 
+  const eventSearch=document.getElementById("eventSearch");
+  eventSearch?.addEventListener("input",()=>renderEvents(events,eventSearch.value));
+}
 const toggle=document.getElementById("menuToggle");
 const nav=document.getElementById("mainNav");
 toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");}));
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
 init();
+
+
+/* Lightweight share and page-navigation helpers. */
+const shareButton=document.getElementById("shareSite");
+shareButton?.addEventListener("click",async()=>{
+  const shareData={title:document.title,text:"Explore Matt Rife tour dates, videos and merchandise.",url:location.href};
+  try{
+    if(navigator.share)await navigator.share(shareData);
+    else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);shareButton.textContent="LINK COPIED";}
+    else window.prompt("Copy this website link:",location.href);
+  }catch(error){if(error?.name!=="AbortError")shareButton.textContent="SHARE UNAVAILABLE";}
+});
+const backToTop=document.getElementById("backToTop");
+const updateBackToTop=()=>backToTop?.classList.toggle("visible",window.scrollY>650);
+window.addEventListener("scroll",updateBackToTop,{passive:true});
+updateBackToTop();
+backToTop?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
