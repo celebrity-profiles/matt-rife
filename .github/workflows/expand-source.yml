@@ -3,7 +3,7 @@ name: Expand website source archive
 on:
   push:
     paths:
-      - site-source.tar.gz
+      - 'site-source.part*.b64'
 
 permissions:
   contents: write
@@ -14,10 +14,20 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Expand source into repository
+
+      - name: Verify and expand complete website source
+        shell: bash
         run: |
-          tar -xzf site-source.tar.gz -C .
-          rm site-source.tar.gz
+          set -euo pipefail
+          cat site-source.part*.b64 > .site-source.tar.gz.b64
+          test "$(wc -c < .site-source.tar.gz.b64)" -eq 39168
+          base64 -d .site-source.tar.gz.b64 > .site-source.tar.gz
+          test "$(stat -c%s .site-source.tar.gz)" -eq 29375
+          echo "5571bd4607035c7357b19fdd087d76136bcbbec58367360b209ac6a50b85c124  .site-source.tar.gz" | sha256sum --check -
+          gzip -t .site-source.tar.gz
+          tar -tzf .site-source.tar.gz > /dev/null
+          tar -xzf .site-source.tar.gz -C .
+          rm -f site-source.part*.b64 .site-source.tar.gz.b64 .site-source.tar.gz site-source.tar.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
