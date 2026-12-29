@@ -5,6 +5,8 @@ A polished, responsive artist-site experience for Matt Rife, built as a static-f
 ## Experience
 
 - **Home / profile:** a portrait-led landing page, short biography, official video channel and social links.
+- **Media room:** editorial photo wall with source links, accessible photo viewer, click-to-play privacy-enhanced YouTube embeds and a curated media catalogue in `content/media.json`.
+- **Live interactions:** searchable show listings, Google Calendar save links, next-show countdown, product search/filters, mobile navigation and share/back-to-top controls.
 - **Shows:** date-led tour listings with links to the specific event page. Ticket prices, availability, seating, fees and event policies remain with the official ticketing partner.
 - **Shop:** searchable product grid with category filters, product photography and direct product links. The Bag link opens the existing Shopify cart; Shopify remains the system of record for variants, inventory, shipping, tax and payment.
 - **Club Rife:** dedicated collection page for the two current Club Rife products.
@@ -57,7 +59,7 @@ Protect `/admin*` with a Cloudflare Access self-hosted application and an allow 
 4. adds short, attributed tour-note and news entries to `content/articles.json`;
 5. commits content changes to `main`, causing the Git-connected Pages project to rebuild.
 
-The event updater deliberately does not fabricate event records or replace ticket URLs with a generic artist listing. New events and their direct links should be added to `content/events.json` once verified.
+The event updater deliberately does not fabricate event records or replace ticket URLs with a generic artist listing. New events and their direct links should be added to `content/events.json and `content/media.json`` once verified.
 
 Enable GitHub Actions and ensure the repository setting **Actions → General → Workflow permissions** allows the `GITHUB_TOKEN` to read and write repository contents.
 
