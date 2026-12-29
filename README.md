@@ -72,7 +72,7 @@ Enable GitHub Actions and ensure the repository setting **Actions â†’ General â†
 
 ## Source destinations
 
-- Official site / tour: https://www.officialmattrife.com/
+- Official site / tour: https://mattrifeofficial.com/
 - Official store: https://shop.mattrifeofficial.com/
 - Official Club Rife collection: https://shop.mattrifeofficial.com/collections/club-rife
 - Ticketmaster artist listing: https://www.ticketmaster.com/artist/2431961
