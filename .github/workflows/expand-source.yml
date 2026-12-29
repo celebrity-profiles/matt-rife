@@ -27,6 +27,10 @@ jobs:
           gzip -t .site-source.tar.gz
           tar -tzf .site-source.tar.gz > /dev/null
           tar -xzf .site-source.tar.gz -C .
+          if [ -f .github/workflows/content-refresh.yml ]; then
+            mkdir -p automation
+            mv .github/workflows/content-refresh.yml automation/content-refresh.workflow.yml
+          fi
           rm -f site-source.part*.b64 .site-source.tar.gz.b64 .site-source.tar.gz site-source.tar.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
