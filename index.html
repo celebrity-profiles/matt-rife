@@ -27,7 +27,7 @@
     <a class="wordmark" href="/" aria-label="Matt Rife home">MATT<span>RIFE</span><i>®</i></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#shows">Shows</a><a href="#watch">Watch</a><a href="#about">About</a><a href="#journal">Journal</a><a href="#shop">Shop</a><a href="#membership">Memberships</a>
+      <a href="#shows">Shows</a><a href="#watch">Watch</a><a href="#media">Media</a><a href="#about">About</a><a href="#journal">Journal</a><a href="#shop">Shop</a><a href="#membership">Memberships</a>
     </nav>
     <div class="header-actions"><a class="header-bag" href="https://shop.mattrifeofficial.com/cart" target="_blank" rel="noopener noreferrer" aria-label="Open the official shop bag">Bag <span aria-hidden="true">↗</span></a><a class="header-cta" href="#shows">Get tickets <span aria-hidden="true">↗</span></a></div>
   </header>
@@ -51,7 +51,7 @@
 
     <section class="next-show-band" aria-label="Next show">
       <div class="next-show-label"><span class="live-dot"></span> NEXT UP</div>
-      <div class="next-show-main"><strong id="nextShowDate">DEC 30, 2026</strong><span id="nextShowVenue">Smoothie King Center · New Orleans, LA</span></div>
+      <div class="next-show-main"><strong id="nextShowDate">DEC 30, 2026</strong><span id="nextShowVenue">Smoothie King Center · New Orleans, LA</span><small id="nextShowCountdown">NEXT SHOW</small></div>
       <a id="nextShowLink" href="https://www.ticketmaster.com/artist/2431961" target="_blank" rel="noopener">Tickets <span>↗</span></a>
     </section>
 
@@ -60,15 +60,24 @@
         <div><p class="eyebrow">THE ROAD AHEAD</p><h2>COME OUT.<br><em>LET'S GET LOUD.</em></h2></div>
         <p class="section-aside">The Stay Golden World Tour. New cities, familiar faces, and stories that probably should have stayed in the group chat.</p>
       </div>
-      <div class="show-toolbar"><span id="showCount">UPCOMING DATES</span><a href="https://www.officialmattrife.com/" target="_blank" rel="noopener">Full tour info <span>↗</span></a></div>
+      <div class="show-toolbar"><span id="showCount">UPCOMING DATES</span><a href="https://mattrifeofficial.com/" target="_blank" rel="noopener">Full tour info <span>↗</span></a></div><label class="event-search"><span class="sr-only">Search upcoming shows</span><input id="eventSearch" type="search" placeholder="Search by city, venue or date" autocomplete="off"><span aria-hidden="true">⌕</span></label>
       <div id="eventsList" class="events-list" aria-live="polite"><div class="loading-line">Loading dates…</div></div>
       <p class="fine-print">Dates and availability can change. Ticket links open the event's official ticketing destination.</p>
     </section>
 
     <section class="watch-section" id="watch">
-      <div class="watch-image"><img src="https://akns-images.eonline.com/eol_images/Entire_Site/202456/cr_1200x1200-240606070448-GettyImages-1455238895.jpg?crop=1080%3A1080%3Bcenter%2Ctop&fit=around%7C1080%3A1080&output-quality=90" alt="Matt Rife performing on stage with a microphone" loading="lazy"><div class="watch-play" aria-hidden="true">▶</div></div>
+      <div class="watch-image media-video-embed" id="featureVideo"><img src="https://i.ytimg.com/vi/n-QllIHjJns/maxresdefault.jpg" alt="Thumbnail for Christmas Compilation on Matt Rife’s verified YouTube channel" loading="lazy" decoding="async"><button class="watch-play" type="button" data-video-id="n-QllIHjJns" data-video-title="Christmas Compilation — Matt Rife" aria-label="Play Christmas Compilation on YouTube">▶</button><span class="watch-video-label">LATEST OFFICIAL VIDEO</span></div>
       <div class="watch-copy"><p class="eyebrow eyebrow-light">A FRONT ROW FEELING</p><h2>YOU HAD<br>TO BE <em>THERE.</em></h2><p>Quick clips, full sets, and the moments that never make it into the recap. Catch the latest from the official channel.</p><a class="button button-light" href="https://www.youtube.com/@MattRifeComedy" target="_blank" rel="noopener">Watch on YouTube <span>↗</span></a><div class="watch-note">NO TWO SHOWS ARE THE SAME.</div></div>
     </section>
+
+<section class="media-room section-wrap" id="media">
+<div class="section-heading"><div><p class="eyebrow">THE MEDIA ROOM</p><h2>IN THE<br><em>FRAME.</em></h2></div><p class="section-aside">Selected tour imagery and videos from Matt Rife’s public channels, official campaign pages and credited publishers. Select a photo to enlarge it or a video to play it here.</p></div>
+<div class="media-subheading"><h3>PHOTO WALL</h3><a href="https://www.instagram.com/mattrife/" target="_blank" rel="noopener noreferrer">More on Instagram ↗</a></div>
+<div class="gallery-grid" id="galleryGrid"><div class="loading-line">Loading gallery…</div></div>
+<div class="media-subheading media-video-heading"><h3>WATCH THE LATEST</h3><a href="https://www.youtube.com/@MattRifeComedy" target="_blank" rel="noopener noreferrer">Open verified YouTube channel ↗</a></div>
+<div class="media-video-grid" id="mediaVideoGrid"><div class="loading-line">Loading videos…</div></div>
+<p class="fine-print">Video playback is embedded from the public YouTube channel. Photo captions link to the original image source or publisher. Media remains hosted by its respective source.</p>
+</section>
 
     <section class="about-section section-wrap" id="about">
       <div class="about-index"><span>01</span><span>ABOUT MATT</span></div>
@@ -93,7 +102,7 @@
         <p class="eyebrow eyebrow-light">THE INNER CIRCLE</p>
         <div class="club-mark">CLUB<br><span>RIFE</span><i>®</i></div>
         <p class="club-copy">A distinct collection for the people who know. Explore Club Rife apparel, then stay close to the latest show announcements and official updates.</p>
-        <div class="club-actions"><a class="button button-acid" href="https://shop.mattrifeofficial.com/collections/club-rife" target="_blank" rel="noopener noreferrer">Explore Club Rife <span>↗</span></a><a class="club-secondary" href="https://www.officialmattrife.com/" target="_blank" rel="noopener noreferrer">Official updates <span>↗</span></a></div>
+        <div class="club-actions"><a class="button button-acid" href="https://shop.mattrifeofficial.com/collections/club-rife" target="_blank" rel="noopener noreferrer">Explore Club Rife <span>↗</span></a><a class="club-secondary" href="https://mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">Official updates <span>↗</span></a></div>
         <div class="club-benefits"><div><b>01</b><span>Official collection</span></div><div><b>02</b><span>New drop alerts</span></div><div><b>03</b><span>Tour announcements</span></div></div>
       </div>
       <div class="club-side-note">GOOD COMPANY<br>ONLY.</div>
@@ -111,7 +120,7 @@
           <div class="membership-symbol">✳</div>
           <h3>THE<br>LIST.</h3>
           <p>Tour announcements, new merchandise drops and selected updates from the road.</p>
-          <a href="https://www.officialmattrife.com/" target="_blank" rel="noopener noreferrer">Join the official mailing list <span>↗</span></a>
+          <a href="https://mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">Join the official mailing list <span>↗</span></a>
         </article>
         <article class="membership-card membership-golden">
           <div class="membership-meta"><span>02 / THE INNER CIRCLE</span><span>COMING SOON</span></div>
@@ -158,15 +167,17 @@
     </section>
 
     <section class="newsletter-section">
-      <div class="newsletter-inner"><p class="eyebrow eyebrow-light">DON'T BE THE LAST TO KNOW</p><h2>GOOD THINGS<br>HAPPEN <em>FIRST.</em></h2><p>Tour announcements, new drops and the occasional reason to clear your calendar.</p><a class="button button-acid" href="https://www.officialmattrife.com/" target="_blank" rel="noopener">Join the official mailing list <span>↗</span></a></div>
+      <div class="newsletter-inner"><p class="eyebrow eyebrow-light">DON’T BE THE LAST TO KNOW</p><h2>GOOD THINGS<br>HAPPEN <em>FIRST.</em></h2><p>Tour announcements, new drops and the occasional reason to clear your calendar.</p><a class="button button-acid" href="https://laylo.com/mattrife" target="_blank" rel="noopener noreferrer">Get official text updates <span>↗</span></a></div>
       <div class="newsletter-doodle" aria-hidden="true">MR<br>✳</div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-top"><a class="wordmark wordmark-footer" href="/">MATT<span>RIFE</span><i>®</i></a><p>THE NIGHT IS YOUNG.<br>MAKE IT COUNT.</p><div class="footer-social"><a href="https://www.instagram.com/mattrife/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@matt_rife" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.youtube.com/@MattRifeComedy" target="_blank" rel="noopener">YouTube ↗</a></div></div>
-    <div class="footer-bottom"><span>© <span id="year">2026</span> MATT RIFE</span><span>MADE FOR THE PEOPLE WHO SHOW UP.</span><a href="https://www.officialmattrife.com/" target="_blank" rel="noopener noreferrer">Official site ↗</a><a href="https://shop.mattrifeofficial.com/account" target="_blank" rel="noopener noreferrer">Store account ↗</a><a href="#faq">FAQ ↗</a></div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> MATT RIFE</span><span>MADE FOR THE PEOPLE WHO SHOW UP.</span><a href="https://mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">Official site ↗</a><a href="https://shop.mattrifeofficial.com/account" target="_blank" rel="noopener noreferrer">Store account ↗</a><a href="#faq">FAQ ↗</a></div>
   </footer>
+  <dialog class="photo-dialog" id="photoDialog" aria-label="Photo viewer"><button class="photo-dialog-close" id="photoDialogClose" type="button" aria-label="Close photo viewer">×</button><figure><img id="photoDialogImage" alt=""><figcaption id="photoDialogCaption"></figcaption></figure><a id="photoDialogSource" href="#" target="_blank" rel="noopener noreferrer">View original source ↗</a></dialog>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   <script src="/app.js" defer></script>
 </body>
 </html>
