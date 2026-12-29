@@ -31,14 +31,14 @@ css_source = (ROOT / "styles.css").read_text(encoding="utf-8")
 js_source = (ROOT / "app.js").read_text(encoding="utf-8")
 
 for name, data in [("EVENTS", events), ("PRODUCTS", products), ("ARTICLES", articles)]:
-    pattern = rf"const FALLBACK_{name} = \\[.*?\\];"
+    pattern = rf"const FALLBACK_{name} = \[.*?\];"
     replacement = f"const FALLBACK_{name} = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};"
     js_source, count = re.subn(pattern, lambda _: replacement, js_source, count=1, flags=re.S)
     if count != 1:
         raise SystemExit(f"Could not inline content/{name.lower()}.json into app.js")
 
 media_replacement = f"const FALLBACK_MEDIA = {json.dumps(media, ensure_ascii=False, separators=(',', ':'))};"
-js_source, media_count = re.subn(r"const FALLBACK_MEDIA = \\{.*?\\};", lambda _: media_replacement, js_source, count=1, flags=re.S)
+js_source, media_count = re.subn(r"const FALLBACK_MEDIA = \{.*?\};", lambda _: media_replacement, js_source, count=1, flags=re.S)
 if media_count != 1:
     raise SystemExit("Could not inline content/media.json into app.js")
 
