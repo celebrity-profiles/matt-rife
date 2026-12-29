@@ -24,12 +24,13 @@ read_json = lambda name: json.loads((ROOT / "content" / name).read_text(encoding
 events = read_json("events.json")
 products = read_json("products.json")
 articles = read_json("articles.json")
+media = read_json("media.json")
 
 html_source = (ROOT / "index.html").read_text(encoding="utf-8")
 css_source = (ROOT / "styles.css").read_text(encoding="utf-8")
 js_source = (ROOT / "app.js").read_text(encoding="utf-8")
 
-for name, data in [("EVENTS", events), ("PRODUCTS", products), ("ARTICLES", articles)]:
+for name, data in [("EVENTS", events), ("PRODUCTS", products), ("ARTICLES", articles), ("MEDIA", media)]:
     pattern = rf"const FALLBACK_{name} = \[.*?\];"
     replacement = f"const FALLBACK_{name} = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};"
     js_source, count = re.subn(pattern, lambda _: replacement, js_source, count=1, flags=re.S)
@@ -62,7 +63,7 @@ if not_found_source.exists():
 # Expose the structured content for the client renderer and future integrations.
 content_dir = DIST / "content"
 content_dir.mkdir()
-for filename in ["events.json", "products.json", "articles.json"]:
+for filename in ["events.json", "products.json", "articles.json", "media.json"]:
     shutil.copy2(ROOT / "content" / filename, content_dir / filename)
 
 # Generated, crawlable article pages; every page keeps the original publisher link visible.
