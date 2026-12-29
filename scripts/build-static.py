@@ -41,7 +41,7 @@ html_source = html_source.replace('<script src="/app.js" defer></script>', "<scr
 html_source = re.sub(r'\s*<link rel="manifest" href="/manifest.webmanifest">', "", html_source)
 html_source = html_source.replace(
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
-    '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23161714%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23d8f36a%22%3EMR%3C/text%3E%3C/svg%3E"'
+    '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23161714%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23d8f36a%22%3EMR%3C/text%3E%3C/svg%3E">'
 )
 (DIST / "index.html").write_text(html_source, encoding="utf-8")
 
