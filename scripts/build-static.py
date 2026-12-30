@@ -25,6 +25,55 @@ events = read_json("events.json")
 products = read_json("products.json")
 articles = read_json("articles.json")
 media = read_json("media.json")
+def esc(value):
+    return html.escape(str(value or ""), quote=True)
+
+def render_product_card(product):
+    name = esc(product.get("name", "Official merchandise"))
+    image = esc(product.get("image", ""))
+    art = esc(product.get("art", "MATT RIFE"))
+    visual = (f'<img src="{image}" alt="{name}" loading="lazy" decoding="async" data-art="{art}">'
+              if image else f'<div class="product-art">{art}</div>')
+    return f'''<article class="product-card">
+      <a href="{esc(product.get('url', 'https://shop.mattrifeofficial.com/'))}" target="_blank" rel="noopener noreferrer" aria-label="View {name} in the official store">
+        <div class="product-image">{visual}<span class="product-label">{esc(product.get('tag', 'Official'))}</span></div>
+      </a>
+      <div class="product-info"><h3>{name}</h3><strong>{esc(product.get('price', 'View item'))}</strong></div>
+      <div class="product-bottom"><span class="product-availability">{esc(product.get('availability', 'Official store'))}</span>
+      <a class="product-link" href="{esc(product.get('url', 'https://shop.mattrifeofficial.com/'))}" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>'''
+
+def render_gallery_photo(photo, index):
+    title = esc(photo.get("title", "Matt Rife photo"))
+    image = esc(photo.get("image", ""))
+    alt = esc(photo.get("alt", title))
+    source = esc(photo.get("source", "SOURCE"))
+    source_url = esc(photo.get("sourceUrl", "https://mattrifeofficial.com/"))
+    shape = esc(photo.get("shape", "portrait"))
+    fallback = esc(photo.get("fallback", ""))
+    fallback_attr = f' onerror="this.onerror=null;this.src=\'{fallback}\'"' if fallback else ""
+    return f'''<article class="gallery-card gallery-{shape}">
+      <a class="gallery-image-button" href="{image}" target="_blank" rel="noopener noreferrer" aria-label="Open {title}">
+        <img src="{image}" alt="{alt}" loading="lazy" decoding="async"{fallback_attr}>
+        <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="gallery-caption"><strong>{title}</strong><a href="{source_url}" target="_blank" rel="noopener noreferrer">{source} ↗</a></div>
+    </article>'''
+
+def render_video_card(video):
+    video_id = str(video.get("id", ""))
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        return ""
+    title = esc(video.get("title", "Matt Rife video"))
+    embed = f"https://www.youtube-nocookie.com/embed/{video_id}?rel=0"
+    return f'''<article class="media-video-card">
+      <div class="media-video-embed"><iframe class="inline-video-frame" src="{embed}" title="{title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="media-video-meta"><span>{esc(video.get("eyebrow", "VIDEO"))}</span><span>{esc(video.get("date", ""))}</span></div>
+      <h4>{title}</h4><p>{esc(video.get("description", ""))}</p>
+      <a href="{esc(video.get("url", "https://www.youtube.com/@MattRifeComedy"))}" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+    </article>'''
+
+
 
 html_source = (ROOT / "index.html").read_text(encoding="utf-8")
 css_source = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -44,6 +93,25 @@ if media_count != 1:
 
 html_source = html_source.replace('<link rel="stylesheet" href="/styles.css">', "<style>\n" + css_source + "\n</style>")
 html_source = html_source.replace('<script src="/app.js" defer></script>', "<script>\n" + js_source + "\n</script>")
+
+# Render essential media and merchandise directly into HTML. The site stays visual even
+# before JavaScript starts, on slow iOS connections, or when scripts are blocked.
+gallery_html = "\\n".join(render_gallery_photo(photo, i) for i, photo in enumerate(media.get("photos", [])))
+videos_html = "\\n".join(render_video_card(video) for video in media.get("videos", []))
+products_html = "\\n".join(render_product_card(product) for product in products)
+html_source = html_source.replace(
+    '<div class="gallery-grid" id="galleryGrid"><div class="loading-line">Loading gallery…</div></div>',
+    f'<div class="gallery-grid" id="galleryGrid">{gallery_html}</div>'
+)
+html_source = html_source.replace(
+    '<div class="media-video-grid" id="mediaVideoGrid"><div class="loading-line">Loading videos…</div></div>',
+    f'<div class="media-video-grid" id="mediaVideoGrid">{videos_html}</div>'
+)
+html_source = html_source.replace(
+    '<div class="product-grid" id="productGrid"><div class="loading-line">Loading the collection…</div></div>',
+    f'<div class="product-grid" id="productGrid">{products_html}</div>'
+)
+
 html_source = re.sub(r'\s*<link rel="manifest" href="/manifest.webmanifest">', "", html_source)
 html_source = html_source.replace(
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
@@ -74,9 +142,6 @@ for filename in ["events.json", "products.json", "articles.json", "media.json"]:
 # Generated, crawlable article pages; every page keeps the original publisher link visible.
 article_dir = DIST / "journal"
 article_dir.mkdir()
-
-def esc(value):
-    return html.escape(str(value or ""), quote=True)
 
 def slugify(value):
     value = re.sub(r"[^a-z0-9]+", "-", str(value or "").lower()).strip("-")
