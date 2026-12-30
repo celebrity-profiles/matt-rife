@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Matt Rife — Stay Golden">
   <meta property="og:description" content="The latest from Matt Rife. Find a show, watch the comedy and shop the official collection.">
-  <meta property="og:image" content="https://images.discovery-prod.axs.com/2025/11/matt-rife_11-10-25_20_6911f787570ff.jpg">
+  <meta property="og:image" content="https://public.laylo.com/resized_drop_images/20251114-a880dfbf89e4_1280.jpeg">
   <title>Matt Rife — Stay Golden</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,6 +175,30 @@
 
 .watch-image:has(.inline-video-frame):after{display:none}.watch-image:has(.inline-video-frame) .inline-video-frame{z-index:3}
 
+
+/* iOS-safe vector iconography and same-origin media presentation. */
+.icon-starburst,.icon-spark,.icon-wave{display:inline-block;vertical-align:middle;flex:0 0 auto}
+.icon-starburst{width:1em;height:1em}
+.icon-spark{width:1em;height:1em}
+.icon-wave{width:1.1em;height:.85em}
+.hero-marquee b{display:inline-flex;align-items:center;vertical-align:middle}
+.membership-symbol,.pass-icon{display:flex;align-items:center;justify-content:flex-start}
+.membership-symbol .icon-starburst,.membership-symbol .icon-spark,.pass-icon .icon-starburst,.pass-icon .icon-spark{width:34px;height:34px}
+.pass-icon .icon-wave{width:40px;height:30px}
+.newsletter-doodle .icon-starburst{width:.32em;height:.32em;color:var(--acid);margin-left:.1em}
+.gallery-expand svg{width:16px;height:16px;display:block}
+.gallery-image-button{border:0;text-align:left;text-decoration:none;color:inherit;cursor:zoom-in}
+.gallery-image-button img{width:100%;height:100%;display:block;object-fit:cover}
+.media-video-embed iframe,.watch-image iframe{display:block}
+.watch-image:has(iframe):after{display:none}
+.watch-image .inline-video-frame{z-index:2}
+.media-video-embed .inline-video-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.product-image>img{background:#e9e5dc}
+@media(max-width:650px){
+ .hero-marquee b{margin:0 18px}
+ .membership-symbol .icon-starburst,.membership-symbol .icon-spark,.pass-icon .icon-starburst,.pass-icon .icon-spark{width:30px;height:30px}
+}
+
 </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Matt Rife","jobTitle":"Comedian","sameAs":["https://www.instagram.com/mattrife/","https://www.youtube.com/@MattRifeComedy","https://www.tiktok.com/@matt_rife"]}
@@ -202,11 +226,11 @@
         <div class="hero-foot"><span>STAND-UP · CROWD WORK · NO FILTER</span><span class="hero-index">01 / 04</span></div>
       </div>
       <div class="hero-visual">
-        <div class="hero-photo-frame"><img src="https://images.discovery-prod.axs.com/2025/11/matt-rife_11-10-25_20_6911f787570ff.jpg" alt="Matt Rife in a blue jacket, photographed for tour promotion" fetchpriority="high"></div>
+        <div class="hero-photo-frame"><img src="/media/tour-portrait.jpg" alt="Matt Rife in a blue jacket, photographed for tour promotion" fetchpriority="high"></div>
         <div class="hero-stamp" aria-label="Stay Golden"><span>STAY</span><strong>GOLDEN</strong><small>WORLD TOUR</small></div>
         <div class="hero-caption"><span>ON STAGE, IN YOUR CITY</span><span>2026 — 2027</span></div>
       </div>
-      <div class="hero-marquee" aria-hidden="true"><div>STAY GOLDEN <b>✳</b> STAY GOLDEN <b>✳</b> STAY GOLDEN <b>✳</b> STAY GOLDEN <b>✳</b></div></div>
+      <div class="hero-marquee" aria-hidden="true"><div>STAY GOLDEN <b><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></b> STAY GOLDEN <b><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></b> STAY GOLDEN <b><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></b> STAY GOLDEN <b><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></b></div></div>
     </section>
 
     <section class="next-show-band" aria-label="Next show">
@@ -226,16 +250,66 @@
     </section>
 
     <section class="watch-section" id="watch">
-      <div class="watch-image media-video-embed" id="featureVideo"><img src="https://i.ytimg.com/vi/n-QllIHjJns/maxresdefault.jpg" alt="Thumbnail for Christmas Compilation on Matt Rife’s verified YouTube channel" loading="lazy" decoding="async"><button class="watch-play" type="button" data-video-id="n-QllIHjJns" data-video-title="Christmas Compilation — Matt Rife" aria-label="Play Christmas Compilation on YouTube">▶</button><span class="watch-video-label">LATEST OFFICIAL VIDEO</span></div>
+      <div class="watch-image media-video-embed" id="featureVideo"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/n-QllIHjJns?rel=0" title="Christmas Compilation — Matt Rife" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <div class="watch-copy"><p class="eyebrow eyebrow-light">A FRONT ROW FEELING</p><h2>YOU HAD<br>TO BE <em>THERE.</em></h2><p>Quick clips, full sets, and the moments that never make it into the recap. Catch the latest from the official channel.</p><a class="button button-light" href="https://www.youtube.com/@MattRifeComedy" target="_blank" rel="noopener">Watch on YouTube <span>↗</span></a><div class="watch-note">NO TWO SHOWS ARE THE SAME.</div></div>
     </section>
 
 <section class="media-room section-wrap" id="media">
 <div class="section-heading"><div><p class="eyebrow">THE MEDIA ROOM</p><h2>IN THE<br><em>FRAME.</em></h2></div><p class="section-aside">Selected tour imagery and videos from Matt Rife’s public channels, official campaign pages and credited publishers. Select a photo to enlarge it or a video to play it here.</p></div>
 <div class="media-subheading"><h3>PHOTO WALL</h3><a href="https://www.instagram.com/mattrife/" target="_blank" rel="noopener noreferrer">More on Instagram ↗</a></div>
-<div class="gallery-grid" id="galleryGrid"><div class="loading-line">Loading gallery…</div></div>
+<div class="gallery-grid" id="galleryGrid"><article class="gallery-card gallery-wide">
+      <a class="gallery-image-button" href="/media/tour-poster.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Stay Golden World Tour">
+        <img src="/media/tour-poster.jpg" alt="Matt Rife Stay Golden World Tour promotional poster" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/tour-poster-alt.jpg'">
+        <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="gallery-caption"><strong>Stay Golden World Tour</strong><a href="https://laylo.com/mattrife/m/staygolden" target="_blank" rel="noopener noreferrer">TOUR ARTWORK · LAYLO ↗</a></div>
+    </article>\n<article class="gallery-card gallery-wide">
+      <a class="gallery-image-button" href="/media/homecoming-banner.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Homecoming at Ohio Stadium">
+        <img src="/media/homecoming-banner.jpg" alt="Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/tour-poster-alt.jpg'">
+        <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="gallery-caption"><strong>Homecoming at Ohio Stadium</strong><a href="https://mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">OFFICIAL TOUR WEBSITE ↗</a></div>
+    </article>\n<article class="gallery-card gallery-portrait">
+      <a class="gallery-image-button" href="/media/tour-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Stay Golden Tour portrait">
+        <img src="/media/tour-portrait.jpg" alt="Matt Rife portrait in a light blue jacket" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/live-portrait.jpg'">
+        <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="gallery-caption"><strong>Stay Golden Tour portrait</strong><a href="https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour" target="_blank" rel="noopener noreferrer">LIVE NATION · TOUR PORTRAIT ↗</a></div>
+    </article>\n<article class="gallery-card gallery-portrait">
+      <a class="gallery-image-button" href="/media/live-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open On stage">
+        <img src="/media/live-portrait.jpg" alt="Matt Rife portrait from a live tour appearance" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/festival-portrait.jpg'">
+        <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="gallery-caption"><strong>On stage</strong><a href="https://www.darlingharbour.com/whats-on/archive/events/matt-rife" target="_blank" rel="noopener noreferrer">DARLING HARBOUR ↗</a></div>
+    </article>\n<article class="gallery-card gallery-portrait">
+      <a class="gallery-image-button" href="/media/festival-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Festival portrait">
+        <img src="/media/festival-portrait.jpg" alt="Matt Rife portrait for the Great Outdoors Comedy Festival" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/tour-portrait.jpg'">
+        <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="gallery-caption"><strong>Festival portrait</strong><a href="https://greatoutdoorscomedyfestival.com/comedians/matt-rife" target="_blank" rel="noopener noreferrer">GREAT OUTDOORS COMEDY FESTIVAL ↗</a></div>
+    </article></div>
 <div class="media-subheading media-video-heading"><h3>WATCH THE LATEST</h3><a href="https://www.youtube.com/@MattRifeComedy" target="_blank" rel="noopener noreferrer">Open verified YouTube channel ↗</a></div>
-<div class="media-video-grid" id="mediaVideoGrid"><div class="loading-line">Loading videos…</div></div>
+<div class="media-video-grid" id="mediaVideoGrid"><article class="media-video-card">
+      <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/n-QllIHjJns?rel=0" title="Christmas Compilation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="media-video-meta"><span>LATEST UPLOAD</span><span>DEC 16, 2026</span></div>
+      <h4>Christmas Compilation</h4><p>Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.</p>
+      <a href="https://www.youtube.com/watch?v=n-QllIHjJns" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+    </article>\n<article class="media-video-card">
+      <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/bdye9hNEe8c?rel=0" title="To Catch a Pred" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="media-video-meta"><span>CROWD WORK</span><span>DEC 08, 2026</span></div>
+      <h4>To Catch a Pred</h4><p>A Buffalo crowd-work moment from Matt Rife&#x27;s verified channel.</p>
+      <a href="https://www.youtube.com/watch?v=bdye9hNEe8c" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+    </article>\n<article class="media-video-card">
+      <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/ksmZA_XZ1G8?rel=0" title="Breaking Records" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="media-video-meta"><span>ON THE ROAD</span><span>DEC 01, 2026</span></div>
+      <h4>Breaking Records</h4><p>A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.</p>
+      <a href="https://www.youtube.com/watch?v=ksmZA_XZ1G8" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+    </article>\n<article class="media-video-card">
+      <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/cbSccTKPPjM?rel=0" title="Great Out Doors" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="media-video-meta"><span>FESTIVAL MOMENTS</span><span>SEP 29, 2026</span></div>
+      <h4>Great Out Doors</h4><p>Crowd-work highlights from the Great Outdoors Comedy Festival.</p>
+      <a href="https://www.youtube.com/watch?v=cbSccTKPPjM" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+    </article></div>
 <p class="fine-print">Video playback is embedded from the public YouTube channel. Photo captions link to the original image source or publisher. Media remains hosted by its respective source.</p>
 </section>
 
@@ -251,7 +325,63 @@
         <div class="shop-filters" role="group" aria-label="Filter merchandise"><button class="filter-chip active" data-filter="all">All</button><button class="filter-chip" data-filter="apparel">Apparel</button><button class="filter-chip" data-filter="accessories">Accessories</button><button class="filter-chip" data-filter="club">Club Rife</button></div>
         <label class="shop-search-wrap"><span class="sr-only">Search the collection</span><input id="shopSearch" type="search" placeholder="Search the collection" autocomplete="off"><span aria-hidden="true">⌕</span></label>
       </div>
-      <div class="product-grid" id="productGrid"><div class="loading-line">Loading the collection…</div></div>
+      <div class="product-grid" id="productGrid"><article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt" target="_blank" rel="noopener noreferrer" aria-label="View Matt Rife &#x27;26 World Tour Exclusive T-Shirt in the official store">
+        <div class="product-image"><img src="/media/product-tour-tee.png" alt="Matt Rife &#x27;26 World Tour Exclusive T-Shirt" loading="lazy" decoding="async" data-art="STAY GOLDEN"><span class="product-label">TOUR EXCLUSIVE</span></div>
+      </a>
+      <div class="product-info"><h3>Matt Rife &#x27;26 World Tour Exclusive T-Shirt</h3><strong>$45.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Choose a size in the official store</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew" target="_blank" rel="noopener noreferrer" aria-label="View Stay Golden 2026 World Tour Camo Crew in the official store">
+        <div class="product-image"><img src="/media/product-camo-crew.png" alt="Stay Golden 2026 World Tour Camo Crew" loading="lazy" decoding="async" data-art="SG / 26"><span class="product-label">STAY GOLDEN</span></div>
+      </a>
+      <div class="product-info"><h3>Stay Golden 2026 World Tour Camo Crew</h3><strong>$80.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Choose a size in the official store</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck" target="_blank" rel="noopener noreferrer" aria-label="View Rife&#x27;s Diner Crewneck in the official store">
+        <div class="product-image"><img src="/media/product-diner-crew.png" alt="Rife&#x27;s Diner Crewneck" loading="lazy" decoding="async" data-art="RIFE&#x27;S DINER"><span class="product-label">OFFICIAL MERCH</span></div>
+      </a>
+      <div class="product-info"><h3>Rife&#x27;s Diner Crewneck</h3><strong>$80.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Check current stock</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote" target="_blank" rel="noopener noreferrer" aria-label="View Stay Golden Cowboy Tote in the official store">
+        <div class="product-image"><img src="/media/product-cowboy-tote.png" alt="Stay Golden Cowboy Tote" loading="lazy" decoding="async" data-art="STAY GOLDEN"><span class="product-label">TOUR ACCESSORY</span></div>
+      </a>
+      <div class="product-info"><h3>Stay Golden Cowboy Tote</h3><strong>$25.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Check current stock</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt" target="_blank" rel="noopener noreferrer" aria-label="View Stay Golden Tour Black T-Shirt in the official store">
+        <div class="product-image"><img src="/media/product-black-tour-tee.png" alt="Stay Golden Tour Black T-Shirt" loading="lazy" decoding="async" data-art="STAY GOLDEN / BLACK"><span class="product-label">TOUR COLLECTION</span></div>
+      </a>
+      <div class="product-info"><h3>Stay Golden Tour Black T-Shirt</h3><strong>$45.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Choose a size in the official store</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck" target="_blank" rel="noopener noreferrer" aria-label="View Rife Greek Grey Crewneck in the official store">
+        <div class="product-image"><img src="/media/product-greek-crew.png" alt="Rife Greek Grey Crewneck" loading="lazy" decoding="async" data-art="RIFE / GREEK"><span class="product-label">OFFICIAL MERCH</span></div>
+      </a>
+      <div class="product-info"><h3>Rife Greek Grey Crewneck</h3><strong>$75.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Check current stock</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/club-rife-tee-black" target="_blank" rel="noopener noreferrer" aria-label="View Club Rife Tee Black in the official store">
+        <div class="product-image"><img src="/media/product-club-tee.webp" alt="Club Rife Tee Black" loading="lazy" decoding="async" data-art="CLUB RIFE"><span class="product-label">CLUB RIFE</span></div>
+      </a>
+      <div class="product-info"><h3>Club Rife Tee Black</h3><strong>$36.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Check current stock</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/club-rife-tee-black" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article>\n<article class="product-card">
+      <a href="https://shop.mattrifeofficial.com/products/club-rife-oval-hat" target="_blank" rel="noopener noreferrer" aria-label="View Club Rife Oval Hat in the official store">
+        <div class="product-image"><img src="/media/product-club-hat.webp" alt="Club Rife Oval Hat" loading="lazy" decoding="async" data-art="RIFE"><span class="product-label">CLUB RIFE</span></div>
+      </a>
+      <div class="product-info"><h3>Club Rife Oval Hat</h3><strong>$28.00</strong></div>
+      <div class="product-bottom"><span class="product-availability">Check current stock</span>
+      <a class="product-link" href="https://shop.mattrifeofficial.com/products/club-rife-oval-hat" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
+    </article></div>
       <div class="mobile-shop-link"><a class="button button-dark" href="https://shop.mattrifeofficial.com/" target="_blank" rel="noopener">Shop the official store <span>↗</span></a></div>
       <p class="fine-print">Product photography and listings are from the official Shopify store. Select an item to choose sizes, check live stock and complete checkout there.</p>
     </section>
@@ -277,21 +407,21 @@
       <div class="membership-grid">
         <article class="membership-card membership-free">
           <div class="membership-meta"><span>01 / THE START</span><span>FREE</span></div>
-          <div class="membership-symbol">✳</div>
+          <div class="membership-symbol"><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></div>
           <h3>THE<br>LIST.</h3>
           <p>Tour announcements, new merchandise drops and selected updates from the road.</p>
           <a href="https://mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">Join the official mailing list <span>↗</span></a>
         </article>
         <article class="membership-card membership-golden">
           <div class="membership-meta"><span>02 / THE INNER CIRCLE</span><span>COMING SOON</span></div>
-          <div class="membership-symbol">✦</div>
+          <div class="membership-symbol"><svg class="icon-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
           <h3>GOLDEN<br>INSIDER.</h3>
           <p>Planned monthly membership. Proposed benefits include early news, members-only merchandise drops and occasional digital extras. Final benefits, price and billing terms are being confirmed.</p>
           <span class="membership-status">MEMBERSHIP PREVIEW</span>
         </article>
         <article class="membership-card membership-premium">
           <div class="membership-meta"><span>03 / THE UPGRADE</span><span>COMING SOON</span></div>
-          <div class="membership-symbol">✧</div>
+          <div class="membership-symbol"><svg class="icon-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
           <h3>PREMIUM<br>ACCESS.</h3>
           <p>Planned premium membership for priority updates and access to select experiences. Any VIP, premium seating or Meet & Greet offer will be explicitly confirmed per event.</p>
           <span class="membership-status">PREMIUM PASS PREVIEW</span>
@@ -303,9 +433,9 @@
     <section class="passes-section section-wrap" id="passes">
       <div class="section-heading"><div><p class="eyebrow">MAKE A NIGHT OF IT</p><h2>MORE THAN<br><em>A SEAT.</em></h2></div><p class="section-aside">Select events may offer VIP packages, premium seating or travel experiences. Availability and inclusions are set by each event.</p></div>
       <div class="pass-grid">
-        <article class="pass-card pass-standard"><div class="pass-top"><span>01 / THE SHOW</span><span>GENERAL</span></div><div class="pass-icon">✳</div><h3>THE NIGHT<br>OUT</h3><p>Find the right date and book through the event's official ticketing partner.</p><a href="https://www.ticketmaster.com/artist/2431961" target="_blank" rel="noopener">Browse tickets <span>↗</span></a></article>
-        <article class="pass-card pass-vip"><div class="pass-top"><span>02 / THE UPGRADE</span><span>VIP</span></div><div class="pass-icon">✦</div><h3>MAKE IT<br>GOLDEN.</h3><p>Premium and VIP packages vary by show. Check the event listing for current options and inclusions.</p><a href="https://www.ticketmaster.com/event/05006572F58BE1A3" target="_blank" rel="noopener">View Homecoming VIP <span>↗</span></a></article>
-        <article class="pass-card pass-cruise"><div class="pass-top"><span>03 / AT SEA</span><span>EXPERIENCE</span></div><div class="pass-icon">〰</div><h3>SUITE RIFE<br>ON DECK.</h3><p>A comedy cruise experience listed on the official tour calendar, sailing from Miami.</p><a href="https://www.suiterifeondeck.com/" target="_blank" rel="noopener noreferrer">Explore the experience <span>↗</span></a></article>
+        <article class="pass-card pass-standard"><div class="pass-top"><span>01 / THE SHOW</span><span>GENERAL</span></div><div class="pass-icon"><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></div><h3>THE NIGHT<br>OUT</h3><p>Find the right date and book through the event's official ticketing partner.</p><a href="https://www.ticketmaster.com/artist/2431961" target="_blank" rel="noopener">Browse tickets <span>↗</span></a></article>
+        <article class="pass-card pass-vip"><div class="pass-top"><span>02 / THE UPGRADE</span><span>VIP</span></div><div class="pass-icon"><svg class="icon-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>MAKE IT<br>GOLDEN.</h3><p>Premium and VIP packages vary by show. Check the event listing for current options and inclusions.</p><a href="https://www.ticketmaster.com/event/05006572F58BE1A3" target="_blank" rel="noopener">View Homecoming VIP <span>↗</span></a></article>
+        <article class="pass-card pass-cruise"><div class="pass-top"><span>03 / AT SEA</span><span>EXPERIENCE</span></div><div class="pass-icon"><svg class="icon-wave" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M1 13c4-12 7-12 11 0s7 12 11 0 6-11 8-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>SUITE RIFE<br>ON DECK.</h3><p>A comedy cruise experience listed on the official tour calendar, sailing from Miami.</p><a href="https://www.suiterifeondeck.com/" target="_blank" rel="noopener noreferrer">Explore the experience <span>↗</span></a></article>
       </div>
       <p class="fine-print">No passes are sold on this page. All ticket purchases, VIP upgrades, prices and terms are confirmed at the official ticketing partner.</p>
     </section>
@@ -328,7 +458,7 @@
 
     <section class="newsletter-section">
       <div class="newsletter-inner"><p class="eyebrow eyebrow-light">DON’T BE THE LAST TO KNOW</p><h2>GOOD THINGS<br>HAPPEN <em>FIRST.</em></h2><p>Tour announcements, new drops and the occasional reason to clear your calendar.</p><a class="button button-acid" href="https://laylo.com/mattrife" target="_blank" rel="noopener noreferrer">Get official text updates <span>↗</span></a></div>
-      <div class="newsletter-doodle" aria-hidden="true">MR<br>✳</div>
+      <div class="newsletter-doodle" aria-hidden="true">MR<br><svg class="icon-starburst" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.3 9.7 22.4 12 14.3 14.3 12 22.4 9.7 14.3 1.6 12 9.7 9.7Z" fill="currentColor"/></svg></div>
     </section>
   </main>
 
@@ -340,10 +470,10 @@
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
   <script>
 const FALLBACK_EVENTS = [{"date":"2026-12-30","dateLabel":"DEC 30","day":"WEDNESDAY","time":"8:00 PM","venue":"Smoothie King Center","city":"New Orleans, LA","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-new-orleans-louisiana-12-30-2026/event/1B006541C86E8852","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-07","dateLabel":"JAN 07","day":"THURSDAY","time":"8:00 PM","venue":"United Center","city":"Chicago, IL","tour":"Stay Golden World Tour · Rescheduled date","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-chicago-illinois-01-07-2027/event/0400635DF7789B18","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-08","dateLabel":"JAN 08","day":"FRIDAY","time":"8:00 PM","venue":"Food City Center","city":"Knoxville, TN","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-knoxville-tennessee-01-08-2027/event/1B00654188C19973","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-09","dateLabel":"JAN 09","day":"SATURDAY","time":"8:00 PM","venue":"FedExForum","city":"Memphis, TN","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-memphis-tennessee-01-09-2027/event/1B006541A3D7EE16","status":"Tickets","cta":"Find tickets"},{"date":"2027-01-10","dateLabel":"JAN 10","day":"SUNDAY","time":"7:00 PM","venue":"Propst Arena at Von Braun Center","city":"Huntsville, AL","tour":"Stay Golden World Tour","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-huntsville-alabama-01-10-2027/event/2000653ED0E350FD","status":"Tickets","cta":"Find tickets"},{"date":"2027-02-10","dateLabel":"FEB 10–14","day":"WEDNESDAY–SUNDAY","time":"5 days","venue":"Suite Rife on Deck Cruise","city":"Departing Miami, FL","tour":"Comedy cruise experience","url":"https://www.suiterifeondeck.com/","status":"Experience","cta":"Explore cruise","endDate":"2027-02-15"},{"date":"2027-07-17","dateLabel":"JUL 17","day":"SATURDAY","time":"7:00 PM","venue":"Ohio Stadium","city":"Columbus, OH","tour":"MATT RIFE: HOMECOMING with very special guests","url":"https://www.ticketmaster.com/matt-rife-homecoming-with-very-special-guests-columbus-07-17-2027/event/05006572F58BE1A3","status":"Tickets + VIP","cta":"Tickets & VIP"}];
-const FALLBACK_PRODUCTS = [{"name":"Matt Rife '26 World Tour Exclusive T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt","image":"https://shop.mattrifeofficial.com/cdn/shop/files/a80cc9454104ffd69573868d326146a0.png?v=1773167734&width=1066","tag":"TOUR EXCLUSIVE","availability":"Choose a size in the official store","art":"STAY GOLDEN"},{"name":"Stay Golden 2026 World Tour Camo Crew","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew","image":"https://shop.mattrifeofficial.com/cdn/shop/files/ebb816855e5fee1c6b9acc862a1fe8b1.png?v=1773273942&width=1066","tag":"STAY GOLDEN","availability":"Choose a size in the official store","art":"SG / 26"},{"name":"Rife's Diner Crewneck","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE'S DINER","image":"https://shop.mattrifeofficial.com/cdn/shop/files/752db73fc57209ee3db0c84d2cb17990.png?v=1773167723&width=1000"},{"name":"Stay Golden Cowboy Tote","price":"$25.00","category":"accessories","url":"https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote","tag":"TOUR ACCESSORY","availability":"Check current stock","art":"STAY GOLDEN","image":"https://shop.mattrifeofficial.com/cdn/shop/files/9d51cc3f3b5b14b1e7e699bfef803ca4.png?v=1773167747&width=1000"},{"name":"Stay Golden Tour Black T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt","tag":"TOUR COLLECTION","availability":"Choose a size in the official store","art":"STAY GOLDEN / BLACK","image":"https://shop.mattrifeofficial.com/cdn/shop/files/Stay_Golden_Tee_FB.png?v=1744223336&width=1000"},{"name":"Rife Greek Grey Crewneck","price":"$75.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE / GREEK","image":"https://shop.mattrifeofficial.com/cdn/shop/files/IMG_0880.png?v=1744223055&width=1000"},{"name":"Club Rife Tee Black","price":"$36.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-tee-black","image":"https://shop.mattrifeofficial.com/cdn/shop/files/HOODIE-GRN-FRONT-2_0002_TEE-BLKFRONTcopy_a5e3ce90-34ea-487c-91cf-cc8b991af0e9.webp?v=1748903918&width=1066","tag":"CLUB RIFE","availability":"Check current stock","art":"CLUB RIFE"},{"name":"Club Rife Oval Hat","price":"$28.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-oval-hat","image":"https://shop.mattrifeofficial.com/cdn/shop/files/Hat-Oval-Black_a8e1fcf6-252d-48d6-b98c-788818c93a18.webp?v=1748903970&width=1066","tag":"CLUB RIFE","availability":"Check current stock","art":"RIFE"}];
+const FALLBACK_PRODUCTS = [{"name":"Matt Rife '26 World Tour Exclusive T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt","image":"/media/product-tour-tee.png","tag":"TOUR EXCLUSIVE","availability":"Choose a size in the official store","art":"STAY GOLDEN"},{"name":"Stay Golden 2026 World Tour Camo Crew","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew","image":"/media/product-camo-crew.png","tag":"STAY GOLDEN","availability":"Choose a size in the official store","art":"SG / 26"},{"name":"Rife's Diner Crewneck","price":"$80.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE'S DINER","image":"/media/product-diner-crew.png"},{"name":"Stay Golden Cowboy Tote","price":"$25.00","category":"accessories","url":"https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote","tag":"TOUR ACCESSORY","availability":"Check current stock","art":"STAY GOLDEN","image":"/media/product-cowboy-tote.png"},{"name":"Stay Golden Tour Black T-Shirt","price":"$45.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt","tag":"TOUR COLLECTION","availability":"Choose a size in the official store","art":"STAY GOLDEN / BLACK","image":"/media/product-black-tour-tee.png"},{"name":"Rife Greek Grey Crewneck","price":"$75.00","category":"apparel","url":"https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck","tag":"OFFICIAL MERCH","availability":"Check current stock","art":"RIFE / GREEK","image":"/media/product-greek-crew.png"},{"name":"Club Rife Tee Black","price":"$36.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-tee-black","image":"/media/product-club-tee.webp","tag":"CLUB RIFE","availability":"Check current stock","art":"CLUB RIFE"},{"name":"Club Rife Oval Hat","price":"$28.00","category":"club","url":"https://shop.mattrifeofficial.com/products/club-rife-oval-hat","image":"/media/product-club-hat.webp","tag":"CLUB RIFE","availability":"Check current stock","art":"RIFE"}];
 const FALLBACK_ARTICLES = [{"date":"2026-12-29","category":"TOUR NOTES","title":"New Orleans is next on the Stay Golden run","excerpt":"The next listed tour stop is Smoothie King Center on December 30. Check the event page for current ticket availability, local venue information and age guidance.","source":"Official tour calendar · Ticketmaster","url":"https://www.ticketmaster.com/matt-rife-stay-golden-world-tour-new-orleans-louisiana-12-30-2026/event/1B006541C86E8852","slug":"new-orleans-stay-golden-december-2026"},{"date":"2026-12-29","category":"HOMETOWN SHOW","title":"A stadium homecoming in Columbus","excerpt":"Matt Rife: Homecoming with very special guests is scheduled for Ohio Stadium on July 17, 2027. Ticketmaster currently lists general admission, VIP packages and VIP travel options; availability and terms may change.","source":"Ticketmaster · Ohio State","url":"https://www.ticketmaster.com/matt-rife-homecoming-with-very-special-guests-columbus-07-17-2027/event/05006572F58BE1A3","slug":"matt-rife-homecoming-ohio-stadium-2027"},{"date":"2026-12-29","category":"THE COLLECTION","title":"The Stay Golden collection is in the shop","excerpt":"The official store lists the '26 World Tour Exclusive T-Shirt, the Stay Golden 2026 Camo Crew and more merchandise. Check the product page for live sizing, stock and shipping details.","source":"Official Matt Rife store","url":"https://shop.mattrifeofficial.com/","slug":"stay-golden-official-collection"}];
 
-const FALLBACK_MEDIA = {"photos":[{"title":"Stay Golden — tour campaign","image":"https://mattrifeofficial.com/wp-content/uploads/2026/09/Website-Header-Horizontal-e1793690606461.jpg","alt":"Stay Golden World Tour campaign artwork from Matt Rife's official website","source":"OFFICIAL TOUR WEBSITE","sourceUrl":"https://mattrifeofficial.com/","shape":"wide"},{"title":"Homecoming at Ohio Stadium","image":"https://mattrifeofficial.com/wp-content/uploads/2026/11/Static_Outdoor-Columbus_1400x400_MattRife_2027_Regional_Venue_Date.jpg","alt":"Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus","source":"OFFICIAL TOUR WEBSITE","sourceUrl":"https://mattrifeofficial.com/","shape":"wide"},{"title":"Christmas Compilation","image":"https://i.ytimg.com/vi/n-QllIHjJns/hqdefault.jpg","alt":"Video thumbnail for Christmas Compilation on Matt Rife's verified YouTube channel","source":"OFFICIAL YOUTUBE CHANNEL","sourceUrl":"https://www.youtube.com/watch?v=n-QllIHjJns","shape":"portrait"},{"title":"To Catch a Pred","image":"https://i.ytimg.com/vi/bdye9hNEe8c/hqdefault.jpg","alt":"Video thumbnail for To Catch a Pred crowd work on Matt Rife's verified YouTube channel","source":"OFFICIAL YOUTUBE CHANNEL","sourceUrl":"https://www.youtube.com/watch?v=bdye9hNEe8c","shape":"portrait"},{"title":"Breaking Records — on the road","image":"https://i.ytimg.com/vi/ksmZA_XZ1G8/hqdefault.jpg","alt":"Video thumbnail for Breaking Records road vlog on Matt Rife's verified YouTube channel","source":"OFFICIAL YOUTUBE CHANNEL","sourceUrl":"https://www.youtube.com/watch?v=ksmZA_XZ1G8","shape":"portrait"}],"videos":[{"id":"n-QllIHjJns","title":"Christmas Compilation","eyebrow":"LATEST UPLOAD","date":"DEC 16, 2026","description":"Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.","url":"https://www.youtube.com/watch?v=n-QllIHjJns"},{"id":"bdye9hNEe8c","title":"To Catch a Pred","eyebrow":"CROWD WORK","date":"DEC 08, 2026","description":"A Buffalo crowd-work moment from the official channel.","url":"https://www.youtube.com/watch?v=bdye9hNEe8c"},{"id":"ksmZA_XZ1G8","title":"Breaking Records","eyebrow":"ON THE ROAD","date":"DEC 01, 2026","description":"A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.","url":"https://www.youtube.com/watch?v=ksmZA_XZ1G8"},{"id":"cbSccTKPPjM","title":"Great Out Doors","eyebrow":"FESTIVAL MOMENTS","date":"SEP 29, 2026","description":"A collection of crowd-work highlights from the Great Outdoors Comedy Festival.","url":"https://www.youtube.com/watch?v=cbSccTKPPjM"}],"channel":"https://www.youtube.com/@MattRifeComedy"};
+const FALLBACK_MEDIA = {"photos":[{"title":"Stay Golden World Tour","image":"/media/tour-poster.jpg","fallback":"/media/tour-poster-alt.jpg","alt":"Matt Rife Stay Golden World Tour promotional poster","source":"TOUR ARTWORK · LAYLO","sourceUrl":"https://laylo.com/mattrife/m/staygolden","shape":"wide"},{"title":"Homecoming at Ohio Stadium","image":"/media/homecoming-banner.jpg","fallback":"/media/tour-poster-alt.jpg","alt":"Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus","source":"OFFICIAL TOUR WEBSITE","sourceUrl":"https://mattrifeofficial.com/","shape":"wide"},{"title":"Stay Golden Tour portrait","image":"/media/tour-portrait.jpg","fallback":"/media/live-portrait.jpg","alt":"Matt Rife portrait in a light blue jacket","source":"LIVE NATION · TOUR PORTRAIT","sourceUrl":"https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour","shape":"portrait"},{"title":"On stage","image":"/media/live-portrait.jpg","fallback":"/media/festival-portrait.jpg","alt":"Matt Rife portrait from a live tour appearance","source":"DARLING HARBOUR","sourceUrl":"https://www.darlingharbour.com/whats-on/archive/events/matt-rife","shape":"portrait"},{"title":"Festival portrait","image":"/media/festival-portrait.jpg","fallback":"/media/tour-portrait.jpg","alt":"Matt Rife portrait for the Great Outdoors Comedy Festival","source":"GREAT OUTDOORS COMEDY FESTIVAL","sourceUrl":"https://greatoutdoorscomedyfestival.com/comedians/matt-rife","shape":"portrait"}],"videos":[{"id":"n-QllIHjJns","title":"Christmas Compilation","eyebrow":"LATEST UPLOAD","date":"DEC 16, 2026","description":"Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.","url":"https://www.youtube.com/watch?v=n-QllIHjJns","thumbnail":"/media/video-christmas.jpg"},{"id":"bdye9hNEe8c","title":"To Catch a Pred","eyebrow":"CROWD WORK","date":"DEC 08, 2026","description":"A Buffalo crowd-work moment from Matt Rife's verified channel.","url":"https://www.youtube.com/watch?v=bdye9hNEe8c","thumbnail":"/media/video-pred.jpg"},{"id":"ksmZA_XZ1G8","title":"Breaking Records","eyebrow":"ON THE ROAD","date":"DEC 01, 2026","description":"A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.","url":"https://www.youtube.com/watch?v=ksmZA_XZ1G8","thumbnail":"/media/video-records.jpg"},{"id":"cbSccTKPPjM","title":"Great Out Doors","eyebrow":"FESTIVAL MOMENTS","date":"SEP 29, 2026","description":"Crowd-work highlights from the Great Outdoors Comedy Festival.","url":"https://www.youtube.com/watch?v=cbSccTKPPjM","thumbnail":"/media/video-outdoors.jpg"}],"channel":"https://www.youtube.com/@MattRifeComedy"};
 
 const fmtDate = value => new Date(value + "T12:00:00").toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}).toUpperCase();
 function localDay(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;}
@@ -427,8 +557,16 @@ function renderMedia(media){
   const gallery=document.getElementById("galleryGrid");
   const videoGrid=document.getElementById("mediaVideoGrid");
   if(gallery){
-    gallery.innerHTML=photos.map((photo,index)=>'<article class="gallery-card gallery-'+escapeHTML(photo.shape||"portrait")+'"><button class="gallery-image-button" type="button" data-photo-index="'+index+'" aria-label="Enlarge '+escapeHTML(photo.title)+'"><img src="'+safeExternal(photo.image)+'" alt="'+escapeHTML(photo.alt||photo.title)+'" loading="lazy" decoding="async"><span class="gallery-expand" aria-hidden="true">↗</span></button><div class="gallery-caption"><strong>'+escapeHTML(photo.title)+'</strong><a href="'+safeExternal(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(photo.source||"SOURCE")+' ↗</a></div></article>').join("");
-    gallery.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{img.closest(".gallery-card")?.classList.add("media-image-unavailable");},{once:true}));
+    gallery.innerHTML=photos.map((photo,index)=>'<article class="gallery-card gallery-'+escapeHTML(photo.shape||"portrait")+'"><button class="gallery-image-button" type="button" data-photo-index="'+index+'" aria-label="Enlarge '+escapeHTML(photo.title)+'"><img src="'+safeExternal(photo.image)+'" data-fallback="'+escapeHTML(photo.fallback||"")+'" alt="'+escapeHTML(photo.alt||photo.title)+'" loading="lazy" decoding="async"><span class="gallery-expand" aria-hidden="true">↗</span></button><div class="gallery-caption"><strong>'+escapeHTML(photo.title)+'</strong><a href="'+safeExternal(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(photo.source||"SOURCE")+' ↗</a></div></article>').join("");
+    gallery.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{
+      const fallback=img.dataset.fallback;
+      if(fallback&&!img.dataset.fallbackTried){
+        img.dataset.fallbackTried="1";
+        img.src=safeExternal(fallback);
+      }else{
+        img.closest(".gallery-card")?.classList.add("media-image-unavailable");
+      }
+    }));
     gallery.addEventListener("click",event=>{
       const trigger=event.target.closest("[data-photo-index]");
       if(!trigger)return;
@@ -447,18 +585,13 @@ function renderMedia(media){
     });
   }
   if(videoGrid){
-    videoGrid.innerHTML=videos.map((video,index)=>{
+    videoGrid.innerHTML=videos.map(video=>{
       const id=/^[A-Za-z0-9_-]{11}$/.test(video.id||"")?video.id:"";
-      const thumbnail="https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg";
-      return '<article class="media-video-card"><div class="media-video-embed"><button class="media-video-button" type="button" data-video-id="'+escapeHTML(id)+'" data-video-title="'+escapeHTML(video.title||"Matt Rife video")+'" aria-label="Play '+escapeHTML(video.title||"video")+'"><img src="'+thumbnail+'" alt="" loading="lazy" decoding="async"><span class="media-video-play" aria-hidden="true">▶</span><span class="media-video-duration">YOUTUBE</span></button></div><div class="media-video-meta"><span>'+escapeHTML(video.eyebrow||"VIDEO")+'</span><span>'+escapeHTML(video.date||"")+'</span></div><h4>'+escapeHTML(video.title||"Official video")+'</h4><p>'+escapeHTML(video.description||"")+'</p><a href="'+safeExternal(video.url||"https://www.youtube.com/@MattRifeComedy")+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></article>';
+      const embed="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0";
+      return '<article class="media-video-card"><div class="media-video-embed"><iframe class="inline-video-frame" src="'+embed+'" title="'+escapeHTML(video.title||"Matt Rife video")+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="media-video-meta"><span>'+escapeHTML(video.eyebrow||"VIDEO")+'</span><span>'+escapeHTML(video.date||"")+'</span></div><h4>'+escapeHTML(video.title||"Official video")+'</h4><p>'+escapeHTML(video.description||"")+'</p><a href="'+safeExternal(video.url||"https://www.youtube.com/@MattRifeComedy")+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></article>';
     }).join("");
-    videoGrid.addEventListener("click",event=>{
-      const trigger=event.target.closest("[data-video-id]");
-      if(trigger)mountVideo(trigger);
-    });
   }
 }
-
 function initMediaControls(){
   const feature=document.getElementById("featureVideo");
   feature?.addEventListener("click",event=>{
@@ -476,11 +609,16 @@ function renderProducts(products,filter="all",query=""){
   const visible=(products||[]).filter(p=>(filter==="all"||p.category===filter)&&(!needle||(p.name+" "+p.tag+" "+p.category).toLowerCase().includes(needle)));
   if(!visible.length){root.innerHTML='<p class="loading-line shop-empty">No pieces match that search. Try another word or browse the full official store.</p>';return;}
   root.innerHTML=visible.slice(0,8).map(p=>{
-    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\n/g,"<br>")+'</div>';
+    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async" data-art="'+escapeHTML(p.art||"MATT RIFE")+'">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\\n/g,"<br>")+'</div>';
     return '<article class="product-card"><a href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer" aria-label="View '+escapeHTML(p.name)+' on the official store"><div class="product-image">'+visual+'<span class="product-label">'+escapeHTML(p.tag||"Official")+'</span></div></a><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><strong>'+escapeHTML(p.price||"View item")+'</strong></div><div class="product-bottom"><span class="product-availability">'+escapeHTML(p.availability||"Official store")+'</span><a class="product-link" href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div></article>';
   }).join("");
+  root.querySelectorAll(".product-image img").forEach(img=>img.addEventListener("error",()=>{
+    const fallback=document.createElement("div");
+    fallback.className="product-art";
+    fallback.textContent=img.dataset.art||"MATT RIFE";
+    img.replaceWith(fallback);
+  },{once:true}));
 }
-
 function renderArticles(items){
   const root=document.getElementById("journalGrid");
   if(!root)return;
@@ -492,7 +630,7 @@ function renderArticles(items){
 }
 
 async function loadJson(path,fallback){
-  try{const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();return Array.isArray(data)?data:fallback;}
+  try{const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();return data&&typeof data==="object"?data:fallback;}
   catch{return fallback;}
 }
 

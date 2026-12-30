@@ -4,7 +4,7 @@
     "price": "$45.00",
     "category": "apparel",
     "url": "https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/a80cc9454104ffd69573868d326146a0.png?v=1773167734&width=1066",
+    "image": "/media/product-tour-tee.png",
     "tag": "TOUR EXCLUSIVE",
     "availability": "Choose a size in the official store",
     "art": "STAY GOLDEN"
@@ -14,7 +14,7 @@
     "price": "$80.00",
     "category": "apparel",
     "url": "https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/ebb816855e5fee1c6b9acc862a1fe8b1.png?v=1773273942&width=1066",
+    "image": "/media/product-camo-crew.png",
     "tag": "STAY GOLDEN",
     "availability": "Choose a size in the official store",
     "art": "SG / 26"
@@ -27,7 +27,7 @@
     "tag": "OFFICIAL MERCH",
     "availability": "Check current stock",
     "art": "RIFE'S DINER",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/752db73fc57209ee3db0c84d2cb17990.png?v=1773167723&width=1000"
+    "image": "/media/product-diner-crew.png"
   },
   {
     "name": "Stay Golden Cowboy Tote",
@@ -37,7 +37,7 @@
     "tag": "TOUR ACCESSORY",
     "availability": "Check current stock",
     "art": "STAY GOLDEN",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/9d51cc3f3b5b14b1e7e699bfef803ca4.png?v=1773167747&width=1000"
+    "image": "/media/product-cowboy-tote.png"
   },
   {
     "name": "Stay Golden Tour Black T-Shirt",
@@ -47,7 +47,7 @@
     "tag": "TOUR COLLECTION",
     "availability": "Choose a size in the official store",
     "art": "STAY GOLDEN / BLACK",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/Stay_Golden_Tee_FB.png?v=1744223336&width=1000"
+    "image": "/media/product-black-tour-tee.png"
   },
   {
     "name": "Rife Greek Grey Crewneck",
@@ -57,14 +57,14 @@
     "tag": "OFFICIAL MERCH",
     "availability": "Check current stock",
     "art": "RIFE / GREEK",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/IMG_0880.png?v=1744223055&width=1000"
+    "image": "/media/product-greek-crew.png"
   },
   {
     "name": "Club Rife Tee Black",
     "price": "$36.00",
     "category": "club",
     "url": "https://shop.mattrifeofficial.com/products/club-rife-tee-black",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/HOODIE-GRN-FRONT-2_0002_TEE-BLKFRONTcopy_a5e3ce90-34ea-487c-91cf-cc8b991af0e9.webp?v=1748903918&width=1066",
+    "image": "/media/product-club-tee.webp",
     "tag": "CLUB RIFE",
     "availability": "Check current stock",
     "art": "CLUB RIFE"
@@ -74,7 +74,7 @@
     "price": "$28.00",
     "category": "club",
     "url": "https://shop.mattrifeofficial.com/products/club-rife-oval-hat",
-    "image": "https://shop.mattrifeofficial.com/cdn/shop/files/Hat-Oval-Black_a8e1fcf6-252d-48d6-b98c-788818c93a18.webp?v=1748903970&width=1066",
+    "image": "/media/product-club-hat.webp",
     "tag": "CLUB RIFE",
     "availability": "Check current stock",
     "art": "RIFE"
