@@ -20,6 +20,11 @@ if DIST.exists():
     shutil.rmtree(DIST)
 DIST.mkdir(parents=True)
 
+# Copy the committed, local media library into the published site.
+PUBLIC = ROOT / "public"
+if PUBLIC.exists():
+    shutil.copytree(PUBLIC, DIST, dirs_exist_ok=True)
+
 read_json = lambda name: json.loads((ROOT / "content" / name).read_text(encoding="utf-8"))
 events = read_json("events.json")
 products = read_json("products.json")
@@ -96,9 +101,9 @@ html_source = html_source.replace('<script src="/app.js" defer></script>', "<scr
 
 # Render essential media and merchandise directly into HTML. The site stays visual even
 # before JavaScript starts, on slow iOS connections, or when scripts are blocked.
-gallery_html = "\\n".join(render_gallery_photo(photo, i) for i, photo in enumerate(media.get("photos", [])))
-videos_html = "\\n".join(render_video_card(video) for video in media.get("videos", []))
-products_html = "\\n".join(render_product_card(product) for product in products)
+gallery_html = "\n".join(render_gallery_photo(photo, i) for i, photo in enumerate(media.get("photos", [])))
+videos_html = "\n".join(render_video_card(video) for video in media.get("videos", []))
+products_html = "\n".join(render_product_card(product) for product in products)
 html_source = html_source.replace(
     '<div class="gallery-grid" id="galleryGrid"><div class="loading-line">Loading gallery…</div></div>',
     f'<div class="gallery-grid" id="galleryGrid">{gallery_html}</div>'
