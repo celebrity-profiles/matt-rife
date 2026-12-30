@@ -29,6 +29,7 @@ export const events = (eventSeed as TourEvent[]).slice().sort((a,b)=>a.date.loca
 export const articles = (articleSeed as JournalArticle[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 export const photos = mediaSeed.photos as MediaPhoto[];
 export const videos = mediaSeed.videos as MediaVideo[];
+export const featuredVideo = videos[0];
 export const channel = mediaSeed.channel as string;
 export const products = productSeed as Product[];
 export const siteUrl = "https://matt-rife-site.matt-rife.workers.dev";
