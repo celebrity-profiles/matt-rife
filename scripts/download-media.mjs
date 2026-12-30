@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const root = process.cwd();
@@ -215,6 +215,19 @@ for (const asset of assets) {
       }
     } catch (error) {
       console.warn("Could not resolve current Shopify image for " + asset.file + ": " + error.message);
+    }
+  }
+  if (!saved) {
+    // Keep a previously downloaded, verified local image when the remote store blocks a refresh.
+    try {
+      const existing = await readFile(join(outputDir, asset.file));
+      if (validImage(existing)) {
+        console.log("Kept existing verified local image public/media/" + asset.file + " (" + existing.length + " bytes); all remote refresh sources were unavailable.");
+        success++;
+        saved = true;
+      }
+    } catch {
+      // No previous file exists; it remains a required download failure below.
     }
   }
   if (!saved) failures.push(asset.file);
