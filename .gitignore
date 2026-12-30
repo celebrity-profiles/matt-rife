@@ -5,3 +5,7 @@
 dist/
 node_modules/
 *.log
+node_modules/
+.next/
+out/
+*.tsbuildinfo

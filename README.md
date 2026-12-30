@@ -1,79 +1,74 @@
 # Matt Rife — Stay Golden
 
-A polished, responsive artist-site experience for Matt Rife, built as a static-first site for Cloudflare Pages. The design direction is editorial rather than template-driven: warm paper, black type, restrained lime accents, a press-photo hero, clear show conversion paths and a product-led official-store grid.
+A full multi-page Next.js experience for the Stay Golden tour era, preserving the original editorial art direction: warm paper, bold black typography, restrained lime accents, oversized Space Grotesk headlines and credited local photography.
 
-## Experience
+## Application
 
-- **Home / profile:** a portrait-led landing page, short biography, official video channel and social links.
-- **Media room:** editorial photo wall with source links, accessible photo viewer, click-to-play privacy-enhanced YouTube embeds and a curated media catalogue in `content/media.json`.
-- **Live interactions:** searchable show listings, Google Calendar save links, next-show countdown, product search/filters, mobile navigation and share/back-to-top controls.
-- **Shows:** date-led tour listings with links to the specific event page. Ticket prices, availability, seating, fees and event policies remain with the official ticketing partner.
-- **Shop:** searchable product grid with category filters, product photography and direct product links. The Bag link opens the existing Shopify cart; Shopify remains the system of record for variants, inventory, shipping, tax and payment.
-- **Club Rife:** dedicated collection page for the two current Club Rife products.
-- **Passes:** general admission and event-specific VIP/tour experiences. VIP is not assumed to exist for every date; packages link to the event that actually lists them.
-- **Membership concepts:** Free / Golden Insider / Premium Access presentation. Paid enrolment is intentionally disabled until management signs off on benefits, pricing, renewals, cancellation/refund terms and a connected payment processor.
-- **Journal:** generated archive and individual crawlable story pages. Third-party coverage is attributed and links to the original publisher; auto-generated tour notes link to the relevant ticket listing.
-- **Admin:** `/admin/` is included in source, with links to content files, GitHub Actions, Shopify and Ticketmaster. Do not publish it until Cloudflare Access has an allow-policy for management email addresses.
+- **Next.js App Router + React** — TypeScript, reusable page sections, shared navigation and footer, route-level metadata and an exported sitemap.
+- **Dedicated pages** — Home, Shows, Watch, Media, About, Shop, Club Rife, Membership, Passes, FAQ, Journal, individual journal stories and a protected management dashboard.
+- **Working interactions** — event search and upcoming/all filters; merchandise search, category filters and price sorting; photo lightbox; YouTube video viewer; journal search/category filters; responsive dropdown navigation and accordion FAQs.
+- **Local-first media** — tour, gallery, video thumbnails and product images are downloaded into `public/media/` and included in the static export.
+- **Connected official providers** — ticket links continue to the listed event ticketing partner; product cards continue to Shopify. This website does not claim to process payments or control ticket/stock inventory.
+- **Membership and VIP previews** — non-transactional presentation only until benefits, terms, billing and a secure payment integration are approved.
+- **Management** — `/admin/` contains publishing links and workflow notes. Keep the existing Cloudflare Access policy on `/admin*`; the page itself is not an authentication layer.
 
 ## Local development
 
-Requirements: Python 3.11+ and Node.js 22+.
+Requirements: Node.js 22 (minimum supported by the selected Next.js release is Node 20.9).
 
 ```bash
-python3 scripts/build-static.py
-python3 -m http.server 8000 --directory dist
+npm install
+npm run dev
 ```
 
-The public build is written to `dist/`. Admin is excluded by default. To include it in a build after Cloudflare Access is configured:
+Then open `http://localhost:3000`.
+
+Validate and build:
 
 ```bash
-PUBLISH_ADMIN=true SITE_URL=https://your-production-hostname python3 scripts/build-static.py
+npm run typecheck
+npm run build
 ```
 
-Set `SITE_URL` to the final canonical HTTPS host so generated canonical paths and `sitemap.xml` match production.
+The Next.js static export is written to `out/`. GitHub Actions copies that export into `dist/`, the directory served by the existing Cloudflare Worker.
 
-## Cloudflare Pages
+## Routes
 
-Connect `celebrity-profiles/matt-rife` to a **new Git-connected** Cloudflare Pages project. Use:
+| Route | Purpose |
+|---|---|
+| `/` | Editorial home and navigation into each section |
+| `/shows/` | Searchable tour dates and official ticket links |
+| `/watch/` | Featured YouTube video and selected clips |
+| `/media/` | Credited photo wall and video gallery |
+| `/about/` | Profile overview and official public channels |
+| `/shop/` | Searchable, filterable official product catalogue |
+| `/club-rife/` | Club Rife collection |
+| `/membership/` | Membership concept preview (not accepting payments) |
+| `/passes/` | General ticket, VIP and travel-experience information |
+| `/faq/` | Site, ticket, store and membership FAQs |
+| `/journal/` | Searchable story archive |
+| `/journal/[slug]/` | Individual, source-attributed story pages |
+| `/admin/` | Management control room (Cloudflare Access protected) |
 
-- Production branch: `main`
-- Root directory: `/`
-- Build command: `python3 scripts/build-static.py`
-- Build output directory: `dist`
-- Environment: `SITE_URL=https://your-production-hostname`
-- Keep `PUBLISH_ADMIN=false` until the Access application and policy have been tested.
+## Content and automation
 
-Do not try to convert the previous `matt-rife-preview` Direct Upload project into a Git-connected project; create a separate Git-connected production project. Once connected, pushes to `main` should trigger builds.
+Content is maintained in `content/events.json`, `content/articles.json`, `content/media.json` and `content/products.json`. The existing scripts remain in use:
 
-## Admin security
+- `scripts/sync-content.mjs` refreshes the reviewed event feed and sourced journal entries.
+- `scripts/download-media.mjs` fetches and validates the local photo/product/video thumbnail set.
 
-Protect `/admin*` with a Cloudflare Access self-hosted application and an allow policy for the management email list. The admin dashboard is not an authentication system; the Cloudflare Access layer must be active before setting `PUBLISH_ADMIN=true`. Test the access policy in a private browser session and confirm an unapproved email is denied.
+The GitHub Actions workflow runs on source pushes, on a daily schedule and by manual dispatch. It installs the locked dependencies, type-checks, builds Next.js, verifies all exported routes and local media, then refreshes the tracked `dist/` directory.
 
-## Content automation
+## Hosting and architecture
 
-`.github/workflows/content-refresh.yml` runs daily at 04:17 UTC and supports manual runs. It invokes `scripts/sync-content.mjs`, which:
+The application uses Next.js static export (`output: "export"`) with `trailingSlash: true`. This gives each route a pre-rendered HTML page while keeping client-side React interactions. Local assets stay same-origin. The existing Worker hostname and origin remain the delivery edge; it maps clean route requests such as `/shows/` to `dist/shows/index.html`.
 
-1. removes expired event dates from the reviewed JSON seed;
-2. checks the public official tour page without replacing the verified ticket URLs;
-3. fetches a Google News RSS search for relevant Matt Rife coverage;
-4. adds short, attributed tour-note and news entries to `content/articles.json`;
-5. commits content changes to `main`, causing the Git-connected Pages project to rebuild.
+Static export does not provide request-time server functions, user sessions, database writes or payment webhooks. Do not add payment credentials to the client bundle. Any future paid membership or first-party commerce work must use a secured server-side service and an approved payment provider. Shopify remains the order/inventory system and each event's ticketing partner remains the source of truth for ticket availability and terms.
 
-The event updater deliberately does not fabricate event records or replace ticket URLs with a generic artist listing. New events and their direct links should be added to `content/events.json and `content/media.json`` once verified.
+## Public destinations
 
-Enable GitHub Actions and ensure the repository setting **Actions → General → Workflow permissions** allows the `GITHUB_TOKEN` to read and write repository contents.
-
-## Commerce, subscriptions and ticketing
-
-- Merchandise is sold through the existing official Shopify storefront. Product cards open real Shopify product pages and the Bag link opens the Shopify cart. This avoids creating a second order, payment, inventory or customer database.
-- Ticket checkout, seat inventory and VIP packages are supplied by the event's linked ticketing provider. Availability and inclusions differ by event.
-- Membership plans are presented but not payable yet. Connect the approved billing provider (e.g. Stripe or Shopify Subscriptions), define cancellation/refund rules and entitlement handling, and add real server-side subscription webhooks before turning on paid plans.
-- Never expose payment API secrets in the static site. Put secrets in Cloudflare Worker secrets / environment variables and process payment events server-side.
-
-## Source destinations
-
-- Official site / tour: https://mattrifeofficial.com/
+- Official tour/site: https://mattrifeofficial.com/
 - Official store: https://shop.mattrifeofficial.com/
-- Official Club Rife collection: https://shop.mattrifeofficial.com/collections/club-rife
+- Club Rife collection: https://shop.mattrifeofficial.com/collections/club-rife
 - Ticketmaster artist listing: https://www.ticketmaster.com/artist/2431961
 - Suite Rife on Deck: https://www.suiterifeondeck.com/

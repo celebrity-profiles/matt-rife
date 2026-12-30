@@ -1,16 +1,20 @@
-name: Refresh content and build website
+name: Build Next.js website
 
 on:
   push:
     paths:
-      - 'index.html'
-      - 'styles.css'
-      - 'app.js'
-      - 'admin/**'
-      - 'scripts/**'
+      - 'app/**'
+      - 'components/**'
+      - 'lib/**'
       - 'content/**'
       - 'public/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'tsconfig.json'
       - '.github/workflows/content-refresh.yml'
+      - 'README.md'
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -19,64 +23,113 @@ permissions:
   contents: write
 
 concurrency:
-  group: content-refresh
+  group: nextjs-build
   cancel-in-progress: false
 
 jobs:
-  refresh-and-build:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Set up Node
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Refresh reviewed shows and sourced journal entries
+          cache: npm
+
+      - name: Refresh verified shows and sourced journal entries
         if: github.event_name != 'push'
         run: node scripts/sync-content.mjs
-      - name: Download and validate site media
+
+      - name: Download and validate local media
         run: node scripts/download-media.mjs
-      - name: Validate browser JavaScript
-        run: node --check app.js
-      - name: Build complete static site
+
+      - name: Install dependencies
         run: |
-          SITE_URL=https://matt-rife-site.matt-rife.workers.dev PUBLISH_ADMIN=true python3 scripts/build-static.py
-      - name: Check built media output
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Type-check the application
+        run: npm run typecheck
+
+      - name: Build the Next.js static export
+        run: npm run build
+
+      - name: Assemble the Worker asset directory
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          page = Path("dist/index.html").read_text(encoding="utf-8")
-          assert 'src="/media/tour-portrait.jpg"' in page, "hero photo not rendered"
-          assert 'id="galleryGrid"' in page and '<article class="gallery-card' in page, "photo gallery not rendered"
-          assert 'id="mediaVideoGrid"' in page and 'youtube-nocookie.com/embed/' in page, "video embeds not rendered"
-          assert 'src="/media/product-tour-tee.png"' in page, "product photography not rendered"
-          assert 'Loading gallery…' not in page and 'Loading the collection…' not in page, "media placeholders remain"
-          assets = Path("dist/media")
-          required = ["tour-poster.jpg", "homecoming-banner.jpg", "tour-portrait.jpg", "live-portrait.jpg", "festival-portrait.jpg", "product-tour-tee.png", "product-camo-crew.png", "product-diner-crew.png", "product-cowboy-tote.png", "product-black-tour-tee.png", "product-greek-crew.png", "product-club-tee.webp", "product-club-hat.webp"]
-          missing = [name for name in required if not (assets / name).is_file() or (assets / name).stat().st_size < 3000]
-          assert not missing, f"Missing local media files: {missing}"
-          assert Path("public/media").exists(), "public/media was not populated by the downloader"
-          import re
-          visible = re.sub(r"<script\b[^>]*>[\s\S]*?</script>", "", page, flags=re.I)
-          visible = re.sub(r"<style\b[^>]*>[\s\S]*?</style>", "", visible, flags=re.I)
-          assert "\\n" not in visible, "Escaped newline sequences leaked into visible HTML"
-          print(f"Verified {len(list(assets.iterdir()))} local media files in dist/media.")
-          PY
-      - name: Commit refreshed content and built site
+          test -d out
+          rm -rf dist
+          mkdir -p dist
+          cp -a out/. dist/
+
+      - name: Validate routes, bundles and media
         run: |
-          git add content/events.json content/articles.json
-          git add public/
+          node --input-type=module <<'NODE'
+          import { existsSync, readdirSync, statSync, readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const requiredPages = [
+            'index.html',
+            'shows/index.html',
+            'watch/index.html',
+            'media/index.html',
+            'about/index.html',
+            'shop/index.html',
+            'club-rife/index.html',
+            'membership/index.html',
+            'passes/index.html',
+            'faq/index.html',
+            'journal/index.html',
+            'journal/new-orleans-stay-golden-december-2026/index.html',
+            'admin/index.html',
+            'robots.txt',
+            'sitemap.xml',
+            'favicon.svg',
+            'manifest.webmanifest'
+          ];
+          const missingPages = requiredPages.filter((file) => !existsSync(join('dist', file)));
+          if (missingPages.length) throw new Error('Missing exported routes/files: ' + missingPages.join(', '));
+
+          const mediaDir = 'dist/media';
+          const requiredMedia = [
+            'tour-poster.jpg', 'homecoming-banner.jpg', 'tour-portrait.jpg',
+            'live-portrait.jpg', 'festival-portrait.jpg', 'product-tour-tee.png',
+            'product-camo-crew.png', 'product-diner-crew.png', 'product-cowboy-tote.png',
+            'product-black-tour-tee.png', 'product-greek-crew.png',
+            'product-club-tee.webp', 'product-club-hat.webp'
+          ];
+          const missingMedia = requiredMedia.filter((file) => !existsSync(join(mediaDir, file)) || statSync(join(mediaDir, file)).size < 3000);
+          if (missingMedia.length) throw new Error('Missing/invalid local media: ' + missingMedia.join(', '));
+
+          const home = readFileSync('dist/index.html', 'utf8');
+          for (const marker of ['GOOD TIMES.', 'BAD', 'PICK YOUR', '/shows/', '/shop/']) {
+            if (!home.includes(marker)) throw new Error('Home page marker not found: ' + marker);
+          }
+
+          const nextAssets = 'dist/_next/static';
+          if (!existsSync(nextAssets) || !readdirSync(nextAssets).length) throw new Error('Next.js static bundles were not exported.');
+          const routeCount = requiredPages.filter((file) => file.endsWith('index.html')).length;
+          console.log(`Validated ${routeCount} route pages and ${readdirSync(mediaDir).length} local media files.`);
+          NODE
+
+      - name: Commit refreshed content, media and built website
+        run: |
+          git add content/events.json content/articles.json public/ package.json package-lock.json
           git add -f dist/
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: refresh content and build website"
+            git commit -m "chore: build Next.js website [skip ci]"
             git pull --rebase origin main
             git push
           else
-            echo "No content or site build changes."
+            echo "No content, media or build changes."
           fi
