@@ -127,6 +127,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore: build Next.js website [skip ci]"
+            # Next.js adjusts these generated files while building; keep the checked-in source stable.
+            git restore --worktree tsconfig.json next-env.d.ts
             git pull --rebase origin main
             git push
           else
