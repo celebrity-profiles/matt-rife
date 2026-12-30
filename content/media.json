@@ -1,43 +1,48 @@
 {
   "photos": [
     {
-      "title": "Stay Golden — tour campaign",
-      "image": "https://mattrifeofficial.com/wp-content/uploads/2026/09/Website-Header-Horizontal-e1793690606461.jpg",
-      "alt": "Stay Golden World Tour campaign artwork from Matt Rife's official website",
-      "source": "OFFICIAL TOUR WEBSITE",
-      "sourceUrl": "https://mattrifeofficial.com/",
+      "title": "Stay Golden World Tour",
+      "image": "/media/tour-poster.jpg",
+      "fallback": "/media/tour-poster-alt.jpg",
+      "alt": "Matt Rife Stay Golden World Tour promotional poster",
+      "source": "TOUR ARTWORK · LAYLO",
+      "sourceUrl": "https://laylo.com/mattrife/m/staygolden",
       "shape": "wide"
     },
     {
       "title": "Homecoming at Ohio Stadium",
-      "image": "https://mattrifeofficial.com/wp-content/uploads/2026/11/Static_Outdoor-Columbus_1400x400_MattRife_2027_Regional_Venue_Date.jpg",
+      "image": "/media/homecoming-banner.jpg",
+      "fallback": "/media/tour-poster-alt.jpg",
       "alt": "Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus",
       "source": "OFFICIAL TOUR WEBSITE",
       "sourceUrl": "https://mattrifeofficial.com/",
       "shape": "wide"
     },
     {
-      "title": "Christmas Compilation",
-      "image": "https://i.ytimg.com/vi/n-QllIHjJns/hqdefault.jpg",
-      "alt": "Video thumbnail for Christmas Compilation on Matt Rife's verified YouTube channel",
-      "source": "OFFICIAL YOUTUBE CHANNEL",
-      "sourceUrl": "https://www.youtube.com/watch?v=n-QllIHjJns",
+      "title": "Stay Golden Tour portrait",
+      "image": "/media/tour-portrait.jpg",
+      "fallback": "/media/live-portrait.jpg",
+      "alt": "Matt Rife portrait in a light blue jacket",
+      "source": "LIVE NATION · TOUR PORTRAIT",
+      "sourceUrl": "https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour",
       "shape": "portrait"
     },
     {
-      "title": "To Catch a Pred",
-      "image": "https://i.ytimg.com/vi/bdye9hNEe8c/hqdefault.jpg",
-      "alt": "Video thumbnail for To Catch a Pred crowd work on Matt Rife's verified YouTube channel",
-      "source": "OFFICIAL YOUTUBE CHANNEL",
-      "sourceUrl": "https://www.youtube.com/watch?v=bdye9hNEe8c",
+      "title": "On stage",
+      "image": "/media/live-portrait.jpg",
+      "fallback": "/media/festival-portrait.jpg",
+      "alt": "Matt Rife portrait from a live tour appearance",
+      "source": "DARLING HARBOUR",
+      "sourceUrl": "https://www.darlingharbour.com/whats-on/archive/events/matt-rife",
       "shape": "portrait"
     },
     {
-      "title": "Breaking Records — on the road",
-      "image": "https://i.ytimg.com/vi/ksmZA_XZ1G8/hqdefault.jpg",
-      "alt": "Video thumbnail for Breaking Records road vlog on Matt Rife's verified YouTube channel",
-      "source": "OFFICIAL YOUTUBE CHANNEL",
-      "sourceUrl": "https://www.youtube.com/watch?v=ksmZA_XZ1G8",
+      "title": "Festival portrait",
+      "image": "/media/festival-portrait.jpg",
+      "fallback": "/media/tour-portrait.jpg",
+      "alt": "Matt Rife portrait for the Great Outdoors Comedy Festival",
+      "source": "GREAT OUTDOORS COMEDY FESTIVAL",
+      "sourceUrl": "https://greatoutdoorscomedyfestival.com/comedians/matt-rife",
       "shape": "portrait"
     }
   ],
@@ -48,15 +53,17 @@
       "eyebrow": "LATEST UPLOAD",
       "date": "DEC 16, 2026",
       "description": "Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.",
-      "url": "https://www.youtube.com/watch?v=n-QllIHjJns"
+      "url": "https://www.youtube.com/watch?v=n-QllIHjJns",
+      "thumbnail": "/media/video-christmas.jpg"
     },
     {
       "id": "bdye9hNEe8c",
       "title": "To Catch a Pred",
       "eyebrow": "CROWD WORK",
       "date": "DEC 08, 2026",
-      "description": "A Buffalo crowd-work moment from the official channel.",
-      "url": "https://www.youtube.com/watch?v=bdye9hNEe8c"
+      "description": "A Buffalo crowd-work moment from Matt Rife's verified channel.",
+      "url": "https://www.youtube.com/watch?v=bdye9hNEe8c",
+      "thumbnail": "/media/video-pred.jpg"
     },
     {
       "id": "ksmZA_XZ1G8",
@@ -64,15 +71,17 @@
       "eyebrow": "ON THE ROAD",
       "date": "DEC 01, 2026",
       "description": "A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.",
-      "url": "https://www.youtube.com/watch?v=ksmZA_XZ1G8"
+      "url": "https://www.youtube.com/watch?v=ksmZA_XZ1G8",
+      "thumbnail": "/media/video-records.jpg"
     },
     {
       "id": "cbSccTKPPjM",
       "title": "Great Out Doors",
       "eyebrow": "FESTIVAL MOMENTS",
       "date": "SEP 29, 2026",
-      "description": "A collection of crowd-work highlights from the Great Outdoors Comedy Festival.",
-      "url": "https://www.youtube.com/watch?v=cbSccTKPPjM"
+      "description": "Crowd-work highlights from the Great Outdoors Comedy Festival.",
+      "url": "https://www.youtube.com/watch?v=cbSccTKPPjM",
+      "thumbnail": "/media/video-outdoors.jpg"
     }
   ],
   "channel": "https://www.youtube.com/@MattRifeComedy"
