@@ -171,9 +171,20 @@ for (const asset of assets) {
 }
 
 console.log("Downloaded " + success + " of " + assets.length + " image assets.");
-if (success < 12) {
+const requiredFiles = new Set([
+  "tour-poster.jpg", "homecoming-banner.jpg", "tour-portrait.jpg",
+  "live-portrait.jpg", "festival-portrait.jpg",
+  "product-tour-tee.png", "product-camo-crew.png", "product-diner-crew.png",
+  "product-cowboy-tote.png", "product-black-tour-tee.png", "product-greek-crew.png",
+  "product-club-tee.webp", "product-club-hat.webp"
+]);
+const missingRequired = failures.filter(file => requiredFiles.has(file));
+if (missingRequired.length) {
+  throw new Error("Required site images failed to download; refusing to publish empty media slots: " + missingRequired.join(", "));
+}
+if (success < 13) {
   throw new Error("Only " + success + " assets downloaded; refusing to publish a media-empty website. Failed: " + failures.join(", "));
 }
 if (failures.length) {
-  console.warn("Some optional files could not be downloaded: " + failures.join(", "));
+  console.warn("Optional image thumbnails could not be downloaded: " + failures.join(", "));
 }
