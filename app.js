@@ -235,7 +235,7 @@ function renderProducts(products,filter="all",query=""){
   const visible=(products||[]).filter(p=>(filter==="all"||p.category===filter)&&(!needle||(p.name+" "+p.tag+" "+p.category).toLowerCase().includes(needle)));
   if(!visible.length){root.innerHTML='<p class="loading-line shop-empty">No pieces match that search. Try another word or browse the full official store.</p>';return;}
   root.innerHTML=visible.slice(0,8).map(p=>{
-    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async" data-art="'+escapeHTML(p.art||"MATT RIFE")+'">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\\n/g,"<br>")+'</div>';
+    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async" data-art="'+escapeHTML(p.art||"MATT RIFE")+'">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\\n|\r?\n/g,"<br>")+'</div>';
     return '<article class="product-card"><a href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer" aria-label="View '+escapeHTML(p.name)+' on the official store"><div class="product-image">'+visual+'<span class="product-label">'+escapeHTML(p.tag||"Official")+'</span></div></a><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><strong>'+escapeHTML(p.price||"View item")+'</strong></div><div class="product-bottom"><span class="product-availability">'+escapeHTML(p.availability||"Official store")+'</span><a class="product-link" href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div></article>';
   }).join("");
   root.querySelectorAll(".product-image img").forEach(img=>img.addEventListener("error",()=>{
