@@ -9,6 +9,7 @@ on:
       - 'admin/**'
       - 'scripts/**'
       - 'content/**'
+      - 'public/**'
       - '.github/workflows/content-refresh.yml'
   schedule:
     - cron: '17 4 * * *'
@@ -37,6 +38,8 @@ jobs:
       - name: Refresh reviewed shows and sourced journal entries
         if: github.event_name != 'push'
         run: node scripts/sync-content.mjs
+      - name: Download and validate site media
+        run: node scripts/download-media.mjs
       - name: Validate browser JavaScript
         run: node --check app.js
       - name: Build complete static site
@@ -52,11 +55,18 @@ jobs:
           assert 'id="mediaVideoGrid"' in page and 'youtube-nocookie.com/embed/' in page, "video embeds not rendered"
           assert 'src="/media/product-tour-tee.png"' in page, "product photography not rendered"
           assert 'Loading gallery…' not in page and 'Loading the collection…' not in page, "media placeholders remain"
-          print("Static photos, video players and product images verified in HTML.")
+          assets = Path("dist/media")
+          required = ["tour-poster.jpg", "homecoming-banner.jpg", "tour-portrait.jpg", "live-portrait.jpg", "festival-portrait.jpg", "product-tour-tee.png", "product-camo-crew.png", "product-diner-crew.png", "product-cowboy-tote.png", "product-black-tour-tee.png", "product-greek-crew.png", "product-club-tee.webp", "product-club-hat.webp"]
+          missing = [name for name in required if not (assets / name).is_file() or (assets / name).stat().st_size < 3000]
+          assert not missing, f"Missing local media files: {missing}"
+          assert Path("public/media").exists(), "public/media was not populated by the downloader"
+          assert "\\\\n" not in page, "Escaped newline sequences leaked into rendered HTML"
+          print(f"Verified {len(list(assets.iterdir()))} local media files in dist/media.")
           PY
       - name: Commit refreshed content and built site
         run: |
           git add content/events.json content/articles.json
+          git add public/
           git add -f dist/
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
