@@ -42,6 +42,18 @@ jobs:
       - name: Build complete static site
         run: |
           SITE_URL=https://matt-rife-site.matt-rife.workers.dev PUBLISH_ADMIN=true python3 scripts/build-static.py
+      - name: Check built media output
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("dist/index.html").read_text(encoding="utf-8")
+          assert 'src="/media/tour-portrait.jpg"' in page, "hero photo not rendered"
+          assert 'id="galleryGrid"' in page and '<article class="gallery-card' in page, "photo gallery not rendered"
+          assert 'id="mediaVideoGrid"' in page and 'youtube-nocookie.com/embed/' in page, "video embeds not rendered"
+          assert 'src="/media/product-tour-tee.png"' in page, "product photography not rendered"
+          assert 'Loading gallery…' not in page and 'Loading the collection…' not in page, "media placeholders remain"
+          print("Static photos, video players and product images verified in HTML.")
+          PY
       - name: Commit refreshed content and built site
         run: |
           git add content/events.json content/articles.json
