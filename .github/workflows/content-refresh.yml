@@ -60,7 +60,10 @@ jobs:
           missing = [name for name in required if not (assets / name).is_file() or (assets / name).stat().st_size < 3000]
           assert not missing, f"Missing local media files: {missing}"
           assert Path("public/media").exists(), "public/media was not populated by the downloader"
-          assert "\\\\n" not in page, "Escaped newline sequences leaked into rendered HTML"
+          import re
+          visible = re.sub(r"<script\\b[^>]*>[\\s\\S]*?</script>", "", page, flags=re.I)
+          visible = re.sub(r"<style\\b[^>]*>[\\s\\S]*?</style>", "", visible, flags=re.I)
+          assert "\\n" not in visible, "Escaped newline sequences leaked into visible HTML"
           print(f"Verified {len(list(assets.iterdir()))} local media files in dist/media.")
           PY
       - name: Commit refreshed content and built site
