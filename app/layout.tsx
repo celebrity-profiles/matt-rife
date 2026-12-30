@@ -23,6 +23,8 @@ export default function RootLayout({children}:{children:ReactNode}) {
       <link rel="preconnect" href="https://fonts.googleapis.com"/>
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
       <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+      <link rel="preload" href="/site-design.css?v=20261230" as="style"/>
+      <link rel="stylesheet" href="/site-design.css?v=20261230"/>
       <meta name="theme-color" content="#f4f2ec"/>
     </head>
     <body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main">{children}</main><SiteFooter/></body>
