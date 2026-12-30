@@ -1,14 +1,8 @@
-import type { Metadata } from "next";
-import { SectionHeading } from "@/components/section-heading";
-import { VideoGrid } from "@/components/media-explorer";
-import { featuredVideo,videos,youtubeChannel } from "@/lib/content";
-
-export const metadata:Metadata={title:"Watch",description:"Watch selected Matt Rife videos and crowd-work moments from the verified YouTube channel."};
-
-export default function WatchPage() {
- return <div className="page-shell">
-  <section className="page-hero section-wrap"><p className="eyebrow"><span className="eyebrow-line"/> THE WATCH ROOM · OFFICIAL CHANNEL</p><h1>YOU HAD TO<br/><em>BE THERE.</em></h1><p className="page-intro">Crowd work, clips from the road and the moments that never make it into the recap. Watch here or head to the verified channel for more.</p></section>
-  <section className="watch-feature-section"><div className="watch-feature-copy"><p className="eyebrow eyebrow-light">LATEST UPLOAD · {featuredVideo.date}</p><h2>{featuredVideo.title}</h2><p>{featuredVideo.description}</p><a className="button button-light" href={youtubeChannel} target="_blank" rel="noopener noreferrer">Open YouTube channel <span>↗</span></a></div><div className="watch-feature-player"><iframe src={"https://www.youtube-nocookie.com/embed/"+featuredVideo.id+"?rel=0"} title={featuredVideo.title+" — Matt Rife"} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div></section>
-  <section className="media-room section-wrap page-section"><SectionHeading eyebrow="CLIPS FROM THE CHANNEL" title="MORE TO" accent="WATCH." aside="Select a clip to play it in the viewer. Videos are embedded from YouTube; the original channel remains the home for the full catalogue."/><VideoGrid items={videos.filter(video=>video.id!==featuredVideo.id)}/></section>
- </div>;
-}
+import type {Metadata} from "next";
+import Image from "next/image";
+import {PageHero} from "@/components/page-hero";
+import {SectionTitle} from "@/components/section-title";
+import {VideoGrid} from "@/components/media-explorer";
+import {videos,channel} from "@/lib/content";
+export const metadata:Metadata={title:"Watch",description:"Selected Matt Rife crowd-work clips and videos from the public YouTube channel."};
+export default function WatchPage(){const featured=videos[0];return <><PageHero eyebrow="The watch room · Official channel" title="YOU HAD TO" accent="BE THERE." copy="Crowd work, clips from the road and the moments that never make it into the recap. Press play or head to the channel for the full catalogue."/><section className="bg-ink px-5 py-16 text-paper sm:px-8 md:py-24 lg:px-[5vw]"><div className="mx-auto grid max-w-[1450px] gap-8 md:grid-cols-[.8fr_1.2fr] md:items-center"><div><p className="text-[9px] font-bold uppercase tracking-[.17em] text-acid">{featured.eyebrow} · {featured.date}</p><h2 className="mt-5 font-display text-4xl font-bold leading-[.9] tracking-[-.08em] sm:text-6xl">{featured.title}</h2><p className="mt-5 max-w-md text-sm leading-7 text-paper/60">{featured.description}</p><a href={channel} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block border-b border-acid pb-2 text-[9px] font-bold uppercase tracking-[.14em] text-acid">Open YouTube channel ↗</a></div><div className="aspect-video overflow-hidden bg-black"><iframe className="h-full w-full border-0" src={"https://www.youtube-nocookie.com/embed/"+featured.id+"?rel=0"} title={featured.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div></div></section><section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 md:py-28 lg:px-[5vw]"><SectionTitle eyebrow="Clips from the channel" title="MORE TO" accent="WATCH." copy="Choose a clip to play it in the viewer. Videos are embedded from YouTube."/><VideoGrid items={videos.slice(1)}/></section></>}

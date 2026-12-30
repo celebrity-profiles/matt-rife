@@ -1,25 +1,4 @@
-import type { Metadata } from "next";
-
-export const metadata:Metadata={title:"Management Control Room",robots:{index:false,follow:false}};
-const cards=[
- ["01 / SHOWS","Tour dates & event details","Review the event feed and direct ticket URLs.","https://github.com/celebrity-profiles/matt-rife/edit/main/content/events.json","Edit events on GitHub"],
- ["02 / JOURNAL","News & editorial","Manage sourced story entries and archive slugs.","https://github.com/celebrity-profiles/matt-rife/edit/main/content/articles.json","Edit journal content"],
- ["03 / STORE","Products & collections","Update featured official-store products and image paths.","https://github.com/celebrity-profiles/matt-rife/edit/main/content/products.json","Edit products"],
- ["04 / MEDIA","Photos & video wall","Curate credited photo sources, YouTube IDs and thumbnails.","https://github.com/celebrity-profiles/matt-rife/edit/main/content/media.json","Edit media"],
- ["05 / AUTOMATION","Content refresh","Run the scheduled refresh and inspect recent build results.","https://github.com/celebrity-profiles/matt-rife/actions/workflows/content-refresh.yml","Open GitHub Actions"],
- ["06 / COMMERCE","Orders & subscriptions","Orders, shipping and inventory remain inside Shopify.","https://shop.mattrifeofficial.com/admin","Open Shopify admin"],
- ["07 / TICKETING","Tickets & VIP experiences","Ticket inventory and event packages are managed per event.","https://business.ticketmaster.com/","Open ticketing platform"]
-];
-
-export default function AdminPage() {
- return <div className="admin-shell">
-  <div className="admin-top"><span className="admin-brand">MATT<span>RIFE</span></span><span className="admin-kicker">MANAGEMENT CONTROL ROOM / 02</span></div>
-  <div className="admin-hero"><div><div className="admin-kicker">CONTENT OPERATIONS</div><h1>THE<br/>CONTROL ROOM.</h1></div><p>This area is intended for management use and must remain behind a Cloudflare Access allow-policy. The dashboard links to the systems that own each data set.</p></div>
-  <div className="admin-grid">{cards.map(([kicker,title,copy,url,label])=><article className="admin-card" key={kicker}><small>{kicker}</small><h2>{title}</h2><p>{copy}</p><a className="admin-link" href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a></article>)}</div>
-  <div className="admin-details">
-   <div><h2>Publishing workflow</h2><ol><li>Update the appropriate JSON file or public media asset in GitHub.</li><li>GitHub Actions validates the content, builds the Next.js export and refreshes the deployed asset bundle.</li><li>Use the content refresh workflow for a manual source refresh.</li></ol></div>
-   <div className="admin-warning"><h2>Security & commerce</h2><p>Cloudflare Access must protect this route for approved management accounts. This dashboard is not an authentication system. Do not put payment credentials in source files. Paid membership features require approved terms, a payment provider and server-side webhook handling.</p></div>
-  </div>
-  <div className="admin-footer"><span>INTERNAL MANAGEMENT AREA</span><a href="/">← Back to website</a><span>CONTENT IS VERSION-CONTROLLED IN GITHUB</span></div>
- </div>;
-}
+import type {Metadata} from "next";
+export const metadata:Metadata={title:"Management control room",robots:{index:false,follow:false}};
+const links=[["01 / SHOWS","Tour dates & event details","https://github.com/celebrity-profiles/matt-rife/edit/main/content/events.json"],["02 / JOURNAL","News & editorial","https://github.com/celebrity-profiles/matt-rife/edit/main/content/articles.json"],["03 / STORE","Products & collections","https://github.com/celebrity-profiles/matt-rife/edit/main/content/products.json"],["04 / MEDIA","Photos & video wall","https://github.com/celebrity-profiles/matt-rife/edit/main/content/media.json"],["05 / AUTOMATION","Builds & refresh workflow","https://github.com/celebrity-profiles/matt-rife/actions"],["06 / COMMERCE","Orders, shipping & inventory","https://shop.mattrifeofficial.com/admin"]];
+export default function AdminPage(){return <div className="min-h-screen bg-ink px-5 py-12 text-paper sm:px-8 lg:px-[5vw]"><div className="mx-auto max-w-[1300px]"><p className="text-[9px] font-bold uppercase tracking-[.18em] text-acid">Management control room</p><h1 className="mt-6 font-display text-6xl font-bold leading-[.85] tracking-[-.09em] sm:text-8xl">THE<br/>CONTROL<br/><em className="not-italic text-acid">ROOM.</em></h1><p className="mt-8 max-w-lg text-sm leading-7 text-paper/60">Publishing links for the public tour, journal, store and media data. This route must remain protected by Cloudflare Access; this page is not an authentication system.</p><div className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{links.map(([n,t,url])=><a key={n} href={url} target="_blank" rel="noopener noreferrer" className="border border-paper/15 p-6 transition hover:border-acid hover:bg-paper/5"><span className="text-[8px] font-bold uppercase tracking-[.18em] text-acid">{n}</span><strong className="mt-7 block font-display text-xl">{t}</strong><span className="mt-7 inline-block border-b border-paper/30 pb-2 text-[9px] font-bold uppercase tracking-[.12em]">Open ↗</span></a>)}</div><p className="mt-12 max-w-2xl text-[10px] leading-6 text-paper/40">No payment credentials belong in source files. Membership subscriptions require approved terms, a secure payment provider and server-side webhook handling. Shopify remains the order and inventory system.</p></div></div>}

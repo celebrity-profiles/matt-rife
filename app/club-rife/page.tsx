@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import Image from "next/image";
-import { ShopExplorer } from "@/components/shop-explorer";
-import { SectionHeading } from "@/components/section-heading";
-
-export const metadata:Metadata={title:"Club Rife",description:"Explore the Club Rife collection from the official Matt Rife store."};
-
-export default function ClubRifePage() {
- return <div className="page-shell">
-  <section className="club-page-hero"><div className="club-page-art"><Image src="/media/product-club-tee.webp" alt="Club Rife tee from the official store" fill sizes="(max-width: 700px) 100vw, 55vw"/></div><div className="club-page-copy"><p className="eyebrow eyebrow-light">THE INNER CIRCLE · OFFICIAL COLLECTION</p><div className="club-mark">CLUB<br/><span>RIFE</span><i>®</i></div><p>A distinct collection for the people who know. Explore the official Club Rife pieces and stay close to show announcements and new drops.</p><a className="button button-acid" href="https://shop.mattrifeofficial.com/collections/club-rife" target="_blank" rel="noopener noreferrer">Explore Club Rife <span>↗</span></a></div></section>
-  <section className="shop-section section-wrap page-section"><SectionHeading eyebrow="THE CLUB RIFE EDIT" title="THE DETAILS" accent="MATTER." aside="Browse the featured Club Rife pieces. Sizes and stock are confirmed on each live product page."/><ShopExplorer initialCategory="club"/></section>
- </div>;
-}
+import {PageHero} from "@/components/page-hero";
+import {SectionTitle} from "@/components/section-title";
+import {ShopExplorer} from "@/components/shop-explorer";
+export const metadata:Metadata={title:"Club Rife",description:"Explore the Club Rife merchandise edit from the official Matt Rife store."};
+export default function ClubPage(){return <><section className="grid bg-ink text-paper md:grid-cols-2"><div className="relative min-h-[360px] overflow-hidden md:min-h-[600px]"><Image src="/media/product-club-tee.webp" alt="Club Rife t-shirt from the official collection" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover"/></div><div className="flex flex-col justify-center px-6 py-16 sm:px-10 md:px-14 lg:px-20"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-acid">The inner circle · Official collection</p><h1 className="mt-7 font-display text-7xl font-bold leading-[.75] tracking-[-.1em] sm:text-8xl">CLUB<br/><em className="not-italic text-acid">RIFE.</em></h1><p className="mt-8 max-w-sm text-sm leading-7 text-paper/60">A distinct collection for the people who know. Browse the official Club Rife pieces and keep an eye on the store for new drops.</p><a className="mt-8 inline-flex w-max bg-acid px-5 py-4 text-[9px] font-bold uppercase tracking-[.13em] text-ink" href="https://shop.mattrifeofficial.com/collections/club-rife" target="_blank" rel="noopener noreferrer">Explore Club Rife ↗</a></div></section><section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 md:py-28 lg:px-[5vw]"><SectionTitle eyebrow="The Club Rife edit" title="THE DETAILS" accent="MATTER." copy="Browse featured pieces and check each official product page for sizing and live stock."/><ShopExplorer initial="club"/></section></>}

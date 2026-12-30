@@ -1,10 +1,2 @@
 import Link from "next/link";
-
-export default function NotFound() {
- return <section className="not-found section-wrap">
-  <p className="eyebrow"><span className="eyebrow-line"/> WRONG TURN</p>
-  <h1>THIS PAGE<br/><em>ISN'T HERE.</em></h1>
-  <p>The page may have moved or the link may be out of date. Head back to the main experience and keep going.</p>
-  <Link className="button button-dark" href="/">Back to the home page <span>↗</span></Link>
- </section>;
-}
+export default function NotFound(){return <section className="mx-auto max-w-[1200px] px-5 py-28 sm:px-8 lg:px-[5vw]"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-muted">Wrong turn / 404</p><h1 className="mt-7 font-display text-6xl font-bold leading-[.85] tracking-[-.09em] sm:text-8xl">THIS PAGE<br/><em className="not-italic text-muted">ISN'T HERE.</em></h1><p className="mt-7 max-w-md text-sm leading-7 text-ink/60">The page may have moved or the link may be out of date.</p><Link href="/" className="mt-8 inline-block bg-acid px-5 py-4 text-[9px] font-bold uppercase tracking-[.12em]">Back to home ↗</Link></section>}

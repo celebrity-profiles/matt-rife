@@ -1,44 +1,39 @@
 "use client";
 
-import { useMemo,useState } from "react";
-import { events,formatDate,type TourEvent } from "@/lib/content";
+import {useMemo,useState} from "react";
+import {events,formatDate,type TourEvent} from "@/lib/content";
 
-function EventRow({event}:{event:TourEvent}) {
-  const date=formatDate(event.date,{weekday:"short",month:"short",day:"numeric"});
-  return <article className="event-row">
-    <div className="event-date"><strong>{event.dateLabel}</strong><span>{event.day}</span></div>
-    <div className="event-name"><strong>{event.venue}</strong><span>{event.tour}</span></div>
-    <div className="event-place"><strong>{event.city}</strong><span>{date} · {event.time}</span></div>
-    <a className="event-ticket" href={event.url} target="_blank" rel="noopener noreferrer">{event.cta} <span aria-hidden="true">↗</span></a>
-  </article>;
+function EventCard({event,index}:{event:TourEvent;index:number}) {
+ return <article className="group grid gap-4 border-b border-ink/10 py-6 transition md:grid-cols-[100px_1fr_190px_150px] md:items-center md:gap-7 md:py-7">
+  <div className="flex items-center gap-3 md:block"><span className="font-display text-xs font-bold text-muted">0{index+1}</span><div className="font-display text-xl font-bold tracking-[-.06em] md:mt-1 md:text-2xl">{event.dateLabel}</div></div>
+  <div><h3 className="font-display text-xl font-semibold tracking-[-.045em] transition group-hover:text-muted sm:text-2xl">{event.venue}</h3><p className="mt-1 text-xs text-muted">{event.tour}</p></div>
+  <div><p className="text-sm font-semibold">{event.city}</p><p className="mt-1 text-[10px] uppercase tracking-[.12em] text-muted">{formatDate(event.date,{weekday:"short",month:"short",day:"numeric"})} · {event.time}</p></div>
+  <a href={event.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-ink px-4 py-3 text-[10px] font-bold uppercase tracking-[.12em] text-paper transition hover:bg-acid hover:text-ink">{event.cta}<span>↗</span></a>
+ </article>;
 }
 
 export function EventExplorer() {
-  const [query,setQuery]=useState("");
-  const [range,setRange]=useState<"upcoming"|"all">("upcoming");
-  const today=new Date().toISOString().slice(0,10);
-  const filtered=useMemo(()=> {
-    const needle=query.trim().toLowerCase();
-    return events.filter((event)=>{
-      const upcoming=event.date>=today;
-      const inRange=range==="all"||upcoming;
-      const haystack=[event.venue,event.city,event.tour,event.dateLabel,event.status].join(" ").toLowerCase();
-      return inRange&&(!needle||haystack.includes(needle));
-    });
-  },[query,range,today]);
-
-  return <div className="event-explorer">
-    <div className="explorer-toolbar event-explorer-toolbar">
-      <div className="range-tabs" role="group" aria-label="Event date filter">
-        <button type="button" className={range==="upcoming"?"range-tab active":"range-tab"} onClick={()=>setRange("upcoming")}>Upcoming</button>
-        <button type="button" className={range==="all"?"range-tab active":"range-tab"} onClick={()=>setRange("all")}>All listed dates</button>
-      </div>
-      <label className="search-field"><span className="sr-only">Search events by city, venue or tour</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search city, venue or tour"/><span aria-hidden="true">⌕</span></label>
-    </div>
-    <div className="show-toolbar"><span>{filtered.length} {filtered.length===1?"LISTED DATE":"LISTED DATES"}</span><span>BOOK WITH THE EVENT'S TICKETING PARTNER</span></div>
-    <div className="events-list" aria-live="polite">
-      {filtered.length?filtered.map(event=><EventRow key={event.date+event.venue} event={event}/>):<div className="empty-state"><strong>No dates match that search.</strong><span>Try another city, venue or tour name.</span></div>}
-    </div>
-    <p className="fine-print">Dates, prices, seating, availability and event policies can change. Confirm all details with the linked official ticketing destination before purchase.</p>
-  </div>;
+ const [query,setQuery]=useState("");
+ const [scope,setScope]=useState<"upcoming"|"all">("upcoming");
+ const today=new Date().toISOString().slice(0,10);
+ const filtered=useMemo(()=>{
+  const q=query.trim().toLowerCase();
+  return events.filter(item=>{
+   const range=scope==="all"||item.date>=today;
+   const text=[item.venue,item.city,item.tour,item.status].join(" ").toLowerCase();
+   return range&&(!q||text.includes(q));
+  });
+ },[query,scope,today]);
+ return <div>
+  <div className="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+   <div className="flex gap-2">
+    <button onClick={()=>setScope("upcoming")} className={`px-4 py-3 text-[10px] font-bold uppercase tracking-[.12em] ${scope==="upcoming"?"bg-acid text-ink":"border border-ink/15 text-ink"}`}>Upcoming</button>
+    <button onClick={()=>setScope("all")} className={`px-4 py-3 text-[10px] font-bold uppercase tracking-[.12em] ${scope==="all"?"bg-acid text-ink":"border border-ink/15 text-ink"}`}>All dates</button>
+   </div>
+   <label className="flex h-12 items-center gap-3 border-b border-ink/35 md:w-80"><span className="text-xl">⌕</span><input aria-label="Search shows" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search city, venue or tour" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"/></label>
+  </div>
+  <div className="flex justify-between border-y border-ink/30 py-3 text-[9px] font-bold uppercase tracking-[.15em] text-muted"><span>{filtered.length} listed {filtered.length===1?"date":"dates"}</span><span className="hidden sm:inline">Ticketing is handled by each event partner</span></div>
+  {filtered.length?filtered.map((item,i)=><EventCard key={item.date+item.venue} event={item} index={i}/>):<p className="py-14 text-center font-display text-xl">No dates match that search.</p>}
+  <p className="mt-6 text-[10px] leading-6 text-muted">Dates, prices, seat maps and availability may change. The linked event page is the source of truth for ticket inventory and event terms.</p>
+ </div>;
 }

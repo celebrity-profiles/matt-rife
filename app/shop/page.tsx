@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import { SectionHeading } from "@/components/section-heading";
-import { ShopExplorer } from "@/components/shop-explorer";
-
-export const metadata:Metadata={title:"Shop the Stay Golden Collection",description:"Browse selected products from the Matt Rife official store."};
-
-export default function ShopPage() {
- return <div className="page-shell">
-  <section className="page-hero section-wrap"><p className="eyebrow"><span className="eyebrow-line"/> THE OFFICIAL COLLECTION · SHOPIFY</p><h1>TAKE THE<br/><em>GOOD STUFF.</em></h1><p className="page-intro">A selected edit from the Stay Golden tour and Club Rife collections. Choose an item to view live options in the official store.</p></section>
-  <section className="shop-section section-wrap page-section"><SectionHeading eyebrow="MERCHANDISE EDIT" title="FIND YOUR" accent="FAVOURITE." aside="Search by name, filter by collection or sort the featured items. Product pages open directly in the official Shopify store."/><ShopExplorer/><div className="shop-page-actions"><a className="button button-dark" href="https://shop.mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">Shop the full store <span>↗</span></a><a className="text-link" href="https://shop.mattrifeofficial.com/cart" target="_blank" rel="noopener noreferrer">Open your bag <span>↗</span></a></div></section>
- </div>;
-}
+import type {Metadata} from "next";
+import {PageHero} from "@/components/page-hero";
+import {SectionTitle} from "@/components/section-title";
+import {ShopExplorer} from "@/components/shop-explorer";
+export const metadata:Metadata={title:"Shop the Stay Golden collection",description:"Browse selected merchandise from the official Matt Rife store."};
+export default function ShopPage(){return <><PageHero eyebrow="The official collection · Shopify" title="TAKE THE" accent="GOOD STUFF." copy="A curated edit from the Stay Golden tour and Club Rife collections. Filter the collection, find your favourite and continue to the official store for live options." action={{label:"Full official store",href:"https://shop.mattrifeofficial.com/"}}/><section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 md:py-28 lg:px-[5vw]"><SectionTitle eyebrow="Merchandise edit" title="FIND YOUR" accent="FAVOURITE." copy="Search by product name, filter by collection or sort the featured pieces."/><ShopExplorer/><div className="mt-12 flex flex-wrap items-center gap-4"><a href="https://shop.mattrifeofficial.com/" target="_blank" rel="noopener noreferrer" className="bg-ink px-6 py-4 text-[9px] font-bold uppercase tracking-[.13em] text-paper hover:bg-acid hover:text-ink">Shop the full store ↗</a><a href="https://shop.mattrifeofficial.com/cart" target="_blank" rel="noopener noreferrer" className="border-b border-ink/25 pb-2 text-[9px] font-bold uppercase tracking-[.13em]">Open your bag ↗</a></div></section></>}

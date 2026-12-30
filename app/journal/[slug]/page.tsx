@@ -1,30 +1,8 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { articles,formatDate } from "@/lib/content";
-
+import {notFound} from "next/navigation";
+import {articles,formatDate} from "@/lib/content";
 export const dynamicParams=false;
-export function generateStaticParams() {
- return articles.map(article=>({slug:article.slug}));
-}
-
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata> {
- const {slug}=await params;
- const article=articles.find(item=>item.slug===slug);
- if(!article)return {title:"Story not found"};
- return {title:article.title,description:article.excerpt,openGraph:{title:article.title,description:article.excerpt,type:"article"}};
-}
-
-export default async function JournalArticlePage({params}:{params:Promise<{slug:string}>}) {
- const {slug}=await params;
- const article=articles.find(item=>item.slug===slug);
- if(!article)notFound();
- return <article className="article-page section-wrap">
-  <Link className="article-back" href="/journal/">← Back to the journal</Link>
-  <div className="article-meta"><span>{article.category}</span><span>{formatDate(article.date)}</span></div>
-  <h1>{article.title}</h1><p className="article-lead">{article.excerpt}</p>
-  <div className="article-source-panel"><span>ORIGINAL SOURCE</span><strong>{article.source}</strong><a href={article.url} target="_blank" rel="noopener noreferrer">Continue to the original page <span aria-hidden="true">↗</span></a></div>
-  <p className="article-context">This entry is a short, attributed update rather than a replacement for the original coverage or event listing. Follow the source link for the latest details and any changes.</p>
-  <Link className="button button-dark" href="/journal/">More from the journal <span>↗</span></Link>
- </article>;
-}
+export function generateStaticParams(){return articles.map(a=>({slug:a.slug}))}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const a=articles.find(x=>x.slug===slug);return a?{title:a.title,description:a.excerpt}:{title:"Story not found"}}
+export default async function JournalStory({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const a=articles.find(x=>x.slug===slug);if(!a)notFound();return <article className="mx-auto max-w-[1000px] px-5 py-16 sm:px-8 md:py-24 lg:px-[5vw]"><Link href="/journal/" className="inline-block border-b border-ink/25 pb-2 text-[9px] font-bold uppercase tracking-[.14em]">← Back to journal</Link><div className="mt-14 flex gap-4 text-[9px] font-bold uppercase tracking-[.15em] text-muted"><span className="text-ink">{a.category}</span><time>{formatDate(a.date)}</time></div><h1 className="mt-6 font-display text-5xl font-bold leading-[.9] tracking-[-.08em] sm:text-7xl">{a.title}</h1><p className="mt-8 max-w-3xl font-display text-xl leading-8 text-ink/65 sm:text-2xl">{a.excerpt}</p><div className="mt-12 max-w-xl bg-ink p-7 text-paper"><p className="text-[8px] font-bold uppercase tracking-[.17em] text-acid">Original source</p><p className="mt-3 font-display text-xl font-semibold">{a.source}</p><a href={a.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block border-b border-acid pb-2 text-[9px] font-bold uppercase tracking-[.13em] text-acid">Continue to the original page ↗</a></div><p className="mt-8 max-w-xl text-xs leading-7 text-muted">This entry is a short, attributed update, not a replacement for the original coverage or event listing. Follow the source link for the latest details and any changes.</p></article>}

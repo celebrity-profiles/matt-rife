@@ -1,23 +1,6 @@
-import type { Metadata } from "next";
-import { SectionHeading } from "@/components/section-heading";
-
-export const metadata:Metadata={title:"Frequently Asked Questions",description:"Answers about Matt Rife event tickets, VIP options, merchandise, media and memberships."};
-const faqs=[
- ["Where do I buy tickets?","Choose a show and follow its ticket link. Checkout, seat maps, fees and event policies are handled by the event's official ticketing partner."],
- ["Are VIP or premium passes available for every show?","No. VIP options and inclusions vary by event. Only the linked event listing can confirm current availability, pricing and package details."],
- ["How do I buy merchandise?","Product pages open the official Matt Rife store. Product options, inventory, shipping, taxes and checkout are managed there. Use the Bag link to view the Shopify cart."],
- ["When do paid memberships open?","Membership plans are being prepared. No recurring payments are collected on this website until pricing, benefits, billing and cancellation terms are approved and a payment provider is connected."],
- ["Can I watch videos on this website?","Yes. Selected YouTube videos can be played in the Watch room and Media room. You can also open the verified YouTube channel for the full catalogue."],
- ["Where do the photos come from?","The Media room contains selected public tour and campaign imagery. Captions credit the source and link to the original publisher or campaign page."],
- ["Can I buy from this website directly?","This website does not process ticket or merchandise payments. Ticket links open the relevant event partner, and product links open the official Shopify store."],
- ["Is this the official Matt Rife website?","No. This is an independent fan experience. It organises public tour, media and store links for convenience; official providers remain the source of truth for events and purchases."]
-];
-
-export default function FAQPage() {
- return <div className="page-shell">
-  <section className="page-hero section-wrap"><p className="eyebrow"><span className="eyebrow-line"/> GOOD TO KNOW</p><h1>THE<br/><em>DETAILS.</em></h1><p className="page-intro">Quick answers about tickets, the store, media and membership previews. Need the live details? Follow the official provider link on the relevant page.</p></section>
-  <section className="faq-section section-wrap page-section"><SectionHeading eyebrow="FREQUENTLY ASKED" title="THE ANSWERS" accent="YOU NEED." aside="Open a question to read the details. The links on this site always direct you to the relevant ticketing, store or media provider."/><div className="faq-list">
-   {faqs.map(([question,answer])=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
-  </div></section>
- </div>;
-}
+import type {Metadata} from "next";
+import {PageHero} from "@/components/page-hero";
+import {SectionTitle} from "@/components/section-title";
+export const metadata:Metadata={title:"Frequently asked questions",description:"Answers about tickets, merchandise, videos, media and memberships."};
+const rows=[["Where do I buy tickets?","Choose a show and follow its ticket link. Checkout, seat maps, fees and event policies are handled by the event's official ticketing partner."],["Are VIP or premium passes available for every show?","No. VIP options and inclusions vary by event. Only the linked event listing can confirm availability, pricing and package details."],["How do I buy merchandise?","Product pages open the official Matt Rife store. Product options, stock, shipping, taxes and checkout are managed there."],["When do paid memberships open?","Membership plans are being prepared. No recurring payments are collected on this website until pricing, benefits, billing and cancellation terms are approved."],["Can I watch videos on this website?","Yes. Selected YouTube videos can be played in the Watch room and Media room. The official channel is the home for the full catalogue."],["Where do the photos come from?","The Media room contains selected public tour and campaign imagery. Captions identify sources and link to the original publisher or campaign page."],["Can I buy directly from this website?","This website does not process ticket or merchandise payments. Ticket links open the event partner and product links open the official Shopify store."],["Is this the official Matt Rife website?","No. This is an independent fan experience that organises public tour, media and store links for convenience. Official providers remain the source of truth."]];
+export default function FAQPage(){return <><PageHero eyebrow="Good to know" title="THE" accent="DETAILS." copy="Quick answers about tickets, the store, media and membership previews. Need live details? Follow the official provider link on the relevant page."/><section className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 md:py-28 lg:px-[5vw]"><SectionTitle eyebrow="Frequently asked" title="THE ANSWERS" accent="YOU NEED." copy="Open a question to read the details."/><div className="border-t border-ink/20">{rows.map(([q,a])=><details key={q} className="group border-b border-ink/20 py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-semibold tracking-[-.03em] sm:text-xl">{q}<span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/20 text-xl font-normal transition group-open:rotate-45 group-open:bg-acid">+</span></summary><p className="max-w-3xl pb-2 pr-12 pt-4 text-sm leading-7 text-ink/60">{a}</p></details>)}</div></section></>}

@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
-import { EventExplorer } from "@/components/event-explorer";
-import { SectionHeading } from "@/components/section-heading";
-import { events } from "@/lib/content";
-
-export const metadata:Metadata={title:"Tour Dates & Tickets",description:"Browse the listed Stay Golden World Tour dates and continue to each event's official ticketing page."};
-
-export default function ShowsPage() {
- return <div className="page-shell">
-  <section className="page-hero section-wrap"><p className="eyebrow"><span className="eyebrow-line"/> THE ROAD AHEAD · {events.length} LISTED EVENTS</p><h1>COME OUT.<br/><em>LET'S GET LOUD.</em></h1><p className="page-intro">New cities, familiar faces and stories that probably should have stayed in the group chat. Find a date and follow its official ticket link.</p></section>
-  <section className="shows-section section-wrap page-section"><SectionHeading eyebrow="STAY GOLDEN WORLD TOUR" title="FIND YOUR" accent="CITY." aside="Search by venue, city or tour. Ticket prices, seat maps, fees, age guidance and event policies are confirmed with the ticketing partner."/><EventExplorer/></section>
-  <section className="page-note-band"><div><span className="eyebrow eyebrow-light">GOOD TO KNOW</span><h2>THE EVENT PAGE<br/><em>HAS THE DETAILS.</em></h2></div><p>Ticket availability can change without notice. This site does not sell tickets or collect payment. Your selected event page is the source of truth for inventory, pricing and entry requirements.</p></section>
- </div>;
-}
+import type {Metadata} from "next";
+import {PageHero} from "@/components/page-hero";
+import {SectionTitle} from "@/components/section-title";
+import {EventExplorer} from "@/components/event-explorer";
+import {events} from "@/lib/content";
+export const metadata:Metadata={title:"Tour dates & tickets",description:"Browse the Stay Golden World Tour dates and official ticket destinations."};
+export default function ShowsPage(){return <><PageHero eyebrow={`The road ahead · ${events.length} listed events`} title="COME OUT." accent="LET'S GET LOUD." copy="New cities, familiar faces and stories that probably should have stayed in the group chat. Find a date and follow the official ticket link."/><section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 md:py-28 lg:px-[5vw]"><SectionTitle eyebrow="Stay Golden World Tour" title="FIND YOUR" accent="CITY." copy="Search by venue, city or tour. Ticket prices, seat maps, fees and event policies are confirmed with each ticketing partner."/><EventExplorer/></section><section className="bg-acid px-5 py-12 sm:px-8 lg:px-[5vw]"><div className="mx-auto grid max-w-[1450px] gap-5 md:grid-cols-2 md:items-center"><h2 className="font-display text-4xl font-bold leading-[.9] tracking-[-.08em]">THE EVENT PAGE<br/>HAS THE DETAILS.</h2><p className="max-w-xl text-sm leading-7 text-ink/70">This website does not sell tickets or collect payment. Your selected event page is the source of truth for inventory, pricing, age guidance and entry requirements.</p></div></section></>}

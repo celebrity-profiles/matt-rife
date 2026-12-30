@@ -1,20 +1,8 @@
-import type { Metadata } from "next";
-import { SectionHeading } from "@/components/section-heading";
-import { events } from "@/lib/content";
-
-export const metadata:Metadata={title:"Tickets, VIP & Experiences",description:"Understand general tickets, event-specific VIP packages and the Suite Rife on Deck experience."};
-const homecoming=events.find(event=>event.venue==="Ohio Stadium");
-
-export default function PassesPage() {
- return <div className="page-shell">
-  <section className="page-hero section-wrap"><p className="eyebrow"><span className="eyebrow-line"/> MAKE A NIGHT OF IT</p><h1>MORE THAN<br/><em>A SEAT.</em></h1><p className="page-intro">Choose the kind of night you want. Standard tickets, VIP upgrades and travel experiences are managed by their respective event partners.</p></section>
-  <section className="passes-section section-wrap page-section"><SectionHeading eyebrow="WAYS TO EXPERIENCE THE SHOW" title="THREE WAYS TO" accent="GET IN." aside="Not every event offers the same package. Always follow the individual event listing for exact availability, inclusions and terms."/>
-   <div className="pass-grid">
-    <article className="pass-card pass-standard"><div className="pass-top"><span>01 / THE SHOW</span><span>GENERAL</span></div><div className="pass-icon">✳</div><h3>THE NIGHT<br/>OUT</h3><p>Find a city and book through the event's official ticketing partner. Seat options, fees and entry requirements are listed there.</p><a href="https://www.ticketmaster.com/artist/2431961" target="_blank" rel="noopener noreferrer">Browse tickets <span>↗</span></a></article>
-    <article className="pass-card pass-vip"><div className="pass-top"><span>02 / THE UPGRADE</span><span>VIP</span></div><div className="pass-icon">✧</div><h3>MAKE IT<br/>GOLDEN.</h3><p>VIP and premium packages vary by show. Only the event listing can confirm current availability and exactly what is included.</p>{homecoming?<a href={homecoming.url} target="_blank" rel="noopener noreferrer">View Homecoming options <span>↗</span></a>:<a href="https://www.ticketmaster.com/artist/2431961" target="_blank" rel="noopener noreferrer">Check event listings <span>↗</span></a>}</article>
-    <article className="pass-card pass-cruise"><div className="pass-top"><span>03 / AT SEA</span><span>EXPERIENCE</span></div><div className="pass-icon">〰</div><h3>SUITE RIFE<br/>ON DECK.</h3><p>A comedy cruise experience listed on the tour calendar, departing from Miami. Review its official site for sailing details and availability.</p><a href="https://www.suiterifeondeck.com/" target="_blank" rel="noopener noreferrer">Explore the experience <span>↗</span></a></article>
-   </div>
-   <p className="fine-print">No tickets or passes are sold here. All purchases, prices, VIP inclusions, travel arrangements and terms are confirmed by the event or experience provider.</p>
-  </section>
- </div>;
-}
+import type {Metadata} from "next";
+import {PageHero} from "@/components/page-hero";
+import {SectionTitle} from "@/components/section-title";
+import {events} from "@/lib/content";
+export const metadata:Metadata={title:"Tickets, VIP & experiences",description:"Read about general tickets, event-specific VIP packages and Suite Rife on Deck."};
+const homecoming=events.find(e=>e.venue==="Ohio Stadium");
+const options=[{no:"01 / The show",type:"GENERAL",title:"THE NIGHT OUT.",desc:"Choose your city and book through the event's official ticketing partner.",href:"https://www.ticketmaster.com/artist/2431961",cta:"Browse tickets"},{no:"02 / The upgrade",type:"VIP",title:"MAKE IT GOLDEN.",desc:"VIP and premium packages vary by show. Check the event listing for current details and inclusions.",href:homecoming?.url??"https://www.ticketmaster.com/artist/2431961",cta:"View event options"},{no:"03 / At sea",type:"EXPERIENCE",title:"SUITE RIFE ON DECK.",desc:"A comedy cruise experience sailing from Miami. Review the official site for current availability and sailing details.",href:"https://www.suiterifeondeck.com/",cta:"Explore the experience"}];
+export default function PassesPage(){return <><PageHero eyebrow="Make a night of it" title="MORE THAN" accent="A SEAT." copy="Choose the kind of night you want. Standard tickets, VIP upgrades and travel experiences are managed by their respective event partners."/><section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 md:py-28 lg:px-[5vw]"><SectionTitle eyebrow="Ways to experience the show" title="THREE WAYS TO" accent="GET IN." copy="Not every event offers the same package. The individual event listing is the source of truth for availability, inclusions and terms."/><div className="grid gap-4 lg:grid-cols-3">{options.map((o,i)=><article key={o.no} className={`flex min-h-[360px] flex-col p-7 sm:p-9 ${i===1?"bg-acid":"bg-ink text-paper"}`}><div className="flex justify-between text-[8px] font-bold uppercase tracking-[.16em]"><span>{o.no}</span><span>{o.type}</span></div><div className={`mt-14 font-display text-4xl font-bold leading-[.88] tracking-[-.08em] sm:text-5xl ${i===1?"text-ink":"text-paper"}`}>{o.title}</div><p className={`mt-6 text-sm leading-7 ${i===1?"text-ink/65":"text-paper/60"}`}>{o.desc}</p><a href={o.href} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center justify-between border-b border-current pt-8 pb-2 text-[9px] font-bold uppercase tracking-[.13em]">{o.cta}<span>↗</span></a></article>)}</div><p className="mt-8 text-[10px] leading-6 text-muted">No tickets or passes are sold here. Purchases, pricing, VIP inclusions, travel arrangements and terms are confirmed by the event or experience provider.</p></section></>}
