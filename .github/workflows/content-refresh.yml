@@ -1,4 +1,4 @@
-name: Build Next.js website
+name: Build Tailwind + Next.js website
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'postcss.config.mjs'
       - 'next.config.ts'
       - 'tsconfig.json'
       - '.github/workflows/content-refresh.yml'
@@ -23,13 +24,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: nextjs-build
+  group: tailwind-nextjs-build
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -48,54 +49,55 @@ jobs:
       - name: Download and validate local media
         run: node scripts/download-media.mjs
 
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
+      - name: Install and lock dependencies
+        run: npm install --no-audit --no-fund
 
       - name: Type-check the application
         run: npm run typecheck
 
-      - name: Build the Next.js static export
+      - name: Build the Tailwind production export
         run: npm run build
+
+      - name: Create the guaranteed same-origin design stylesheet
+        run: |
+          set -euo pipefail
+          mapfile -d '' CSS_FILES < <(find out/_next/static -type f -name '*.css' -print0 | sort -z)
+          test "${#CSS_FILES[@]}" -gt 0
+          : > out/site-design.css
+          for css in "${CSS_FILES[@]}"; do cat "$css" >> out/site-design.css; done
+          test -s out/site-design.css
+          echo "Combined ${#CSS_FILES[@]} Tailwind CSS bundle(s) into out/site-design.css"
 
       - name: Assemble the Worker asset directory
         run: |
+          set -euo pipefail
           test -d out
           rm -rf dist
           mkdir -p dist
           cp -a out/. dist/
 
-      - name: Validate routes, bundles and media
+      - name: Validate every page, Tailwind and local media
         run: |
           node --input-type=module <<'NODE'
           import { existsSync, readdirSync, statSync, readFileSync } from 'node:fs';
           import { join } from 'node:path';
 
           const requiredPages = [
-            'index.html',
-            'shows/index.html',
-            'watch/index.html',
-            'media/index.html',
-            'about/index.html',
-            'shop/index.html',
-            'club-rife/index.html',
-            'membership/index.html',
-            'passes/index.html',
-            'faq/index.html',
-            'journal/index.html',
-            'journal/new-orleans-stay-golden-december-2026/index.html',
-            'admin/index.html',
-            'robots.txt',
-            'sitemap.xml',
-            'favicon.svg',
-            'manifest.webmanifest'
+            'index.html', 'shows/index.html', 'watch/index.html', 'media/index.html',
+            'about/index.html', 'shop/index.html', 'club-rife/index.html',
+            'membership/index.html', 'passes/index.html', 'faq/index.html',
+            'journal/index.html', 'journal/new-orleans-stay-golden-december-2026/index.html',
+            'admin/index.html', 'robots.txt', 'sitemap.xml', 'favicon.svg',
+            'manifest.webmanifest', 'site-design.css'
           ];
-          const missingPages = requiredPages.filter((file) => !existsSync(join('dist', file)));
-          if (missingPages.length) throw new Error('Missing exported routes/files: ' + missingPages.join(', '));
+          const missing = requiredPages.filter((file) => !existsSync(join('dist', file)));
+          if (missing.length) throw new Error('Missing exported files: ' + missing.join(', '));
+
+          const css = readFileSync('dist/site-design.css', 'utf8');
+          if (css.length < 12000) throw new Error('Tailwind CSS output is unexpectedly small: ' + css.length);
+          for (const utility of ['.bg-ink', '.bg-acid', '.font-display', '.text-paper', '.grid']) {
+            if (!css.includes(utility)) throw new Error('Expected Tailwind utility missing: ' + utility);
+          }
 
           const mediaDir = 'dist/media';
           const requiredMedia = [
@@ -108,26 +110,29 @@ jobs:
           const missingMedia = requiredMedia.filter((file) => !existsSync(join(mediaDir, file)) || statSync(join(mediaDir, file)).size < 3000);
           if (missingMedia.length) throw new Error('Missing/invalid local media: ' + missingMedia.join(', '));
 
+          const routes = requiredPages.filter((file) => file.endsWith('index.html'));
+          for (const page of routes) {
+            const html = readFileSync(join('dist', page), 'utf8');
+            if (!html.includes('/site-design.css')) throw new Error(page + ' does not link the guaranteed design stylesheet');
+          }
           const home = readFileSync('dist/index.html', 'utf8');
-          for (const marker of ['GOOD TIMES.', 'BAD', 'PICK YOUR', '/shows/', '/shop/']) {
+          for (const marker of ['GOOD', 'INFLUENCE', 'PICK YOUR', '/shows/', '/shop/']) {
             if (!home.includes(marker)) throw new Error('Home page marker not found: ' + marker);
           }
-
-          const nextAssets = 'dist/_next/static';
-          if (!existsSync(nextAssets) || !readdirSync(nextAssets).length) throw new Error('Next.js static bundles were not exported.');
-          const routeCount = requiredPages.filter((file) => file.endsWith('index.html')).length;
-          console.log(`Validated ${routeCount} route pages and ${readdirSync(mediaDir).length} local media files.`);
+          if (!existsSync('dist/_next/static') || !readdirSync('dist/_next/static').length) {
+            throw new Error('Next.js browser bundles were not exported.');
+          }
+          console.log('Validated ' + routes.length + ' HTML route pages, Tailwind (' + css.length + ' bytes), and ' + readdirSync(mediaDir).length + ' local media files.');
           NODE
 
-      - name: Commit refreshed content, media and built website
+      - name: Commit refreshed content, lockfile and built website
         run: |
           git add content/events.json content/articles.json public/ package.json package-lock.json
           git add -f dist/
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: build Next.js website [skip ci]"
-            # Next.js adjusts these generated files while building; keep the checked-in source stable.
+            git commit -m "chore: publish Tailwind Next.js site [skip ci]"
             git restore --worktree tsconfig.json next-env.d.ts
             git pull --rebase origin main
             git push
