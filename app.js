@@ -183,8 +183,16 @@ function renderMedia(media){
   const gallery=document.getElementById("galleryGrid");
   const videoGrid=document.getElementById("mediaVideoGrid");
   if(gallery){
-    gallery.innerHTML=photos.map((photo,index)=>'<article class="gallery-card gallery-'+escapeHTML(photo.shape||"portrait")+'"><button class="gallery-image-button" type="button" data-photo-index="'+index+'" aria-label="Enlarge '+escapeHTML(photo.title)+'"><img src="'+safeExternal(photo.image)+'" alt="'+escapeHTML(photo.alt||photo.title)+'" loading="lazy" decoding="async"><span class="gallery-expand" aria-hidden="true">↗</span></button><div class="gallery-caption"><strong>'+escapeHTML(photo.title)+'</strong><a href="'+safeExternal(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(photo.source||"SOURCE")+' ↗</a></div></article>').join("");
-    gallery.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{img.closest(".gallery-card")?.classList.add("media-image-unavailable");},{once:true}));
+    gallery.innerHTML=photos.map((photo,index)=>'<article class="gallery-card gallery-'+escapeHTML(photo.shape||"portrait")+'"><button class="gallery-image-button" type="button" data-photo-index="'+index+'" aria-label="Enlarge '+escapeHTML(photo.title)+'"><img src="'+safeExternal(photo.image)+'" data-fallback="'+escapeHTML(photo.fallback||"")+'" alt="'+escapeHTML(photo.alt||photo.title)+'" loading="lazy" decoding="async"><span class="gallery-expand" aria-hidden="true">↗</span></button><div class="gallery-caption"><strong>'+escapeHTML(photo.title)+'</strong><a href="'+safeExternal(photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(photo.source||"SOURCE")+' ↗</a></div></article>').join("");
+    gallery.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{
+      const fallback=img.dataset.fallback;
+      if(fallback&&!img.dataset.fallbackTried){
+        img.dataset.fallbackTried="1";
+        img.src=safeExternal(fallback);
+      }else{
+        img.closest(".gallery-card")?.classList.add("media-image-unavailable");
+      }
+    }));
     gallery.addEventListener("click",event=>{
       const trigger=event.target.closest("[data-photo-index]");
       if(!trigger)return;
@@ -203,18 +211,13 @@ function renderMedia(media){
     });
   }
   if(videoGrid){
-    videoGrid.innerHTML=videos.map((video,index)=>{
+    videoGrid.innerHTML=videos.map(video=>{
       const id=/^[A-Za-z0-9_-]{11}$/.test(video.id||"")?video.id:"";
-      const thumbnail="https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg";
-      return '<article class="media-video-card"><div class="media-video-embed"><button class="media-video-button" type="button" data-video-id="'+escapeHTML(id)+'" data-video-title="'+escapeHTML(video.title||"Matt Rife video")+'" aria-label="Play '+escapeHTML(video.title||"video")+'"><img src="'+thumbnail+'" alt="" loading="lazy" decoding="async"><span class="media-video-play" aria-hidden="true">▶</span><span class="media-video-duration">YOUTUBE</span></button></div><div class="media-video-meta"><span>'+escapeHTML(video.eyebrow||"VIDEO")+'</span><span>'+escapeHTML(video.date||"")+'</span></div><h4>'+escapeHTML(video.title||"Official video")+'</h4><p>'+escapeHTML(video.description||"")+'</p><a href="'+safeExternal(video.url||"https://www.youtube.com/@MattRifeComedy")+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></article>';
+      const embed="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0";
+      return '<article class="media-video-card"><div class="media-video-embed"><iframe class="inline-video-frame" src="'+embed+'" title="'+escapeHTML(video.title||"Matt Rife video")+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="media-video-meta"><span>'+escapeHTML(video.eyebrow||"VIDEO")+'</span><span>'+escapeHTML(video.date||"")+'</span></div><h4>'+escapeHTML(video.title||"Official video")+'</h4><p>'+escapeHTML(video.description||"")+'</p><a href="'+safeExternal(video.url||"https://www.youtube.com/@MattRifeComedy")+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></article>';
     }).join("");
-    videoGrid.addEventListener("click",event=>{
-      const trigger=event.target.closest("[data-video-id]");
-      if(trigger)mountVideo(trigger);
-    });
   }
 }
-
 function initMediaControls(){
   const feature=document.getElementById("featureVideo");
   feature?.addEventListener("click",event=>{
@@ -232,11 +235,16 @@ function renderProducts(products,filter="all",query=""){
   const visible=(products||[]).filter(p=>(filter==="all"||p.category===filter)&&(!needle||(p.name+" "+p.tag+" "+p.category).toLowerCase().includes(needle)));
   if(!visible.length){root.innerHTML='<p class="loading-line shop-empty">No pieces match that search. Try another word or browse the full official store.</p>';return;}
   root.innerHTML=visible.slice(0,8).map(p=>{
-    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\n/g,"<br>")+'</div>';
+    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async" data-art="'+escapeHTML(p.art||"MATT RIFE")+'">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\\n/g,"<br>")+'</div>';
     return '<article class="product-card"><a href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer" aria-label="View '+escapeHTML(p.name)+' on the official store"><div class="product-image">'+visual+'<span class="product-label">'+escapeHTML(p.tag||"Official")+'</span></div></a><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><strong>'+escapeHTML(p.price||"View item")+'</strong></div><div class="product-bottom"><span class="product-availability">'+escapeHTML(p.availability||"Official store")+'</span><a class="product-link" href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div></article>';
   }).join("");
+  root.querySelectorAll(".product-image img").forEach(img=>img.addEventListener("error",()=>{
+    const fallback=document.createElement("div");
+    fallback.className="product-art";
+    fallback.textContent=img.dataset.art||"MATT RIFE";
+    img.replaceWith(fallback);
+  },{once:true}));
 }
-
 function renderArticles(items){
   const root=document.getElementById("journalGrid");
   if(!root)return;
@@ -248,7 +256,7 @@ function renderArticles(items){
 }
 
 async function loadJson(path,fallback){
-  try{const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();return Array.isArray(data)?data:fallback;}
+  try{const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();return data&&typeof data==="object"?data:fallback;}
   catch{return fallback;}
 }
 
