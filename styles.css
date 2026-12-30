@@ -157,3 +157,27 @@
 @media(max-width:650px){.event-search{width:100%;margin:15px 0 8px}.next-show-main small{font-size:7px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px;margin-bottom:46px}.gallery-card.gallery-wide{grid-column:span 2}.gallery-card.gallery-portrait{grid-column:span 1}.gallery-wide .gallery-image-button{aspect-ratio:16/9}.gallery-portrait .gallery-image-button{aspect-ratio:4/5;min-height:0}.gallery-caption strong{font-size:10px}.gallery-caption a{font-size:6px}.media-video-grid{grid-template-columns:1fr;gap:24px}.media-video-card p{min-height:0}.media-room{padding-top:75px;padding-bottom:80px}.media-subheading{margin-bottom:16px}.photo-dialog{padding:46px 14px 20px}.photo-dialog figure img{max-height:70vh}.back-to-top{right:14px;bottom:14px;width:38px;height:38px}.share-site-button{font-size:8px}}
 
 .watch-image:has(.inline-video-frame):after{display:none}.watch-image:has(.inline-video-frame) .inline-video-frame{z-index:3}
+
+
+/* iOS-safe vector iconography and same-origin media presentation. */
+.icon-starburst,.icon-spark,.icon-wave{display:inline-block;vertical-align:middle;flex:0 0 auto}
+.icon-starburst{width:1em;height:1em}
+.icon-spark{width:1em;height:1em}
+.icon-wave{width:1.1em;height:.85em}
+.hero-marquee b{display:inline-flex;align-items:center;vertical-align:middle}
+.membership-symbol,.pass-icon{display:flex;align-items:center;justify-content:flex-start}
+.membership-symbol .icon-starburst,.membership-symbol .icon-spark,.pass-icon .icon-starburst,.pass-icon .icon-spark{width:34px;height:34px}
+.pass-icon .icon-wave{width:40px;height:30px}
+.newsletter-doodle .icon-starburst{width:.32em;height:.32em;color:var(--acid);margin-left:.1em}
+.gallery-expand svg{width:16px;height:16px;display:block}
+.gallery-image-button{border:0;text-align:left;text-decoration:none;color:inherit;cursor:zoom-in}
+.gallery-image-button img{width:100%;height:100%;display:block;object-fit:cover}
+.media-video-embed iframe,.watch-image iframe{display:block}
+.watch-image:has(iframe):after{display:none}
+.watch-image .inline-video-frame{z-index:2}
+.media-video-embed .inline-video-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.product-image>img{background:#e9e5dc}
+@media(max-width:650px){
+ .hero-marquee b{margin:0 18px}
+ .membership-symbol .icon-starburst,.membership-symbol .icon-spark,.pass-icon .icon-starburst,.pass-icon .icon-spark{width:30px;height:30px}
+}
