@@ -199,6 +199,36 @@
  .membership-symbol .icon-starburst,.membership-symbol .icon-spark,.pass-icon .icon-starburst,.pass-icon .icon-spark{width:30px;height:30px}
 }
 
+
+/* Native iOS-safe mobile dropdown. No JavaScript is needed to open the menu. */
+.mobile-nav-menu{display:none;position:relative;z-index:55}
+.mobile-nav-trigger{list-style:none;display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:10px;border:1px solid var(--line);background:transparent;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mobile-nav-trigger::-webkit-details-marker{display:none}
+.mobile-nav-trigger::marker{content:""}
+.mobile-nav-trigger span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.mobile-nav-menu[open] .mobile-nav-trigger span:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-nav-menu[open] .mobile-nav-trigger span:nth-child(2){opacity:0}
+.mobile-nav-menu[open] .mobile-nav-trigger span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav-panel{display:none;position:absolute;top:calc(100% + 13px);right:0;width:min(88vw,340px);max-height:min(72vh,560px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 48px #0002;padding:8px 18px 14px}
+.mobile-nav-menu[open] .mobile-nav-panel{display:flex;flex-direction:column}
+.mobile-nav-panel a{display:block;padding:15px 2px;border-bottom:1px solid var(--line);font-size:11px;line-height:1.2;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mobile-nav-panel a:last-child{border-bottom:0}
+.site-header{z-index:50}
+@media(max-width:800px){
+ .site-header{gap:12px}
+ .main-nav{display:none!important}
+ .mobile-nav-menu{display:block;margin-left:12px}
+ .header-actions{margin-left:auto}
+ .mobile-nav-panel{right:0}
+}
+@media(max-width:430px){
+ .mobile-nav-panel{right:0;width:min(86vw,320px)}
+ .mobile-nav-trigger{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-nav-trigger span{transition:none}
+}
+
 </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Matt Rife","jobTitle":"Comedian","sameAs":["https://www.instagram.com/mattrife/","https://www.youtube.com/@MattRifeComedy","https://www.tiktok.com/@matt_rife"]}
@@ -209,11 +239,18 @@
   <div class="topline"><span class="topline-dot"></span><span>STAY GOLDEN WORLD TOUR</span><span class="topline-sep">·</span><a href="#shows">Find your city <span aria-hidden="true">↗</span></a><span class="topline-right">MATT RIFE <span>© MMXXVI</span></span></div>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="Matt Rife home">MATT<span>RIFE</span><i>®</i></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="#shows">Shows</a><a href="#watch">Watch</a><a href="#media">Media</a><a href="#about">About</a><a href="#journal">Journal</a><a href="#shop">Shop</a><a href="#membership">Memberships</a>
     </nav>
     <div class="header-actions"><a class="header-bag" href="https://shop.mattrifeofficial.com/cart" target="_blank" rel="noopener noreferrer" aria-label="Open the official shop bag">Bag <span aria-hidden="true">↗</span></a><a class="header-cta" href="#shows">Get tickets <span aria-hidden="true">↗</span></a></div>
+    <details class="mobile-nav-menu" id="mobileNavMenu">
+      <summary class="mobile-nav-trigger" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </summary>
+      <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile navigation">
+        <a href="#shows">Shows</a><a href="#watch">Watch</a><a href="#media">Media</a><a href="#about">About</a><a href="#journal">Journal</a><a href="#shop">Shop</a><a href="#membership">Memberships</a><a href="#passes">Passes</a><a href="#faq">FAQ</a>
+      </nav>
+    </details>
   </header>
 
   <main id="main">
@@ -263,25 +300,29 @@
         <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <div class="gallery-caption"><strong>Stay Golden World Tour</strong><a href="https://laylo.com/mattrife/m/staygolden" target="_blank" rel="noopener noreferrer">TOUR ARTWORK · LAYLO ↗</a></div>
-    </article>\n<article class="gallery-card gallery-wide">
+    </article>
+<article class="gallery-card gallery-wide">
       <a class="gallery-image-button" href="/media/homecoming-banner.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Homecoming at Ohio Stadium">
         <img src="/media/homecoming-banner.jpg" alt="Matt Rife Homecoming promotional banner for Ohio Stadium in Columbus" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/tour-poster-alt.jpg'">
         <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <div class="gallery-caption"><strong>Homecoming at Ohio Stadium</strong><a href="https://mattrifeofficial.com/" target="_blank" rel="noopener noreferrer">OFFICIAL TOUR WEBSITE ↗</a></div>
-    </article>\n<article class="gallery-card gallery-portrait">
+    </article>
+<article class="gallery-card gallery-portrait">
       <a class="gallery-image-button" href="/media/tour-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Stay Golden Tour portrait">
         <img src="/media/tour-portrait.jpg" alt="Matt Rife portrait in a light blue jacket" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/live-portrait.jpg'">
         <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <div class="gallery-caption"><strong>Stay Golden Tour portrait</strong><a href="https://www.livenation.com/event/G5viZ_aMr2C-X/matt-rife-stay-golden-world-tour" target="_blank" rel="noopener noreferrer">LIVE NATION · TOUR PORTRAIT ↗</a></div>
-    </article>\n<article class="gallery-card gallery-portrait">
+    </article>
+<article class="gallery-card gallery-portrait">
       <a class="gallery-image-button" href="/media/live-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open On stage">
         <img src="/media/live-portrait.jpg" alt="Matt Rife portrait from a live tour appearance" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/festival-portrait.jpg'">
         <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <div class="gallery-caption"><strong>On stage</strong><a href="https://www.darlingharbour.com/whats-on/archive/events/matt-rife" target="_blank" rel="noopener noreferrer">DARLING HARBOUR ↗</a></div>
-    </article>\n<article class="gallery-card gallery-portrait">
+    </article>
+<article class="gallery-card gallery-portrait">
       <a class="gallery-image-button" href="/media/festival-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Festival portrait">
         <img src="/media/festival-portrait.jpg" alt="Matt Rife portrait for the Great Outdoors Comedy Festival" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/media/tour-portrait.jpg'">
         <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12M20 4 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -294,17 +335,20 @@
       <div class="media-video-meta"><span>LATEST UPLOAD</span><span>DEC 16, 2026</span></div>
       <h4>Christmas Compilation</h4><p>Holiday crowd work from recent shows, featuring gifts, traditions and audience moments.</p>
       <a href="https://www.youtube.com/watch?v=n-QllIHjJns" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
-    </article>\n<article class="media-video-card">
+    </article>
+<article class="media-video-card">
       <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/bdye9hNEe8c?rel=0" title="To Catch a Pred" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <div class="media-video-meta"><span>CROWD WORK</span><span>DEC 08, 2026</span></div>
       <h4>To Catch a Pred</h4><p>A Buffalo crowd-work moment from Matt Rife&#x27;s verified channel.</p>
       <a href="https://www.youtube.com/watch?v=bdye9hNEe8c" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
-    </article>\n<article class="media-video-card">
+    </article>
+<article class="media-video-card">
       <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/ksmZA_XZ1G8?rel=0" title="Breaking Records" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <div class="media-video-meta"><span>ON THE ROAD</span><span>DEC 01, 2026</span></div>
       <h4>Breaking Records</h4><p>A behind-the-scenes road vlog with stops in Milwaukee and Indianapolis.</p>
       <a href="https://www.youtube.com/watch?v=ksmZA_XZ1G8" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
-    </article>\n<article class="media-video-card">
+    </article>
+<article class="media-video-card">
       <div class="media-video-embed"><iframe class="inline-video-frame" src="https://www.youtube-nocookie.com/embed/cbSccTKPPjM?rel=0" title="Great Out Doors" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <div class="media-video-meta"><span>FESTIVAL MOMENTS</span><span>SEP 29, 2026</span></div>
       <h4>Great Out Doors</h4><p>Crowd-work highlights from the Great Outdoors Comedy Festival.</p>
@@ -332,49 +376,56 @@
       <div class="product-info"><h3>Matt Rife &#x27;26 World Tour Exclusive T-Shirt</h3><strong>$45.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Choose a size in the official store</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/matt-rife-26-world-tour-exclusive-t-shirt" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew" target="_blank" rel="noopener noreferrer" aria-label="View Stay Golden 2026 World Tour Camo Crew in the official store">
         <div class="product-image"><img src="/media/product-camo-crew.png" alt="Stay Golden 2026 World Tour Camo Crew" loading="lazy" decoding="async" data-art="SG / 26"><span class="product-label">STAY GOLDEN</span></div>
       </a>
       <div class="product-info"><h3>Stay Golden 2026 World Tour Camo Crew</h3><strong>$80.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Choose a size in the official store</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/matt-rife-stay-golden-2026-world-tour-camo-crew" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck" target="_blank" rel="noopener noreferrer" aria-label="View Rife&#x27;s Diner Crewneck in the official store">
         <div class="product-image"><img src="/media/product-diner-crew.png" alt="Rife&#x27;s Diner Crewneck" loading="lazy" decoding="async" data-art="RIFE&#x27;S DINER"><span class="product-label">OFFICIAL MERCH</span></div>
       </a>
       <div class="product-info"><h3>Rife&#x27;s Diner Crewneck</h3><strong>$80.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Check current stock</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/rife-s-diner-crewneck" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote" target="_blank" rel="noopener noreferrer" aria-label="View Stay Golden Cowboy Tote in the official store">
         <div class="product-image"><img src="/media/product-cowboy-tote.png" alt="Stay Golden Cowboy Tote" loading="lazy" decoding="async" data-art="STAY GOLDEN"><span class="product-label">TOUR ACCESSORY</span></div>
       </a>
       <div class="product-info"><h3>Stay Golden Cowboy Tote</h3><strong>$25.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Check current stock</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/stay-golden-cowboy-tote" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt" target="_blank" rel="noopener noreferrer" aria-label="View Stay Golden Tour Black T-Shirt in the official store">
         <div class="product-image"><img src="/media/product-black-tour-tee.png" alt="Stay Golden Tour Black T-Shirt" loading="lazy" decoding="async" data-art="STAY GOLDEN / BLACK"><span class="product-label">TOUR COLLECTION</span></div>
       </a>
       <div class="product-info"><h3>Stay Golden Tour Black T-Shirt</h3><strong>$45.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Choose a size in the official store</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/stay-golden-tour-black-t-shirt" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck" target="_blank" rel="noopener noreferrer" aria-label="View Rife Greek Grey Crewneck in the official store">
         <div class="product-image"><img src="/media/product-greek-crew.png" alt="Rife Greek Grey Crewneck" loading="lazy" decoding="async" data-art="RIFE / GREEK"><span class="product-label">OFFICIAL MERCH</span></div>
       </a>
       <div class="product-info"><h3>Rife Greek Grey Crewneck</h3><strong>$75.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Check current stock</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/rife-greek-grey-crewneck" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/club-rife-tee-black" target="_blank" rel="noopener noreferrer" aria-label="View Club Rife Tee Black in the official store">
         <div class="product-image"><img src="/media/product-club-tee.webp" alt="Club Rife Tee Black" loading="lazy" decoding="async" data-art="CLUB RIFE"><span class="product-label">CLUB RIFE</span></div>
       </a>
       <div class="product-info"><h3>Club Rife Tee Black</h3><strong>$36.00</strong></div>
       <div class="product-bottom"><span class="product-availability">Check current stock</span>
       <a class="product-link" href="https://shop.mattrifeofficial.com/products/club-rife-tee-black" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div>
-    </article>\n<article class="product-card">
+    </article>
+<article class="product-card">
       <a href="https://shop.mattrifeofficial.com/products/club-rife-oval-hat" target="_blank" rel="noopener noreferrer" aria-label="View Club Rife Oval Hat in the official store">
         <div class="product-image"><img src="/media/product-club-hat.webp" alt="Club Rife Oval Hat" loading="lazy" decoding="async" data-art="RIFE"><span class="product-label">CLUB RIFE</span></div>
       </a>
@@ -609,7 +660,7 @@ function renderProducts(products,filter="all",query=""){
   const visible=(products||[]).filter(p=>(filter==="all"||p.category===filter)&&(!needle||(p.name+" "+p.tag+" "+p.category).toLowerCase().includes(needle)));
   if(!visible.length){root.innerHTML='<p class="loading-line shop-empty">No pieces match that search. Try another word or browse the full official store.</p>';return;}
   root.innerHTML=visible.slice(0,8).map(p=>{
-    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async" data-art="'+escapeHTML(p.art||"MATT RIFE")+'">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\\n/g,"<br>")+'</div>';
+    const visual=p.image?'<img src="'+safeExternal(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" decoding="async" data-art="'+escapeHTML(p.art||"MATT RIFE")+'">':'<div class="product-art">'+escapeHTML(p.art||"MATT RIFE").replace(/\\n|\r?\n/g,"<br>")+'</div>';
     return '<article class="product-card"><a href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer" aria-label="View '+escapeHTML(p.name)+' on the official store"><div class="product-image">'+visual+'<span class="product-label">'+escapeHTML(p.tag||"Official")+'</span></div></a><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><strong>'+escapeHTML(p.price||"View item")+'</strong></div><div class="product-bottom"><span class="product-availability">'+escapeHTML(p.availability||"Official store")+'</span><a class="product-link" href="'+safeExternal(p.url)+'" target="_blank" rel="noopener noreferrer">Choose options ↗</a></div></article>';
   }).join("");
   root.querySelectorAll(".product-image img").forEach(img=>img.addEventListener("error",()=>{
@@ -659,10 +710,8 @@ async function init(){
   const eventSearch=document.getElementById("eventSearch");
   eventSearch?.addEventListener("input",()=>renderEvents(events,eventSearch.value));
 }
-const toggle=document.getElementById("menuToggle");
-const nav=document.getElementById("mainNav");
-toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
-nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");}));
+const mobileMenu=document.getElementById("mobileNavMenu");
+mobileMenu?.querySelectorAll(".mobile-nav-panel a").forEach(link=>link.addEventListener("click",()=>{mobileMenu.open=false;}));
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
 init();
 
