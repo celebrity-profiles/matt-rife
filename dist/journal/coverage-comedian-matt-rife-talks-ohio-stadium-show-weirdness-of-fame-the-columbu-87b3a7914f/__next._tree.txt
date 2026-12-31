@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/1zr4_ds4gys3l.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap","style"]
+:HL["/site-design.css?v=4","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"coverage-comedian-matt-rife-talks-ohio-stadium-show-weirdness-of-fame-the-columbu-87b3a7914f","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"journal","h":262208,"c":"$Q2"}]]
+0:{"b":"PHQBmq3kmLQ5tP4BE8UxD","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
