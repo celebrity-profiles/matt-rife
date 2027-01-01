@@ -2,4 +2,4 @@
 :HL["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap","style"]
 :HL["/site-design.css?v=4","style"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"PHQBmq3kmLQ5tP4BE8UxD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"dSvaVr6qp25DPkloNpDYe","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

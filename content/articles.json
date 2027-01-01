@@ -1,6 +1,6 @@
 [
   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "category": "TOUR NOTES",
     "title": "On the road: Chicago",
     "excerpt": "The Stay Golden World Tour is currently listed for United Center in Chicago, IL on JAN 07. Use the linked event page for current ticket availability, venue policies and event-specific details.",
@@ -9,7 +9,7 @@
     "slug": "tour-chicago-il-2027-01-07"
   },
   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "category": "TOUR NOTES",
     "title": "On the road: Knoxville",
     "excerpt": "The Stay Golden World Tour is currently listed for Food City Center in Knoxville, TN on JAN 08. Use the linked event page for current ticket availability, venue policies and event-specific details.",
@@ -18,7 +18,7 @@
     "slug": "tour-knoxville-tn-2027-01-08"
   },
   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "category": "TOUR NOTES",
     "title": "On the road: Memphis",
     "excerpt": "The Stay Golden World Tour is currently listed for FedExForum in Memphis, TN on JAN 09. Use the linked event page for current ticket availability, venue policies and event-specific details.",
@@ -27,7 +27,7 @@
     "slug": "tour-memphis-tn-2027-01-09"
   },
   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "category": "TOUR NOTES",
     "title": "On the road: Huntsville",
     "excerpt": "The Stay Golden World Tour is currently listed for Propst Arena at Von Braun Center in Huntsville, AL on JAN 10. Use the linked event page for current ticket availability, venue policies and event-specific details.",
@@ -36,13 +36,31 @@
     "slug": "tour-huntsville-al-2027-01-10"
   },
   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "category": "TOUR NOTES",
     "title": "On the road: Departing Miami",
     "excerpt": "The Stay Golden World Tour is currently listed for Suite Rife on Deck Cruise in Departing Miami, FL on FEB 10–14. Use the linked event page for current ticket availability, venue policies and event-specific details.",
     "source": "Official tour calendar · Event listing",
     "url": "https://www.suiterifeondeck.com/",
     "slug": "tour-departing-miami-fl-2027-02-10"
+  },
+  {
+    "date": "2026-12-31",
+    "category": "AROUND THE WEB",
+    "title": "Lantern Exclusive: Matt Rife reflects on comedic journey ahead of Ohio Stadium Homecoming comedy show in July 2027",
+    "excerpt": "&lt;a href=\"https://news.google.com/rss/articles/CBMi4wFBVV95cUxOaU1JaG5VVmZ5NzAxNlc5WWEzeUJIM3JDeVpOWDF1ZHAxcGxzUHNNaUJSNk5zWkNoVjRnV0RYZUZfV0hZVkNXNjFpZ3JkRHZTUlZyRFpUQ3R5SjczMklIc1VBQzVlTUl3VjI2M2ZFeDhBalhhNVVDTDJ2TW4xT3MzM1pIdzFBVUJ2SjVpQVZ0elplb2Uyeno5bWw5aFE2T0I4RUhDZGNjdnV6T1hrclFubmtoVGVJUXZqdFJEX1RBMjlBSm04dDJ",
+    "source": "The Lantern",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOaU1JaG5VVmZ5NzAxNlc5WWEzeUJIM3JDeVpOWDF1ZHAxcGxzUHNNaUJSNk5zWkNoVjRnV0RYZUZfV0hZVkNXNjFpZ3JkRHZTUlZyRFpUQ3R5SjczMklIc1VBQzVlTUl3VjI2M2ZFeDhBalhhNVVDTDJ2TW4xT3MzM1pIdzFBVUJ2SjVpQVZ0elplb2Uyeno5bWw5aFE2T0I4RUhDZGNjdnV6T1hrclFubmtoVGVJUXZqdFJEX1RBMjlBSm04dDJWUldZeDNFUFBGZE0xcW5GQ09JVjU2QlRfZjRqOA?oc=5",
+    "slug": "coverage-lantern-exclusive-matt-rife-reflects-on-comedic-journey-ahead-of-ohio-st-24b8767a0f"
+  },
+  {
+    "date": "2026-12-31",
+    "category": "AROUND THE WEB",
+    "title": "Comedian Matt Rife stops by Good Day Columbus ahead of Ohio Stadium show",
+    "excerpt": "&lt;a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxQZWhvc0RzV1BIc1BlcHFFcXlYOXVsTzQ1dTV2eFNuODJsNTZISW5mMHpnUUZXWlV3SkdxcG43S01IYmJzY3hTTkppWURZYVI4S005MHlnUVpJdklZZDJqQVFHaTFGcVNCdHhtOUItTzQ1U3dKenBURDdGZDlwdGFVZDFwY0dDZ1p0amdfQXR0S2ZiWTEyUVpHaFp5ZHMxWmRyRDZzd1JfVk8zYW1LcWcxdGtTZE5PMkZPdW1PX1lLdVhXZE9xSk9",
+    "source": "myfox28columbus.com",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZWhvc0RzV1BIc1BlcHFFcXlYOXVsTzQ1dTV2eFNuODJsNTZISW5mMHpnUUZXWlV3SkdxcG43S01IYmJzY3hTTkppWURZYVI4S005MHlnUVpJdklZZDJqQVFHaTFGcVNCdHhtOUItTzQ1U3dKenBURDdGZDlwdGFVZDFwY0dDZ1p0amdfQXR0S2ZiWTEyUVpHaFp5ZHMxWmRyRDZzd1JfVk8zYW1LcWcxdGtTZE5PMkZPdW1PX1lLdVhXZE9xSk92eXlJanBKRUE?oc=5",
+    "slug": "coverage-comedian-matt-rife-stops-by-good-day-columbus-ahead-of-ohio-stadium-show-30618847f2"
   },
   {
     "date": "2026-12-30",
@@ -135,30 +153,12 @@
     "slug": "coverage-enter-for-a-chance-to-win-matt-rife-tickets-12news-9974f37caf"
   },
   {
-    "date": "2026-12-03",
+    "date": "2026-12-08",
     "category": "AROUND THE WEB",
-    "title": "Comedian Matt Rife talks Ohio Stadium show, 'weirdness' of fame",
-    "excerpt": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaVRJVVZrU1FEemd1VF9OdnRTNUEzWllNblE2U3VsT1NJblFpdzBYX2NzTWc2THFoc05Cak5VYjIwTktLbW9qd0JaZFI4SjViTnQzbmxrQk1BQjNpZ1dXb3h1VFlTYUUzS0R0MlowU0pYem04cm5vb3NJVFJ5MXBXdWxiOGliZ2QxQkN0c08tTnROTm5Sei1Lb0FQVkdvY2RBcURiRlpLTnZmdmRXcjhJRVZrajZQVTJVVld0aGRqbEU?oc=5\" t",
-    "source": "The Columbus Dispatch",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaVRJVVZrU1FEemd1VF9OdnRTNUEzWllNblE2U3VsT1NJblFpdzBYX2NzTWc2THFoc05Cak5VYjIwTktLbW9qd0JaZFI4SjViTnQzbmxrQk1BQjNpZ1dXb3h1VFlTYUUzS0R0MlowU0pYem04cm5vb3NJVFJ5MXBXdWxiOGliZ2QxQkN0c08tTnROTm5Sei1Lb0FQVkdvY2RBcURiRlpLTnZmdmRXcjhJRVZrajZQVTJVVld0aGRqbEU?oc=5",
-    "slug": "coverage-comedian-matt-rife-talks-ohio-stadium-show-weirdness-of-fame-the-columbu-87b3a7914f"
-  },
-  {
-    "date": "2026-12-03",
-    "category": "AROUND THE WEB",
-    "title": "See our full interview with comedian Matt Rife",
-    "excerpt": "&lt;a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaGM0NmZlZUZ1STdrR1VtTGFIN3JMd01abllDWWxndk92OXZnYmVpTEluQXltdkh5Qjc0VEVrcGRXQkpSVEpUa28tUzl2V2Y1LWJpZldwLW1QaWh4VjlHUWl2b3UxRWZrSTdkbFFTQ3U2X0hCQlhDaWttdmRCRUdJSzN3XzJHeWpG?oc=5\" target=\"_blank\"&gt;See our full interview with comedian Matt Rife&lt;/a&gt; ",
-    "source": "Yahoo",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaGM0NmZlZUZ1STdrR1VtTGFIN3JMd01abllDWWxndk92OXZnYmVpTEluQXltdkh5Qjc0VEVrcGRXQkpSVEpUa28tUzl2V2Y1LWJpZldwLW1QaWh4VjlHUWl2b3UxRWZrSTdkbFFTQ3U2X0hCQlhDaWttdmRCRUdJSzN3XzJHeWpG?oc=5",
-    "slug": "coverage-see-our-full-interview-with-comedian-matt-rife-yahoo-385a631384"
-  },
-  {
-    "date": "2026-12-03",
-    "category": "AROUND THE WEB",
-    "title": "See our full interview with comedian Matt Rife",
-    "excerpt": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxQVFZDV1N1ZEk3OHpvb1ZqSmZrSG00UUN6OE1WSHBqeG10MWxONlNKel9KbEZGa3hIOXZ2S2VaQWJIWkNmZnYyTng3YS1JLWlMTElzb0pNWk9OeTJZbVVOZ1Z5ejFuRlFHazdRTVktQmtFc0E5X3I3LXZBWXFRUTlPLVpVZHk2SW9YNVVrc29nb2pzNFc2MkdnQzNDWHJTenNfX0g5MmQyaVlPZXh3Tl9DTmlxZ2pxZG8?oc=5\" target=\"_blan",
-    "source": "NewsBreak: Local News & Alerts",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVFZDV1N1ZEk3OHpvb1ZqSmZrSG00UUN6OE1WSHBqeG10MWxONlNKel9KbEZGa3hIOXZ2S2VaQWJIWkNmZnYyTng3YS1JLWlMTElzb0pNWk9OeTJZbVVOZ1Z5ejFuRlFHazdRTVktQmtFc0E5X3I3LXZBWXFRUTlPLVpVZHk2SW9YNVVrc29nb2pzNFc2MkdnQzNDWHJTenNfX0g5MmQyaVlPZXh3Tl9DTmlxZ2pxZG8?oc=5",
-    "slug": "coverage-see-our-full-interview-with-comedian-matt-rife-newsbreak-local-news-aler-1cbb529bad"
+    "title": "MATT RIFE RETURNS TO RHODE ISLAND THIS WEEKEND FOR HIS ANNUAL HOLIDAY TOY DRIVE SHOW",
+    "excerpt": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxQVWJGdV85WHdOVUxfWUJENjhtZ0Z0a0Fuc0hhdjBETTlyZ2FtbUQzanlnMVdGbzFtbk8tVFhDZ1dmOHN5NENCM1RqanNuY2hUZzRjTWJGcHhEOFJVZ3FTNnRPX0dEcEtOcFlDdmJhbUhQSEt2cWltbHRhUE85SDRwLUFBQW5nb1lTYVd2N1UtWXQyNGhrRWZxT2JWUjBMQjJHSUNNMmpPQ04wb0RFRTVDZ3lMa1NZcGM?oc=5\" target=\"_blan",
+    "source": "XO Diva D",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVWJGdV85WHdOVUxfWUJENjhtZ0Z0a0Fuc0hhdjBETTlyZ2FtbUQzanlnMVdGbzFtbk8tVFhDZ1dmOHN5NENCM1RqanNuY2hUZzRjTWJGcHhEOFJVZ3FTNnRPX0dEcEtOcFlDdmJhbUhQSEt2cWltbHRhUE85SDRwLUFBQW5nb1lTYVd2N1UtWXQyNGhrRWZxT2JWUjBMQjJHSUNNMmpPQ04wb0RFRTVDZ3lMa1NZcGM?oc=5",
+    "slug": "coverage-matt-rife-returns-to-rhode-island-this-weekend-for-his-annual-holiday-to-2fc566aef5"
   }
 ]
